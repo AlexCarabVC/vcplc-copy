@@ -18,7 +18,14 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'mrp', 'purchase', 'purchase_stock', 'stock', 'product', 'maintenance'],
+    'depends': ['base', 
+                'mrp', 
+                'purchase', 
+                'purchase_stock', 
+                'stock', 
+                'product', 
+                'maintenance',
+                'stock_picking_batch'],
 
     # always loaded
     'data': [
