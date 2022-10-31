@@ -1,0 +1,22 @@
+<odoo>
+    <record id="mrp_production_form_view_nest" model="ir.ui.view">
+        <field name="name">mrp.production.form.nest</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_qty']" position="after">
+                <field name="vc_nest_id" invisible="1" />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_mrp_production_nest">
+      <field name="name">Manufacturing Orders</field>
+      <field name="res_model">mrp.production</field>
+      <field name="view_mode">tree,form</field>
+      <field name="domain">[('vc_nest_id','=',active_id)]</field>
+      <field name="context">{'default_vc_nest_id': active_id}</field>
+    </record>
+
+
+</odoo>

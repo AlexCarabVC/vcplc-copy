@@ -1,0 +1,23 @@
+<odoo>
+    <record model="ir.ui.view" id="mrp_order_selection_form_view">
+      <field name="name">Order Selection</field>
+      <field name="model">velocity_composite.mrp_order_selection</field>
+      <field name="arch" type="xml">
+        <form string="Order Selection">
+          <sheet>
+            <group>
+              <group colspan="4" cols="2">
+                <field name="mrp_ids" widget="many2many_tags" domain="[('state','not in',['done','cancel','draft','to_close']),('vc_nest_id','=',False),('move_raw_ids.product_id','=',product_id)]"/>
+                <field name="nest_id" invisible="1"/>
+                <field name="product_id" invisible="1"/>
+              </group>
+            </group>
+            <footer>
+              <button name="button_confirm" class="btn-primary" type="object" string="Confirm"/>
+              <button special="cancel" data-hotkey="z" string="Cancel" class="btn-secondary"/>
+            </footer>
+          </sheet>
+        </form>
+      </field>
+    </record>
+</odoo>
