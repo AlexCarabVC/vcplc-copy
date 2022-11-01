@@ -12,6 +12,18 @@
                 <field name="vc_show_life" invisible="1"/>
                 <field name="vc_actual_life" invisible="1"/>
             </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="components" string="Components" attrs="{'invisible':[('vc_components','=',False)]}">
+                    <field name="vc_components">
+                        <tree create="0" edit="0" delete="0">
+                            <field name="lot_id" />
+                            <field name="remaining_life" />
+                            <field name="actual_life" />
+                        </tree>
+                    </field>
+                </page>
+            
+            </xpath>
             <div name="button_box" position="inside">
                 <button name="%(action_lots_moves)d" string="Moves" type="action" attrs="{'invisible':[('vc_show_life','=',False)]}"/>
             </div>

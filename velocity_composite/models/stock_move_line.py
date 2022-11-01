@@ -24,9 +24,15 @@ class StockMoves(models.Model):
             if (record.location_id.vc_is_freezer or record.location_dest_id.vc_is_freezer) and \
                 (record.vc_required_process_time):
                 if record.lot_id:
-                    lot_data[record.lot_id.name] = {'lot': record.lot_id, 'time': record.vc_total_time }
+                    if record.lot_id.name in lot_data.keys():
+                        lot_data[record.lot_id.name]['time'] += record.vc_total_time
+                    else:    
+                        lot_data[record.lot_id.name] = {'lot': record.lot_id, 'time': record.vc_total_time }
                 elif record.lot_name:
-                    lot_data[record.lot_name] = {'lot': False, 'time': record.vc_total_time }     
+                    if record.lot_name in lot_data.keys():
+                        lot_data[record.lot_name]['time'] += record.vc_total_time
+                    else:
+                        lot_data[record.lot_name] = {'lot': False, 'time': record.vc_total_time }     
         res = super(StockMoves, self)._action_done() 
         for key in lot_data.keys():
             lot = lot_data[key]['lot']

@@ -31,7 +31,7 @@ class NestComponents(models.Model):
     @api.depends('qty_to_consume', 'qty_consumed')
     def _compute_qty_ratio(self):
         for record in self:
-            record.qty_ratio = record.qty_to_consume / (record.qty_consumed or record.qty_to_consume or 1)
+            record.qty_ratio = (record.qty_consumed or record.qty_to_consume)/ (record.qty_to_consume or 1) 
 
     
     
@@ -95,6 +95,7 @@ class MRPNest(models.Model):
                 move.quantity_done = record.qty_to_consume * record.qty_ratio
             
         for mo in self.manufacturing_ids:
+            mo.vc_total_production_time = self.total_production_time
             mo.action_generate_serial()
             mo.button_mark_done()
         
