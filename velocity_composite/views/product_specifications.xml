@@ -1,0 +1,29 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="specifications_tree_view">
+      <field name="name">Specifications</field>
+      <field name="model">velocity_composite.specifications</field>
+      <field name="arch" type="xml">
+        <tree editable="top">
+          <field name="name"/>
+          <field name="max_temp"/>
+        </tree>
+      </field>
+    </record>
+
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="action_specification">
+      <field name="name">Specifications</field>
+      <field name="res_model">velocity_composite.specifications</field>
+      <field name="view_mode">tree</field>
+    </record>
+
+
+    
+
+  </data>
+</odoo>

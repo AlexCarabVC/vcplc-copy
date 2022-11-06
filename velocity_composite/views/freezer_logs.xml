@@ -1,0 +1,49 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="freezer_logs_tree_view">
+      <field name="name">Freezer Logs</field>
+      <field name="model">velocity_composite.freezer_logs</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="log_date"/>
+          <field name="specification_id"/>
+          <field name="total_time"/>
+          <field name="equipment_id"/>
+        </tree>
+      </field>
+    </record>
+    
+    <record model="ir.ui.view" id="freezer_logs_form_view">
+      <field name="name">Freezer Log</field>
+      <field name="model">velocity_composite.freezer_logs</field>
+      <field name="arch" type="xml">
+        <form string="Freezer Logs">
+          <sheet>
+            <group>
+              <group>
+                  <field name="stock_location_id" />
+                  <field name="equipment_id" />
+                  <field name="log_date" />
+              </group>
+              <group>
+                <field name="specification_id" />
+                <field name="specification_name" invisible="1"/>
+                <field name="total_time" />
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+    
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="action_freezer_logs">
+      <field name="name">Freezer Logs</field>
+      <field name="res_model">velocity_composite.freezer_logs</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+  </data>
+</odoo>

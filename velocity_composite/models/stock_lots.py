@@ -1,0 +1,45 @@
+from odoo import models, fields, api
+
+class LotTracker(models.Model):
+    _name = 'velocity_composite.lot_tracker'
+    _description = 'Lot Tracker'
+    
+    lot_id = fields.Many2one("stock.lot", "Lot", ondelete="restrict")
+    remaining_life = fields.Float("Remaning Life(Hrs)")
+    actual_life = fields.Float("Actual Life(Hrs)")
+    production_id = fields.Many2one("mrp.production","Production Order")
+    
+class Lots(models.Model):
+    _inherit = 'stock.lot'
+    
+    vc_remaining_life = fields.Float("Remaining Life(Mins)")
+    vc_remaining_life_hrs = fields.Float("Remaining Life(Hrs)", compute="_compute_remaining_life_hrs", store=True)
+    vc_actual_life_hrs = fields.Float("Actual Life(Hrs)", compute="_compute_actual_life_hrs", store=True)
+    vc_actual_life = fields.Float("Actual Life(Mins)")
+    vc_show_life = fields.Boolean("Show Life Parameters", compute="_compute_show_life", store=True)
+    vc_components = fields.One2many("velocity_composite.lot_tracker", "lot_id", "Components")
+    
+    @api.depends('vc_remaining_life')
+    def _compute_remaining_life_hrs(self):
+        for record in self:
+            record.vc_remaining_life_hrs = record.vc_remaining_life / 60
+            
+    @api.depends('vc_actual_life')
+    def _compute_actual_life_hrs(self):
+        for record in self:
+            record.vc_actual_life_hrs = record.vc_remaining_life / 60
+    
+    @api.depends('product_id')
+    def _compute_show_life(self):
+        for record in self:
+            record.vc_show_life = record.product_id.vc_product_type_id.product_life
+    
+    @api.model
+    def create(self, vals):
+        rec = super(Lots, self).create(vals)
+        if rec.product_id.vc_product_type_id and \
+            rec.product_id.vc_product_type_id.product_tracking:
+                rec.vc_actual_life = rec.product_id.vc_product_type_id.default_life
+                rec.vc_remaining_life = rec.product_id.vc_product_type_id.default_life
+        return rec
+                

@@ -1,0 +1,42 @@
+from odoo import models, fields, api
+
+class StockMoves(models.Model):
+    _inherit = 'stock.move.line'
+    
+    vc_total_hours = fields.Float("Time Deduction (Hrs)")
+    vc_total_time = fields.Float("Total Time(Mins)", compute="_compute_total_time", store=True)
+    vc_required_process_time = fields.Boolean("Process time required", 
+                                            compute="_compute_required_process_time", store=True)
+    
+    @api.depends('product_id','product_id.vc_product_type_id')
+    def _compute_required_process_time(self):
+        for record in self:
+            record.vc_required_process_time = record.product_id.vc_product_type_id.product_tracking
+
+    @api.depends('vc_total_hours')
+    def _compute_total_time(self):
+        for record in self:
+            record.vc_total_time = (record.vc_total_hours * 60)
+    
+    def _action_done(self):
+        lot_data = {}
+        for record in self:
+            if (record.location_id.vc_is_freezer or record.location_dest_id.vc_is_freezer) and \
+                (record.vc_required_process_time):
+                if record.lot_id:
+                    if record.lot_id.name in lot_data.keys():
+                        lot_data[record.lot_id.name]['time'] += record.vc_total_time
+                    else:    
+                        lot_data[record.lot_id.name] = {'lot': record.lot_id, 'time': record.vc_total_time }
+                elif record.lot_name:
+                    if record.lot_name in lot_data.keys():
+                        lot_data[record.lot_name]['time'] += record.vc_total_time
+                    else:
+                        lot_data[record.lot_name] = {'lot': False, 'time': record.vc_total_time }     
+        res = super(StockMoves, self)._action_done() 
+        for key in lot_data.keys():
+            lot = lot_data[key]['lot']
+            if not lot:
+                lot = self.env['stock.lot'].sudo().search([('name','=',key)], limit=1)
+            lot.vc_remaining_life -= lot_data[key]['time']   
+        return res
