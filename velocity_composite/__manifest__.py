@@ -29,6 +29,8 @@
 
     # always loaded
     'data': [
+        'data/ir_sequence.xml',
+        
         'security/ir.model.access.csv',
         'views/product_specifications.xml',
         'views/product_types.xml',
