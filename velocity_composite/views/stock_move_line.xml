@@ -1,0 +1,75 @@
+<odoo>
+    
+    <record id="view_move_line_form_vc" model="ir.ui.view">
+        <field name="name">stock.move.line.form.vc</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="after">
+                <field name="vc_total_hours" optional="hide" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
+                <field name="vc_required_process_time" invisible="1"/>
+                <field name="vc_total_time" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_line_tree_vc" model="ir.ui.view">
+        <field name="name">stock.move.line.tree.vc</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="after">
+                <field name="vc_total_hours" optional="hide" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
+                <field name="vc_required_process_time" invisible="1"/>
+                <field name="vc_total_time" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_line_tree_detailed_vc" model="ir.ui.view">
+        <field name="name">stock.move.line.tree.detailed.vc</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree_detailed"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="after">
+                <field name="vc_total_hours" optional="hide" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
+                <field name="vc_required_process_time" invisible="1"/>
+                <field name="vc_total_time" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_move_line_detailed_operation_tree_vc" model="ir.ui.view">
+        <field name="name">stock.move.line.tree.detailed.vc</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="after">
+                <field name="vc_total_hours" optional="show" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
+                <field name="vc_required_process_time" invisible="1"/>
+                <field name="vc_total_time" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_move_line_operation_tree_vc" model="ir.ui.view">
+        <field name="name">stock.move.operations.nosuggest.form.vc</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="after">
+                <field name="vc_total_hours" optional="show" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
+                <field name="vc_required_process_time" invisible="1"/>
+                <field name="vc_total_time" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_lots_moves">
+      <field name="name">Freezer Movements</field>
+      <field name="res_model">stock.move.line</field>
+      <field name="view_mode">tree,form</field>
+      <field name="domain">[('vc_required_process_time','=',True),('id','=',active_id)]</field>
+    </record>
+
+</odoo>

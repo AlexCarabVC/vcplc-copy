@@ -1,0 +1,28 @@
+<odoo>
+    <data>
+    
+    <!-- Top menu item -->
+    <menuitem name="Velocity Composites" id="menu_velocity_root"/>
+
+    <!-- menu categories -->
+    <menuitem name="Operations" groups="mrp.group_mrp_user" sequence="1" id="menu_velocity_operations" parent="menu_velocity_root"/>
+    <menuitem name="Freezer" sequence="2" id="menu_velocity_freezer" parent="menu_velocity_root"/>
+    <menuitem name="Configurations" sequence="100" groups="base.group_system" id="menu_velocity_configuration" parent="menu_velocity_root"/>
+
+    <!-- actions -->
+    <menuitem name="Freezer Logs" id="menu_velocity_freezer_logs" parent="menu_velocity_freezer"
+              action="action_freezer_logs"/>
+    <menuitem name="Freezer Equipments" id="menu_velocity_freezer_equipments" parent="menu_velocity_freezer"
+              action="action_freezer_equipments"/>
+    <menuitem name="Freezer Locations" id="menu_velocity_freezer_locations" parent="menu_velocity_freezer"
+              action="action_freezer_locations"/>
+    <menuitem name="Lots/Serial Numbers" id="menu_velocity_freezer_lots" parent="menu_velocity_freezer"
+              action="action_production_lot_vc"/>
+    <menuitem name="Specifications" id="menu_velocity_specifications" parent="menu_velocity_configuration"
+              action="action_specification"/>
+    <menuitem name="Product Types" id="menu_velocity_product_types" parent="menu_velocity_configuration"
+              action="action_product_types"/>
+    <menuitem name="Nests" id="menu_velocity_nests" parent="menu_velocity_operations"
+              action="action_mrp_nest"/>
+    </data>
+</odoo>
