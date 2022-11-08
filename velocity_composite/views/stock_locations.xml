@@ -1,0 +1,21 @@
+<odoo>
+    <record id="view_location_form_vc" model="ir.ui.view">
+        <field name="name">stock.location.form.vc</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='return_location']" position="after">
+                <field name="vc_is_freezer"/>
+                <field name="vc_equipment_id" domain="[('vc_is_freezer','=',True)]" attrs="{'invisible':[('vc_is_freezer','=',False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_freezer_locations">
+      <field name="name">Freezer Locations</field>
+      <field name="res_model">stock.location</field>
+      <field name="view_mode">tree,form</field>
+      <field name="domain">[('vc_is_freezer','=',True)]</field>
+      <field name="context">{'default_vc_is_freezer':True}</field>
+    </record>
+</odoo>

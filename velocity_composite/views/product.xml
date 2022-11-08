@@ -1,0 +1,78 @@
+<odoo>
+    <record id="product_normal_form_view_vc" model="ir.ui.view">
+        <field name="name">product.product.form</field>
+        <field name="model">product.product</field>
+        <field eval="8" name="priority"/>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='barcode']" position="before">
+                <field name="vc_product_type_id"/>
+            </xpath>
+            <xpath expr="//field[@name='default_code']" position="replace">
+            </xpath>
+			<xpath expr="//div[@class='oe_title']/h1" position="after">
+                <label for="name" string="Product Code"/>
+                    <h1>
+                        <div class="d-flex">
+                            <field class="text-break" name="default_code" placeholder="e.g. PROD001"/>
+                        </div>
+                    </h1>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_only_form_view_vc" model="ir.ui.view">
+        <field name="name">product.template.product.form</field>
+        <field name="model">product.template</field>
+        <field name="priority" eval="9" />
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <field name="barcode" position="before">
+                <field name="vc_product_type_id" attrs="{'invisible': [('product_variant_count', '>', 1)]}"/>
+            </field>
+            <xpath expr="//field[@name='default_code']" position="replace">
+            </xpath>
+            <xpath expr="//div[@class='oe_title']/h1" position="after">
+                <label for="name" string="Product Code"/>
+                    <h1>
+                        <div class="d-flex">
+                            <field class="text-break" name="default_code" placeholder="e.g. PROD001"/>
+                        </div>
+                    </h1>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_form_view_vc" model="ir.ui.view">
+        <field name="name">product.template.product.form</field>
+        <field name="model">product.template</field>
+        <field name="priority" eval="10" />
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='product_tooltip']" position="after">
+                <field name="vc_revision"/>
+                <field name="vc_projectcode"/>
+                <field name="vc_customer" readonly="1" force_save="1"/>
+                <field name="vc_platform" readonly="1" force_save="1"/>
+            </xpath>
+            <field name="uom_id" position="after">
+                <label for="vc_roll_width"/>
+                <div class="o_row" name="vc_roll_width">
+                    <field name="vc_roll_width" class="oe_inline"/>
+                    <field name="vc_width_uom" groups="uom.group_uom" options="{'no_create': True}"/>
+                </div>
+                <label for="vc_roll_length"/>
+                <div class="o_row" name="vc_roll_length">
+                    <field name="vc_roll_length" class="oe_inline"/>
+                    <field name="vc_length_uom" groups="uom.group_uom" options="{'no_create': True}"/>
+                </div>
+                <label for="vc_roll_area"/>
+                <div class="o_row" name="vc_roll_area">
+                    <field name="vc_roll_area" class="oe_inline"/>
+                    <field name="vc_area_uom" groups="uom.group_uom" options="{'no_create': True}"/>
+                </div>
+            
+            </field>
+        </field>
+    </record>
+</odoo>

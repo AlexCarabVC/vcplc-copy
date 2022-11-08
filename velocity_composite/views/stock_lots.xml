@@ -1,0 +1,73 @@
+<odoo>
+    
+    <record id="view_production_lot_form_vc" model="ir.ui.view">
+        <field name="name">stock.production.lot.form.vc</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="vc_remaining_life_hrs" attrs="{'invisible':[('vc_show_life','=',False)]}" />
+                <field name="vc_actual_life_hrs" attrs="{'invisible':[('vc_show_life','=',False)]}" />
+                <field name="vc_remaining_life" invisible="1"/>
+                <field name="vc_show_life" invisible="1"/>
+                <field name="vc_actual_life" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="components" string="Components" attrs="{'invisible':[('vc_components','=',False)]}">
+                    <field name="vc_components">
+                        <tree create="0" edit="0" delete="0">
+                            <field name="lot_id" />
+                            <field name="remaining_life" />
+                            <field name="actual_life" />
+                        </tree>
+                    </field>
+                </page>
+            
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="%(action_lots_moves)d" string="Moves" type="action" attrs="{'invisible':[('vc_show_life','=',False)]}"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="view_production_lot_tree_vc" model="ir.ui.view">
+        <field name="name">stock.production.lot.tree.vc</field>
+        <field name="model">stock.lot</field>
+        <field name="arch" type="xml">
+            <tree string="Lots/Serial Numbers" multi_edit="1" create="0" delete="0">
+                <field name="name" decoration-bf="1"/>
+                <field name="ref" optional="show"/>
+                <field name="product_id" readonly="1"/>
+                <field name="vc_remaining_life_hrs"/>
+                <field name="vc_actual_life_hrs"/>
+                <field name="vc_remaining_life" invisible="1"/>
+                <field name="vc_actual_life" invisible="1"/>
+                <field name="create_date" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="last_delivery_partner_id" optional="hide" string="Transfer to"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_production_lot_vc" model="ir.actions.act_window">
+        <field name="name">Lots/Serial Numbers</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.lot</field>
+        <field name="domain">[('vc_show_life','=',True)]</field>
+        <field name="view_ids"
+                   eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'tree', 'view_id': ref('view_production_lot_tree_vc')}),
+                          (0, 0, {'view_mode': 'form', 'view_id': ref('stock.view_production_lot_form')})]"/>
+        <field name="search_view_id" ref="stock.search_product_lot_filter"/>
+        <field name="context">{'search_default_group_by_product': 1, 'display_complete': True, 'default_company_id': allowed_company_ids[0]}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Add a lot/serial number
+          </p><p>
+            Lots/Serial numbers help you tracking the path followed by your products.
+            From their traceability report you will see the full history of their use, as well as their composition.
+          </p>
+        </field>
+    </record>
+
+</odoo>

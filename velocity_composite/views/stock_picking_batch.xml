@@ -1,0 +1,11 @@
+<odoo>
+    <record model="ir.actions.act_window" id="action_stock_picking_batch_nest">
+      <field name="name">Batch Transfers</field>
+      <field name="res_model">stock.picking.batch</field>
+      <field name="view_mode">tree,form</field>
+      <field name="domain">[('vc_nest_id','=',active_id)]</field>
+      <field name="context">{'default_vc_nest_id': active_id}</field>
+    </record>
+
+
+</odoo>

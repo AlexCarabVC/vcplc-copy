@@ -1,0 +1,22 @@
+<odoo>
+    <record id="hr_equipment_view_form_vc" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.vc</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location']" position="after">
+                <field name="vc_is_freezer"/>
+                <field name="vc_location_id" domain="[('vc_is_freezer','=',True)]" attrs="{'invisible':[('vc_is_freezer','=',False)], 'required': [('vc_is_freezer','=',True)]}"/>
+                <field name="vc_code" />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_freezer_equipments">
+      <field name="name">Freezer Equipments</field>
+      <field name="res_model">maintenance.equipment</field>
+      <field name="view_mode">tree,form</field>
+      <field name="domain">[('vc_is_freezer','=',True)]</field>
+      <field name="context">{'default_vc_is_freezer':True}</field>
+    </record>
+</odoo>
