@@ -1,0 +1,15 @@
+<odoo>
+	<data>
+		<record id="project_project_form_velocity" model="ir.ui.view">
+            <field name="name">project.project.form.velocity</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="vc_projectcode"/>
+                    <field name="vc_platform"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

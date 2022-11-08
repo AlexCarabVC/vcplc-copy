@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 
+from . import platform
+from . import industry
+from . import product_categories
 from . import product_specifications
 from . import product_types
 from . import products
@@ -11,3 +14,6 @@ from . import stock_move_line
 from . import mrp_nest
 from . import mrp_production
 from . import stock_batch_picking
+from . import purchase_orders
+from . import projects
+from . import crm
