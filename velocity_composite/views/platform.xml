@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_velocity_platform" model="ir.actions.act_window">
+        <field name="name">Platform</field>
+        <field name="res_model">velocity_composite.platform</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree</field>
+        <field name="domain"></field>
+        <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Platform
+                </p>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="velocity_platform_tree">
+        <field name="name">Platform</field>
+        <field name="model">velocity_composite.platform</field>
+        <field name="arch" type="xml">
+            <tree string="Platform" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

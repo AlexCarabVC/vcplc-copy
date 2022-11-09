@@ -1,0 +1,17 @@
+<odoo>
+	<data>
+		<record id="crm_case_form_view_leads_sms" model="ir.ui.view">
+			<field name="name">crm.lead.form.lead.ssms</field>
+			<field name="model">crm.lead</field>
+			<field name="inherit_id" ref="crm.crm_lead_view_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='tag_ids']" position="after">
+					<field name="vc_industry"/>
+					<field name="vc_platform"/>
+					<field name="vc_prodcategory"/>
+					<field name="vc_shipset_value"/>
+				</xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

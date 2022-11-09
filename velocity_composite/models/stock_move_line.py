@@ -7,6 +7,7 @@ class StockMoves(models.Model):
     vc_total_time = fields.Float("Total Time(Mins)", compute="_compute_total_time", store=True)
     vc_required_process_time = fields.Boolean("Process time required", 
                                             compute="_compute_required_process_time", store=True)
+    vc_total_lot_quantity = fields.Float("Total Lot Quantity", related="lot_id.product_qty", store=True)
     
     @api.depends('product_id','product_id.vc_product_type_id')
     def _compute_required_process_time(self):

@@ -25,11 +25,18 @@
                 'stock', 
                 'product', 
                 'maintenance',
-                'stock_picking_batch'],
+                'stock_picking_batch',
+                'crm',
+                'project'],
 
     # always loaded
     'data': [
+        'data/ir_sequence.xml',
+        
         'security/ir.model.access.csv',
+        'views/platform.xml',
+        'views/industry.xml',
+        'views/product_categories.xml',
         'views/product_specifications.xml',
         'views/product_types.xml',
         'views/product.xml',
@@ -41,6 +48,9 @@
         'views/mrp_production.xml',
         'views/stock_picking_batch.xml',
         'views/mrp_nest.xml',
+        'views/purchase_orders.xml',
+        'views/projects.xml',
+        'views/crm.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
         

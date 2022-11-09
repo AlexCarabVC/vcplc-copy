@@ -9,6 +9,7 @@
                 <field name="vc_total_hours" optional="hide" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
                 <field name="vc_required_process_time" invisible="1"/>
                 <field name="vc_total_time" invisible="1"/>
+                <field name="vc_total_lot_quantity" optional="show" />
             </xpath>
         </field>
     </record>
@@ -22,6 +23,7 @@
                 <field name="vc_total_hours" optional="hide" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
                 <field name="vc_required_process_time" invisible="1"/>
                 <field name="vc_total_time" invisible="1"/>
+                <field name="vc_total_lot_quantity" optional="show" />
             </xpath>
         </field>
     </record>
@@ -35,6 +37,7 @@
                 <field name="vc_total_hours" optional="hide" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
                 <field name="vc_required_process_time" invisible="1"/>
                 <field name="vc_total_time" invisible="1"/>
+                <field name="vc_total_lot_quantity" optional="show" />
             </xpath>
         </field>
     </record>
@@ -48,6 +51,7 @@
                 <field name="vc_total_hours" optional="show" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
                 <field name="vc_required_process_time" invisible="1"/>
                 <field name="vc_total_time" invisible="1"/>
+                <field name="vc_total_lot_quantity" optional="show" />
             </xpath>
         </field>
     </record>
@@ -61,6 +65,7 @@
                 <field name="vc_total_hours" optional="show" attrs="{'invisible':[('vc_required_process_time','=',False)], 'required':[('vc_required_process_time','=',True)]}" />
                 <field name="vc_required_process_time" invisible="1"/>
                 <field name="vc_total_time" invisible="1"/>
+                <field name="vc_total_lot_quantity" optional="show" />
             </xpath>
         </field>
     </record>

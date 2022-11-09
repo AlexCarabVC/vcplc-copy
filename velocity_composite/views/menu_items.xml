@@ -24,5 +24,11 @@
               action="action_product_types"/>
     <menuitem name="Nests" id="menu_velocity_nests" parent="menu_velocity_operations"
               action="action_mrp_nest"/>
+    <menuitem name="Platform" id="menu_velocity_platform" parent="menu_velocity_configuration"
+              action="action_velocity_platform"/>
+    <menuitem name="Industry" id="menu_velocity_industry" parent="menu_velocity_configuration"
+              action="action_velocity_industry"/>
+    <menuitem name="VC Product Category" id="menu_velocity_product_categories" parent="menu_velocity_configuration"
+              action="action_velocity_product_categories"/>
     </data>
 </odoo>
