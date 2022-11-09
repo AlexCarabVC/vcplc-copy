@@ -3,7 +3,7 @@
     <!-- explicit list view definition -->
 
     <record model="ir.ui.view" id="product_type_tree_view">
-      <field name="name">Product Types</field>
+      <field name="name">Refrigeration Types</field>
       <field name="model">velocity_composite.product_types</field>
       <field name="arch" type="xml">
         <tree>
@@ -16,7 +16,7 @@
     </record>
     
     <record model="ir.ui.view" id="product_type_form_view">
-      <field name="name">Product Types</field>
+      <field name="name">Refrigeration Types</field>
       <field name="model">velocity_composite.product_types</field>
       <field name="arch" type="xml">
         <form string="Product Types">
@@ -42,7 +42,7 @@
     <!-- actions opening views on models -->
 
     <record model="ir.actions.act_window" id="action_product_types">
-      <field name="name">Product Types</field>
+      <field name="name">Refrigeration Types</field>
       <field name="res_model">velocity_composite.product_types</field>
       <field name="view_mode">tree,form</field>
     </record>

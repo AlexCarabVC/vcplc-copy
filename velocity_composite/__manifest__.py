@@ -27,7 +27,8 @@
                 'maintenance',
                 'stock_picking_batch',
                 'crm',
-                'project'],
+                'project',
+                'mrp_plm'],
 
     # always loaded
     'data': [
@@ -51,6 +52,7 @@
         'views/purchase_orders.xml',
         'views/projects.xml',
         'views/crm.xml',
+        'views/product_supplier.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
         
