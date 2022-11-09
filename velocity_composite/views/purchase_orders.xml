@@ -6,7 +6,8 @@
             <field name="priority" eval="10" />
             <field name="inherit_id" ref="purchase.purchase_order_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='order_line']/tree/field[@name='product_qty']" position="after">
+                <xpath expr="//field[@name='order_line']/tree/field[@name='product_qty']" position="before">
+                    <field name="vc_po_qty"/>
                     <field name="vc_po_uom" groups="uom.group_uom" options="{'no_create': True}" />
                 </xpath>
                 <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom']" position="replace">
@@ -41,6 +42,7 @@
                             <th name="th_description"><strong>Description</strong></th>
                             <th name="th_expected_date" class="text-center"><strong>Expected Date</strong></th>
                             <th name="th_quantity" class="text-end"><strong>Qty</strong></th>
+                            <!-- <th name="th_po_quantity" class="text-end"><strong>PO Qty</strong></th> -->
                         </tr>
                     </thead>
                     <tbody>
@@ -54,9 +56,12 @@
                                         <span t-field="order_line.date_planned"/>
                                     </td>
                                     <td class="text-end">
-                                        <span t-field="order_line.product_qty"/>
+                                        <span t-field="order_line.vc_po_qty"/>
                                         <span t-field="order_line.vc_po_uom" groups="uom.group_uom"/>
                                     </td>
+                                    <!-- <td class="text-end">
+                                        <span t-field="order_line.vc_po_qty"/>
+                                    </td> -->
                                 </t>
                                 <t t-else="">
                                     <td colspan="99" id="section">
@@ -127,6 +132,7 @@
                             <th name="th_taxes"><strong>Taxes</strong></th>
                             <th name="th_date_req" class="text-center"><strong>Date Req.</strong></th>
                             <th name="th_quantity" class="text-end"><strong>Qty</strong></th>
+                            <!-- <th name="th_po_quantity" class="text-end"><strong>PO Qty</strong></th> -->
                             <th name="th_price_unit" class="text-end"><strong>Unit Price</strong></th>
                             <th name="th_amount" class="text-end"><strong>Amount</strong></th>
                         </tr>
@@ -149,9 +155,12 @@
                                         <span t-field="line.date_planned"/>
                                     </td>
                                     <td class="text-end">
-                                        <span t-field="line.product_qty"/>
+                                        <span t-field="line.vc_po_qty"/>
                                         <span t-field="line.vc_po_uom.name" groups="uom.group_uom"/>
                                     </td>
+                                    <!-- <td class="text-end">
+                                        <span t-field="line.vc_po_qty"/>
+                                    </td> -->
                                     <td class="text-end">
                                         <span t-field="line.price_unit"/>
                                     </td>

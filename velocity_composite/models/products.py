@@ -3,7 +3,7 @@ from odoo import models, fields, api
 class Products(models.Model):
     _inherit = 'product.product'
     
-    vc_product_type_id = fields.Many2one('velocity_composite.product_types', 'Product Type')
+    vc_product_type_id = fields.Many2one('velocity_composite.product_types', 'VC Refrigeration Type')
 
     @api.onchange('vc_projectcode')
     def onchange_vc_projectcode(self):
@@ -16,7 +16,7 @@ class ProductTemplate(models.Model):
     _inherit = 'product.template'
     
     vc_product_type_id = fields.Many2one('velocity_composite.product_types', 
-                                         'Product Type', 
+                                         'VC Refrigeration Type', 
                                          compute="_compute_product_type",
                                          inverse = "_set_product_type")
     vc_revision = fields.Char('Revision')
@@ -24,7 +24,7 @@ class ProductTemplate(models.Model):
     vc_customer = fields.Many2one('res.partner','Customer')
     vc_platform = fields.Many2one('velocity_composite.platform','Platform')
 
-    vc_roll_width = fields.Float("Roll Widht")
+    vc_roll_width = fields.Float("Roll Width")
     vc_width_uom = fields.Many2one("uom.uom","Width UoM")
     vc_roll_length = fields.Float("Roll Length")
     vc_length_uom = fields.Many2one("uom.uom","Length UoM")
