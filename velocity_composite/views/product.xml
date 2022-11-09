@@ -88,24 +88,23 @@
                 <field name="vc_customer" readonly="1" force_save="1"/>
                 <field name="vc_platform" readonly="1" force_save="1"/>
             </xpath>
-            <field name="uom_id" position="after">
+            <xpath expr="//field[@name='uom_po_id']" position="after">
                 <label for="vc_roll_width"/>
-                <div class="o_row" name="vc_roll_width">
+                <div name="vc_roll_width">
                     <field name="vc_roll_width" class="oe_inline"/>
-                    <field name="vc_width_uom" groups="uom.group_uom" options="{'no_create': True}"/>
+                    <field name="vc_width_uom" class="oe_inline"/>>
                 </div>
                 <label for="vc_roll_length"/>
-                <div class="o_row" name="vc_roll_length">
+                <div name="vc_roll_length">
                     <field name="vc_roll_length" class="oe_inline"/>
-                    <field name="vc_length_uom" groups="uom.group_uom" options="{'no_create': True}"/>
+                    <field name="vc_length_uom" class="oe_inline"/>
                 </div>
                 <label for="vc_roll_area"/>
-                <div class="o_row" name="vc_roll_area">
+                <div name="vc_roll_area">
                     <field name="vc_roll_area" class="oe_inline"/>
-                    <field name="vc_area_uom" groups="uom.group_uom" options="{'no_create': True}"/>
+                    <field name="vc_area_uom" class="oe_inline"/>
                 </div>
-            
-            </field>
+            </xpath>
         </field>
     </record>
 </odoo>
