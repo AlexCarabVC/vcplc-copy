@@ -8,16 +8,16 @@
             <xpath expr="//field[@name='barcode']" position="before">
                 <field name="vc_product_type_id"/>
             </xpath>
-            <xpath expr="//field[@name='default_code']" position="replace">
+            <!-- <xpath expr="//field[@name='default_code']" position="replace">
             </xpath>
 			<xpath expr="//div[@class='oe_title']/h1" position="after">
-                <label for="name" string="Product Code"/>
+                <label for="default_code" string="Product Code"/>
                     <h1>
                         <div class="d-flex">
                             <field class="text-break" name="default_code" placeholder="e.g. PROD001"/>
                         </div>
                     </h1>
-            </xpath>
+            </xpath> -->
         </field>
     </record>
 
@@ -30,7 +30,7 @@
             <field name="barcode" position="before">
                 <field name="vc_product_type_id" attrs="{'invisible': [('product_variant_count', '>', 1)]}"/>
             </field>
-            <xpath expr="//field[@name='default_code']" position="replace">
+            <!-- <xpath expr="//field[@name='default_code']" position="replace">
             </xpath>
             <xpath expr="//div[@class='oe_title']/h1" position="after">
                 <label for="name" string="Product Code"/>
@@ -39,9 +39,42 @@
                             <field class="text-break" name="default_code" placeholder="e.g. PROD001"/>
                         </div>
                     </h1>
+            </xpath> -->
+        </field>
+    </record>
+
+    <record id="product_template_form_view_vc_version_plm" model="ir.ui.view">
+        <field name="name">product.template.form.plm.vc</field>
+        <field name="model">product.template</field>
+        <field eval="8" name="priority"/>
+        <field name="inherit_id" ref="mrp_plm.product_template_only_form_inherit_version_plm"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="replace">
+            </xpath>
+            <xpath expr="//label[@for='default_code']" position="replace">
+            </xpath>
+            <xpath expr="//label[@for='version']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='version']" position="replace">
+            </xpath>
+            <xpath expr="//div[@class='o_row']" position="replace">
+            </xpath>
+            <xpath expr="//div[@class='oe_title']/h1" position="after">
+              <div class="oe_title">
+                <label for="name" string="Product Code"/>
+                    <h2>
+                        <div class="d-flex">
+                            <field class="text-break" name="default_code" placeholder="e.g. PROD001"/>
+                        </div>
+                    </h2>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='barcode']" position="after">
+                <field name="version"/>
             </xpath>
         </field>
     </record>
+
 
     <record id="product_template_form_view_vc" model="ir.ui.view">
         <field name="name">product.template.product.form</field>

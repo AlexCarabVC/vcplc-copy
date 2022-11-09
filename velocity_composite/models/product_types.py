@@ -2,7 +2,7 @@ from odoo import api, fields, models
 
 class ProductTypes(models.Model):
     _name = 'velocity_composite.product_types'
-    _description = 'Product Types'
+    _description = 'Refrigeration Types'
     
     name = fields.Char("Name", required=True)
     default_life = fields.Float("Default Shelf Life(Mins)")
