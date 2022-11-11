@@ -10,6 +10,9 @@
                     <field name="vc_po_qty"/>
                     <field name="vc_po_uom" groups="uom.group_uom" options="{'no_create': True}" />
                 </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="before">
+                    <field name="vc_unit_price"/>
+                </xpath>
                 <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom']" position="replace">
                     <field name="product_uom" invisible="1" options="{'no_create': True}"/>
                 </xpath>
@@ -133,7 +136,7 @@
                             <th name="th_date_req" class="text-center"><strong>Date Req.</strong></th>
                             <th name="th_quantity" class="text-end"><strong>Qty</strong></th>
                             <!-- <th name="th_po_quantity" class="text-end"><strong>PO Qty</strong></th> -->
-                            <th name="th_price_unit" class="text-end"><strong>Unit Price</strong></th>
+                            <th name="th_price_unit" class="text-end"><strong>PO Unit Price</strong></th>
                             <th name="th_amount" class="text-end"><strong>Amount</strong></th>
                         </tr>
                     </thead>
@@ -162,7 +165,7 @@
                                         <span t-field="line.vc_po_qty"/>
                                     </td> -->
                                     <td class="text-end">
-                                        <span t-field="line.price_unit"/>
+                                        <span t-field="line.vc_unit_price"/>
                                     </td>
                                     <td class="text-end">
                                         <span t-field="line.price_subtotal"
