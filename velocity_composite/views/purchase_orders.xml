@@ -136,7 +136,7 @@
                             <th name="th_date_req" class="text-center"><strong>Date Req.</strong></th>
                             <th name="th_quantity" class="text-end"><strong>Qty</strong></th>
                             <!-- <th name="th_po_quantity" class="text-end"><strong>PO Qty</strong></th> -->
-                            <th name="th_price_unit" class="text-end"><strong>PO Unit Price</strong></th>
+                            <th name="th_price_unit" class="text-end"><strong>Unit Price</strong></th>
                             <th name="th_amount" class="text-end"><strong>Amount</strong></th>
                         </tr>
                     </thead>
