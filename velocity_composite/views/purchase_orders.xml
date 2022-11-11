@@ -165,7 +165,8 @@
                                         <span t-field="line.vc_po_qty"/>
                                     </td> -->
                                     <td class="text-end">
-                                        <span t-field="line.vc_unit_price"/>
+                                        <!-- <span t-field="line.vc_unit_price"/> -->
+                                        <span t-esc="'%.2f'% line.vc_unit_price"/>
                                     </td>
                                     <td class="text-end">
                                         <span t-field="line.price_subtotal"
