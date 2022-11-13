@@ -18,3 +18,5 @@ from . import purchase_orders
 from . import projects
 from . import crm
 from . import product_supplier
+from . import sale_orders
+from . import blanket_sale_orders
