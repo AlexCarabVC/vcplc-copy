@@ -5,6 +5,7 @@ from . import industry
 from . import product_categories
 from . import product_specifications
 from . import product_types
+from . import ply
 from . import products
 from . import freezer_logs
 from . import maintenance_equipments

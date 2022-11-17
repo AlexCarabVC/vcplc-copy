@@ -44,6 +44,7 @@
         'views/product_categories.xml',
         'views/product_specifications.xml',
         'views/product_types.xml',
+        'views/ply.xml',
         'views/product.xml',
         'views/freezer_logs.xml',
         'views/stock_locations.xml',

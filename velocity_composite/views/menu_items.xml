@@ -33,5 +33,7 @@
               action="action_velocity_product_categories"/>
     <menuitem name="Blanket Orders" id="menu_velocity_blanket_orders" parent="menu_velocity_sales"
               action="action_blanket_order"/>
+    <menuitem name="Ply" id="menu_velocity_ply" parent="menu_velocity_configuration"
+              action="action_velocity_ply"/>
     </data>
 </odoo>

@@ -24,3 +24,5 @@ access_blanket_sale_line_user,velocity_composite.blanket_sale_line,model_velocit
 access_blanket_sale_line_admin,velocity_composite.blanket_sale_line,model_velocity_composite_blanket_sale_line,base.group_system,1,1,1,1
 access_order_schedule_user,velocity_composite.order_schedule,model_velocity_composite_order_schedule,base.group_user,1,0,0,0
 access_order_schedule_admin,velocity_composite.order_schedule,model_velocity_composite_order_schedule,base.group_system,1,1,1,1
+access_ply_user,velocity_composite.ply,model_velocity_composite_ply,base.group_user,1,0,0,0
+access_ply_admin,velocity_composite.ply,model_velocity_composite_ply,base.group_system,1,1,1,1
