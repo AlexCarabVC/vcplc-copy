@@ -1,0 +1,32 @@
+from odoo import models, fields, api
+
+class Ply(models.Model):
+    _name = 'velocity_composite.ply'
+    _description = 'Ply'
+
+    name = fields.Many2one('product.template','Ply Name')
+    product_id = fields.Many2one('product.template','Product')
+    sequence = fields.Integer('Sequence')
+    vc_surface_area = fields.Float('Surface Area')
+    vc_surface_area_uom = fields.Many2one("uom.uom","Surface Area UoM")
+    vc_abs_length = fields.Float('Abs Length')
+    vc_abs_length_uom = fields.Many2one("uom.uom","Abs Length UoM")
+    vc_abs_width = fields.Float('Abs Width')
+    vc_abs_width_uom = fields.Many2one("uom.uom","Abs Width UoM")
+    vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area')
+    vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
+
+    @api.onchange('name')
+    def onchange_product(self):
+        for record in self:
+            record.vc_surface_area = record.name.vc_surface_area
+            record.vc_abs_length = record.name.vc_abs_length
+            record.vc_abs_width = record.name.vc_abs_width
+            record.vc_abs_length_uom = record.name.vc_abs_length_uom
+            record.vc_abs_width_uom = record.name.vc_abs_width_uom
+            record.vc_surface_area_uom = record.name.vc_surface_area_uom
+
+    @api.depends('vc_abs_length','vc_abs_width')
+    def _compute_abs_area(self):
+        for record in self:
+            record.vc_abs_area = record.vc_abs_length * record.vc_abs_width

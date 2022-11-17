@@ -5,6 +5,17 @@ class Products(models.Model):
     
     vc_product_type_id = fields.Many2one('velocity_composite.product_types', 'VC Refrigeration Type')
 
+    def action_ply(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Ply',
+            'res_model': 'velocity_composite.ply',
+            'view_mode': 'tree',
+            'domain': [('product_id', '=', self.product_tmpl_id.id)],
+            'context': {'default_product_id': self.id}
+        }
+
     @api.onchange('vc_projectcode')
     def onchange_vc_projectcode(self):
         for record in self:
@@ -30,6 +41,46 @@ class ProductTemplate(models.Model):
     vc_length_uom = fields.Many2one("uom.uom","Length UoM")
     vc_roll_area = fields.Float("Roll Area")
     vc_area_uom = fields.Many2one("uom.uom","Area UoM")
+
+    vc_is_ply = fields.Boolean('Is Ply')
+    vc_surface_area = fields.Float('Surface Area')
+    vc_surface_area_uom = fields.Many2one("uom.uom","Surface Area UoM")
+    vc_abs_length = fields.Float('Abs Length')
+    vc_abs_length_uom = fields.Many2one("uom.uom","Abs Length UoM")
+    vc_abs_width = fields.Float('Abs Width')
+    vc_abs_width_uom = fields.Many2one("uom.uom","Abs Width UoM")
+    vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area')
+    vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
+
+    vc_ply_count = fields.Integer('Ply Count', compute='_compute_ply_count', compute_sudo=True)
+    vc_ply_ids = fields.One2many('velocity_composite.ply', 'product_id', string='Ply')
+
+    @api.depends('vc_abs_length','vc_abs_width')
+    def _compute_abs_area(self):
+        for record in self:
+            record.vc_abs_area = record.vc_abs_length * record.vc_abs_width
+
+
+    @api.depends('vc_ply_ids')
+    def _compute_ply_count(self):
+        ply_data = self.env['velocity_composite.ply'].sudo().read_group([('product_id', '=', self.id)], ['product_id'],
+                                                                    ['product_id'])
+        count = sum([r['product_id_count'] for r in ply_data])
+        for record in self:
+            record.vc_ply_count = count
+
+    def action_ply(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Ply',
+            'res_model': 'velocity_composite.ply',
+            'view_mode': 'tree',
+            'domain': [('product_id', '=', self.id)],
+            'context': {'default_product_id': self.id}
+        }
+
+
     
     @api.depends('product_variant_ids', 'product_variant_ids.vc_product_type_id')
     def _compute_product_type(self):

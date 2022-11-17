@@ -28,7 +28,11 @@
                 'stock_picking_batch',
                 'crm',
                 'project',
-                'mrp_plm'],
+                'mrp_plm',
+                'sale',
+                'sale_management',
+                'mail',
+                'sales_team'],
 
     # always loaded
     'data': [
@@ -40,6 +44,7 @@
         'views/product_categories.xml',
         'views/product_specifications.xml',
         'views/product_types.xml',
+        'views/ply.xml',
         'views/product.xml',
         'views/freezer_logs.xml',
         'views/stock_locations.xml',
@@ -53,6 +58,8 @@
         'views/projects.xml',
         'views/crm.xml',
         'views/product_supplier.xml',
+        'views/sale_order.xml',
+        'views/blanket_orders.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
         

@@ -19,6 +19,24 @@ class StockMoves(models.Model):
         for record in self:
             record.vc_total_time = (record.vc_total_hours * 60)
     
+    @api.onchange('lot_id')
+    def _onchange_lot_id(self):
+        for record in self:
+            tracking_enabled = record.lot_id.product_id.vc_product_type_id.product_tracking
+            if record.lot_id and tracking_enabled:
+                last_move = record.env['stock.move.line'].sudo().search(['&','&','&',
+                                                             ('lot_id','=',record.lot_id),
+                                                             ('state','=', 'done'),
+                                                             ('picking_id','!=',False),
+                                                             '|',
+                                                             ('location_id.vc_is_freezer','=',True),
+                                                             ('location_dest_id.vc_is_freezer','=',True)
+                                                             ], limit = 1, order='id desc')
+                if last_move.location_id.vc_is_freezer:
+                    delta = record.picking_id.date_done or record.picking_id.scheduled_date - last_move.picking_id.date_done 
+                    sec = delta.total_seconds()
+                    record.vc_total_hours = sec / (60 * 60)
+    
     def _action_done(self):
         lot_data = {}
         for record in self:

@@ -74,7 +74,7 @@
       <field name="name">Freezer Movements</field>
       <field name="res_model">stock.move.line</field>
       <field name="view_mode">tree,form</field>
-      <field name="domain">[('vc_required_process_time','=',True),('id','=',active_id)]</field>
+      <field name="domain">[('vc_required_process_time','=',True),('lot_id','=',active_id)]</field>
     </record>
 
 </odoo>

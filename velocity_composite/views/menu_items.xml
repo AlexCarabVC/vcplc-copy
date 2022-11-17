@@ -6,6 +6,7 @@
 
     <!-- menu categories -->
     <menuitem name="Operations" groups="mrp.group_mrp_user" sequence="1" id="menu_velocity_operations" parent="menu_velocity_root"/>
+    <menuitem name="Orders" groups="sales_team.group_sale_salesman" sequence="2" id="menu_velocity_sales" parent="menu_velocity_root"/>
     <menuitem name="Freezer" sequence="2" id="menu_velocity_freezer" parent="menu_velocity_root"/>
     <menuitem name="Configurations" sequence="100" groups="base.group_system" id="menu_velocity_configuration" parent="menu_velocity_root"/>
 
@@ -24,11 +25,15 @@
               action="action_product_types"/>
     <menuitem name="Nests" id="menu_velocity_nests" parent="menu_velocity_operations"
               action="action_mrp_nest"/>
-    <menuitem name="Platform" id="menu_velocity_platform" parent="menu_velocity_configuration"
+    <menuitem name="Platforms" id="menu_velocity_platform" parent="menu_velocity_configuration"
               action="action_velocity_platform"/>
-    <menuitem name="Industry" id="menu_velocity_industry" parent="menu_velocity_configuration"
+    <menuitem name="Industries" id="menu_velocity_industry" parent="menu_velocity_configuration"
               action="action_velocity_industry"/>
-    <menuitem name="VC Product Category" id="menu_velocity_product_categories" parent="menu_velocity_configuration"
+    <menuitem name="Product Categories" id="menu_velocity_product_categories" parent="menu_velocity_configuration"
               action="action_velocity_product_categories"/>
+    <menuitem name="Blanket Orders" id="menu_velocity_blanket_orders" parent="menu_velocity_sales"
+              action="action_blanket_order"/>
+    <menuitem name="Ply" id="menu_velocity_ply" parent="menu_velocity_configuration"
+              action="action_velocity_ply"/>
     </data>
 </odoo>
