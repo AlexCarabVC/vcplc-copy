@@ -1,0 +1,118 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="blanket_order_tree_view">
+      <field name="name">Blanket Sales Order</field>
+      <field name="model">velocity_composite.blanket_sale</field>
+      <field name="arch" type="xml">
+        <tree >
+          <field name="name"/>
+          <field name="partner_id" />
+          <field name="value" />
+          <field name="start_date" />
+          <field name="end_date" />
+          <field name="state"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="blanket_order_form_view">
+      <field name="name">Blanket Sales Order</field>
+      <field name="model">velocity_composite.blanket_sale</field>
+      <field name="arch" type="xml">
+        <form string="Manufacturing Nests">
+            <header>
+                <field name="state" widget="statusbar"/>
+            </header>
+            <sheet>
+                <div name="button_box" class="oe_button_box">
+                  <button name="%(action_sale_order_vc)d" class="oe_stat_button" icon="fa-bars" type="action">
+                    <div class="o_form_field o_stat_info">
+                      <span class="o_stat_text">
+                          <field name="sale_order_count"/>
+                          <span> Sale Orders</span>
+                      </span>
+                    </div>
+                  </button>
+                  <button name="%(action_sale_line_order_vc)d" class="oe_stat_button" icon="fa-bars" type="action">
+                    <div class="o_form_field o_stat_info">
+                      <span class="o_stat_text">
+                          <field name="sale_order_lines_count"/>
+                          <span> Sale Order Lines</span>
+                      </span>
+                    </div>
+                  </button>
+                </div>
+                <h1>
+                    <field name="name" />
+                </h1>
+                <group>
+                <group>
+                    <field name="currency_id" invisible="1" />
+                    <field name="partner_id" />
+                    <field name="phone" />
+                    <field name="email" />
+                </group>
+                <group>
+                    <field name="value"/>
+                    <field name="start_date" />
+                    <field name="end_date" />
+                    <field name="company_id" invisible="1"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                </group>
+                <notebook>
+                    <page string="Order Lines" name="order_lines">
+                        <field name="order_line_ids">
+                            <tree editable="top">
+                                <field name="sequence" widget="handle" />
+                                <field name="product_id" />
+                                <field name="currency_id" invisible="1" />
+                                <field name="agreed_unit_price" />
+                                <field name="agreed_quantity" />
+                                <field name="product_uom_id" />
+                                <field name="quantity_clip_rate"/>
+                                <field name="quantity_order_till_date"/>
+                                <field name="balance_quantity" optional="show"/>
+                                <field name="percentage_done" widget="progressbar" optional="show"/>
+                                <field name="start_date"/>
+                                <field name="blanket_sale_id" invisible="1"/>
+                                <field name="company_id" invisible="1"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Schedule" name="schedule">
+                        <field name="schedule_line_ids">
+                            <tree editable="top">
+                                <field name="delivery_date"/>
+                                <field name="product_id" />
+                                <field name="qty_to_delivered" />
+                                <field name="company_id" invisible="1"/>
+                                <field name="blanket_sale_id" invisible="1"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+            <div class="oe_chatter">
+                <field name="message_follower_ids" groups="base.group_user"/>
+                <field name="message_ids"/>
+            </div>
+        </form>
+      </field>
+    </record>
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="action_blanket_order">
+      <field name="name">Blanket Sales Order</field>
+      <field name="res_model">velocity_composite.blanket_sale</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+
+    
+
+  </data>
+</odoo>
