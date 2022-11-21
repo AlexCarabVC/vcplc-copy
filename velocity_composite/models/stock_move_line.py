@@ -25,7 +25,7 @@ class StockMoves(models.Model):
             tracking_enabled = record.lot_id.product_id.vc_product_type_id.product_tracking
             if record.lot_id and tracking_enabled:
                 last_move = record.env['stock.move.line'].sudo().search(['&','&','&',
-                                                             ('lot_id','=',record.lot_id),
+                                                             ('lot_id','=',record.lot_id.id),
                                                              ('state','=', 'done'),
                                                              ('picking_id','!=',False),
                                                              '|',
