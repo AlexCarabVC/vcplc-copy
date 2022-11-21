@@ -2,7 +2,7 @@
     <data>
     
     <!-- Top menu item -->
-    <menuitem name="Velocity Composites" id="menu_velocity_root"/>
+    <menuitem name="Velocity Composites" id="menu_velocity_root" web_icon="velocity_composite,static/description/icon.png"/>
 
     <!-- menu categories -->
     <menuitem name="Operations" groups="mrp.group_mrp_user" sequence="1" id="menu_velocity_operations" parent="menu_velocity_root"/>
