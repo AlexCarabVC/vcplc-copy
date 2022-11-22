@@ -1,3 +1,4 @@
+from datetime import timedelta
 from odoo import models, fields, api
 
 class LotTracker(models.Model):
@@ -13,8 +14,8 @@ class Lots(models.Model):
     _inherit = 'stock.lot'
     
     vc_remaining_life = fields.Float("Remaining Life(Mins)")
-    vc_remaining_life_hrs = fields.Float("Remaining Life(Hrs)", compute="_compute_remaining_life_hrs", store=True)
-    vc_actual_life_hrs = fields.Float("Actual Life(Hrs)", compute="_compute_actual_life_hrs", store=True)
+    vc_remaining_life_hrs = fields.Float("Ambient Expiry(Hrs)", compute="_compute_remaining_life_hrs", store=True)
+    vc_actual_life_hrs = fields.Float("-18 Exipry(Hr)", compute="_compute_actual_life_hrs", store=True)
     vc_actual_life = fields.Float("Actual Life(Mins)")
     vc_show_life = fields.Boolean("Show Life Parameters", compute="_compute_show_life", store=True)
     vc_components = fields.One2many("velocity_composite.lot_tracker", "lot_id", "Components")
@@ -41,5 +42,6 @@ class Lots(models.Model):
             rec.product_id.vc_product_type_id.product_tracking:
                 rec.vc_actual_life = rec.product_id.vc_product_type_id.default_life
                 rec.vc_remaining_life = rec.product_id.vc_product_type_id.default_life
+                rec.expiration_date = fields.datetime.now() + timedelta(minutes=rec.vc_actual_life)
         return rec
                 
