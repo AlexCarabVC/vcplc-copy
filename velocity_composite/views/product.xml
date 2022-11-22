@@ -92,7 +92,7 @@
                 <label for="vc_roll_width"/>
                 <div name="vc_roll_width">
                     <field name="vc_roll_width" class="oe_inline"/>
-                    <field name="vc_width_uom" class="oe_inline"/>>
+                    <field name="vc_width_uom" class="oe_inline"/>
                 </div>
                 <label for="vc_roll_length"/>
                 <div name="vc_roll_length">
@@ -105,6 +105,35 @@
                     <field name="vc_area_uom" class="oe_inline"/>
                 </div>
             </xpath>
+            <xpath expr="//field[@name='product_variant_id']" position="after">
+                <field name="vc_is_ply"/>
+                <label for="vc_surface_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}"/>
+                <div name="vc_surface_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}">
+                    <field name="vc_surface_area" class="oe_inline"/>
+                    <field name="vc_surface_area_uom" class="oe_inline"/>
+                </div>
+                <label for="vc_abs_length" attrs="{'invisible': [('vc_is_ply', '=', False)]}"/>
+                <div name="vc_abs_length" attrs="{'invisible': [('vc_is_ply', '=', False)]}">
+                    <field name="vc_abs_length" class="oe_inline"/>
+                    <field name="vc_abs_length_uom" class="oe_inline"/>
+                </div>
+                <label for="vc_abs_width" attrs="{'invisible': [('vc_is_ply', '=', False)]}"/>
+                <div name="vc_abs_width" attrs="{'invisible': [('vc_is_ply', '=', False)]}">
+                    <field name="vc_abs_width" class="oe_inline"/>
+                    <field name="vc_abs_width_uom" class="oe_inline"/>
+                </div>
+                <label for="vc_abs_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}"/>
+                <div name="vc_abs_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}">
+                    <field name="vc_abs_area" class="oe_inline" style="min-width: 108px;"/>
+                    <field name="vc_abs_area_uom" class="oe_inline"/>
+                </div>
+            </xpath>
+
+            <div name="button_box" position="inside">
+              <button class="oe_stat_button" type="object" name="action_ply" icon="fa-pencil-square-o" attrs="{'invisible': [('vc_is_ply', '!=', False)]}">
+                <field name="vc_ply_count" widget="statinfo" string="Ply"/>
+              </button>
+            </div>
         </field>
     </record>
 </odoo>

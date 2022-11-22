@@ -1,0 +1,45 @@
+<odoo>
+    <record id="action_velocity_ply" model="ir.actions.act_window">
+        <field name="name">Ply</field>
+        <field name="res_model">velocity_composite.ply</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree</field>
+        <field name="domain"></field>
+        <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ply
+                </p>
+        </field>
+    </record>
+
+    <record id="velocity_ply_tree" model="ir.ui.view">
+        <field name="name">Ply</field>
+        <field name="model">velocity_composite.ply</field>
+        <field name="arch" type="xml">
+            <tree string="Ply" editable="bottom">
+                <field name="product_id" attrs="{'readonly': [('product_id', '!=', False)]}" force_save="1"/>
+                <field name="name" required="1" domain="[('vc_is_ply', '=', True)]"/>
+                <field name="sequence"/>
+                <field name="vc_surface_area"/>
+                <field name="vc_surface_area_uom"/>
+                <field name="vc_abs_length"/>
+                <field name="vc_abs_length_uom"/>
+                <field name="vc_abs_width"/>
+                <field name="vc_abs_width_uom"/>
+                <field name="vc_abs_area"/>
+                <field name="vc_abs_area_uom"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="model_velocity_composite" model="ir.actions.server">
+            <field name="name">Update Fields</field>
+            <field name="model_id" ref="velocity_composite.model_velocity_composite_ply"/>
+            <field name="binding_model_id" ref="velocity_composite.model_velocity_composite_ply"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.update_dimensions()</field>
+        </record>
+
+
+</odoo>

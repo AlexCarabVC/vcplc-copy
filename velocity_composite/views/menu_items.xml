@@ -2,7 +2,7 @@
     <data>
     
     <!-- Top menu item -->
-    <menuitem name="Velocity Composites" id="menu_velocity_root"/>
+    <menuitem name="Velocity Composites" id="menu_velocity_root" web_icon="velocity_composite,static/description/icon.png"/>
 
     <!-- menu categories -->
     <menuitem name="Operations" groups="mrp.group_mrp_user" sequence="1" id="menu_velocity_operations" parent="menu_velocity_root"/>
@@ -33,5 +33,7 @@
               action="action_velocity_product_categories"/>
     <menuitem name="Blanket Orders" id="menu_velocity_blanket_orders" parent="menu_velocity_sales"
               action="action_blanket_order"/>
+    <menuitem name="Ply" id="menu_velocity_ply" parent="menu_velocity_configuration"
+              action="action_velocity_ply"/>
     </data>
 </odoo>
