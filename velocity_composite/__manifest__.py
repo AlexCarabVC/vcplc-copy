@@ -32,7 +32,8 @@
                 'sale',
                 'sale_management',
                 'mail',
-                'sales_team'],
+                'sales_team',
+                'product_expiry'],
 
     # always loaded
     'data': [
