@@ -39,11 +39,11 @@ class ProductTemplate(models.Model):
     vc_width_uom = fields.Many2one("uom.uom","Width UoM")
     vc_roll_length = fields.Float("Roll Length")
     vc_length_uom = fields.Many2one("uom.uom","Length UoM")
-    vc_roll_area = fields.Float("Roll Area")
+    vc_roll_area = fields.Float("Roll Area",digits=(15, 5))
     vc_area_uom = fields.Many2one("uom.uom","Area UoM")
 
     vc_is_ply = fields.Boolean('Is Ply')
-    vc_surface_area = fields.Float('Surface Area')
+    vc_surface_area = fields.Float('Surface Area',digits=(15, 5))
     vc_surface_area_uom = fields.Many2one("uom.uom","Surface Area UoM")
     vc_abs_length = fields.Float('Abs Length')
     vc_abs_length_uom = fields.Many2one("uom.uom","Abs Length UoM")
