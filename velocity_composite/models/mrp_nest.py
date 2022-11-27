@@ -33,7 +33,7 @@ class NestComponents(models.Model):
         for record in self:
             record.qty_ratio = (record.qty_consumed or record.qty_to_consume)/ (record.qty_to_consume or 1) 
     
-    def _prepare_stock_moves(self, source_location_id, dest_location_id):
+    def _prepare_stock_moves(self, source_location_id, dest_location_id, stock_move=False):
         vals = {
             'name': self.product_id.display_name,
             'product_id': self.product_id.id,
@@ -49,6 +49,10 @@ class NestComponents(models.Model):
             #'origin_returned_move_id': nest_line.move_id.id,
             #'procure_method': 'make_to_stock',
         }
+        if stock_move and stock_move.quantity_done <= self.qty_consumed:
+            return False
+        if stock_move and stock_move.quantity_done > self.qty_consumed:
+            vals['product_uom_qty'] = stock_move.quantity_done - self.qty_consumed
         return vals
 
 class MRPNest(models.Model):
@@ -68,13 +72,20 @@ class MRPNest(models.Model):
         picking_type_id = self.env.company.vc_picking_operation
         if not picking_type_id or not picking_type_id.default_location_src_id or not picking_type_id.default_location_dest_id:
             raise ValidationError("Please configure the Picking Operation. Before proceding with Nest.")
+        
         if picking_type_id.default_location_src_id.id == picking.location_id.id:
             return_picking = picking.copy({
                 'location_id': picking.location_dest_id.id,
                 'location_dest_id': picking.location_id.id,
                 'vc_nest_id': self.id,
-                'move_ids': list(map(lambda x: (0,0,x._prepare_stock_moves(picking.location_id.id, picking.location_dest_id.id)), 
-                                                self.component_ids))    
+                'move_ids': list(filter(lambda x: x,
+                                 map(lambda x: (0,0,
+                                    x[0]._prepare_stock_moves(x[1].location_dest_id.id, 
+                                                             x[1].location_id.id, 
+                                                             x[1]) 
+                                    ),
+                                    zip(self.component_ids, picking.move_ids)
+                                    )))
             })
             return return_picking
         return    
@@ -132,6 +143,7 @@ class MRPNest(models.Model):
         picking['move_ids'] = moves_data
         #picking['move_ids_without_package'] = moves
         self.env['stock.picking'].sudo().create(picking)
+        self.state = 'Confirmed'
         
     def button_close(self):
         for record in self.mapped('component_ids'):
@@ -142,7 +154,8 @@ class MRPNest(models.Model):
             mo.vc_total_production_time = self.total_production_time
             mo.action_generate_serial()
             mo.button_mark_done()
-        
+        picking = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id), ('state','=','done')], order='id desc', limit=1)
+        self.return_picking(picking)
         self.state = 'Close'
         
     def unlink(self):
