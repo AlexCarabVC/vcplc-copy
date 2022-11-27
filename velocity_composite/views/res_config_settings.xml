@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.vc</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block o_not_app" 
+                     string="Velocity" 
+                     data-string="Velocity" 
+                     data-key="velocity_composite">
+                    <h2>Manufacturing</h2>
+                    <div class="row mt16 o_settings_container" name="manufacturing_container">
+                        <div class="col-12 col-lg-6 o_setting_box" id="picking_operation">
+                            <div class="o_setting_left_pane">
+                                
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="picking_operation"/>
+                                <field name="picking_operation"/>
+                                <div class="text-muted">
+                                    Picking Operation for Manufacturing Orders
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_open_settings_vc" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_id" ref="res_config_settings_view_form"/>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'velocity_composite', 'bin_size': False}</field>
+    </record>
+</odoo>

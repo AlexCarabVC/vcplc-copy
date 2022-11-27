@@ -35,11 +35,11 @@
                       </span>
                     </div>
                   </button>
-                  <button name="%(action_stock_picking_batch_nest)d" class="oe_stat_button" icon="fa-bars" type="action">
+                  <button name="%(action_stock_picking_nest)d" class="oe_stat_button" icon="fa-bars" type="action">
                     <div class="o_form_field o_stat_info">
                       <span class="o_stat_text">
-                          <field name="batch_transfer_count"/>
-                          <span> Batch Transfers</span>
+                          <field name="transfer_count"/>
+                          <span>Transfers</span>
                       </span>
                     </div>
                   </button>

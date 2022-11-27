@@ -3,7 +3,7 @@ from odoo import models, fields, api
 class StockMoves(models.Model):
     _inherit = 'stock.move.line'
     
-    vc_total_hours = fields.Float("Time Deduction (Hrs)")
+    vc_total_hours = fields.Float("Time Deduction (Hrs)", readonly=False, compute="_compute_total_deduction", store=True)
     vc_total_time = fields.Float("Total Time(Mins)", compute="_compute_total_time", store=True)
     vc_required_process_time = fields.Boolean("Process time required", 
                                             compute="_compute_required_process_time", store=True)
@@ -19,8 +19,7 @@ class StockMoves(models.Model):
         for record in self:
             record.vc_total_time = (record.vc_total_hours * 60)
     
-    @api.onchange('lot_id')
-    def _onchange_lot_id(self):
+    def _compute_ambient_time(self):
         for record in self:
             tracking_enabled = record.lot_id.product_id.vc_product_type_id.product_tracking
             if record.lot_id and tracking_enabled:
@@ -36,6 +35,14 @@ class StockMoves(models.Model):
                     delta = record.picking_id.date_done or record.picking_id.scheduled_date - last_move.picking_id.date_done 
                     sec = delta.total_seconds()
                     record.vc_total_hours = sec / (60 * 60)
+                    
+    @api.depends('lot_id')
+    def _compute_total_deduction(self):
+        self._compute_ambient_time()
+        
+    @api.onchange('lot_id')
+    def _onchange_lot_id(self):
+        self._compute_ambient_time()
     
     def _action_done(self):
         lot_data = {}
@@ -57,5 +64,7 @@ class StockMoves(models.Model):
             lot = lot_data[key]['lot']
             if not lot:
                 lot = self.env['stock.lot'].sudo().search([('name','=',key)], limit=1)
-            lot.vc_remaining_life -= lot_data[key]['time']   
+            lot.vc_remaining_life -= lot_data[key]['time']
+            for component in lot.vc_components:
+                component.remaining_life -= lot_data[key]['time']
         return res

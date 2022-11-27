@@ -5,6 +5,7 @@ class StockLocations(models.Model):
     
     vc_equipment_id = fields.Many2one("maintenance.equipment","Equipment")
     vc_is_freezer = fields.Boolean("Is Freezer?")
+    vc_is_ambient_location = fields.Boolean("Is Ambient Location")
     
     def _update_location(self):
         for record in self:
