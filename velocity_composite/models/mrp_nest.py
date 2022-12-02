@@ -153,7 +153,9 @@ class MRPNest(models.Model):
         for mo in self.manufacturing_ids:
             mo.vc_total_production_time = self.total_production_time
             mo.action_generate_serial()
-            mo.button_mark_done()
+            res = mo.button_mark_done()
+            if res is not True:
+                return res
         picking = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id), ('state','=','done')], order='id desc', limit=1)
         self.return_picking(picking)
         self.state = 'Close'
