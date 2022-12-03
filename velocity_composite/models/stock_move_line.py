@@ -7,7 +7,7 @@ class StockMoves(models.Model):
     vc_total_time = fields.Float("Total Time(Mins)", compute="_compute_total_time", store=True)
     vc_required_process_time = fields.Boolean("Process time required", 
                                             compute="_compute_required_process_time", store=True)
-    vc_total_lot_quantity = fields.Float("Total Lot Quantity", related="lot_id.product_qty", store=True)
+    vc_total_lot_quantity = fields.Float("Total Lot Quantity", compute="_compute_available_quantity", store=True)
     
     @api.depends('product_id','product_id.vc_product_type_id')
     def _compute_required_process_time(self):
@@ -23,7 +23,6 @@ class StockMoves(models.Model):
         for record in self:
             tracking_enabled = record.lot_id.product_id.vc_product_type_id.product_tracking
             is_freezer = record.location_dest_id.vc_is_freezer 
-            record.vc_total_hours = 0
             if record.lot_id and tracking_enabled and is_freezer:
                 last_move = record.env['stock.move.line'].sudo().search([
                                                              ('lot_id','=',record.lot_id.id),
@@ -70,3 +69,11 @@ class StockMoves(models.Model):
             for component in lot.vc_components:
                 component.remaining_life -= lot_data[key]['time']
         return res
+    
+    @api.depends('lot_id','location_id')
+    def _compute_available_quantity(self):
+        for record in self:
+            record.vc_total_lot_quantity = 0
+            if record.lot_id and record.location_id:
+                record.vc_total_lot_quantity = self.env['stock.quant'].sudo()._get_available_quantity(record.product_id, record.location_id, record.lot_id)
+            

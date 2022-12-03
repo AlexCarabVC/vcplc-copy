@@ -5,4 +5,17 @@ class StockBatchPicking(models.Model):
     
     vc_nest_id = fields.Many2one("velocity_composite.mrp_nest","Nest", copy=False)
     
+    def _action_done(self):
+        res = super(StockBatchPicking, self)._action_done()
+        for record in self:
+            if record.vc_nest_id and record.vc_nest_id.state == 'Close':
+                for lot in record.vc_nest_id.mapped('manufacturing_ids.lot_producing_id'):
+                    if lot.vc_components:
+                        remaining_life = []
+                        for component in lot.vc_components:
+                            component.remaining_life = component.lot_id.vc_remaining_life_hrs
+                            remaining_life.append(component.lot_id.vc_remaining_life_hrs)
+                        if remaining_life:
+                            lot.vc_remaining_life = min(remaining_life)
+        return res
     

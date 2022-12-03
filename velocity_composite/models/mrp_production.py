@@ -18,6 +18,7 @@ class MRPProduction(models.Model):
                                                         'production_id': self.id
                                                     }) for x in self.move_raw_ids.mapped('lot_ids')]
                                     })
-        return res
+        return 
 
+    
     

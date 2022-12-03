@@ -47,8 +47,11 @@ class NestComponents(models.Model):
             #'picking_type_id': new_picking.picking_type_id.id,
             #'warehouse_id': self.picking_id.picking_type_id.warehouse_id.id,
             #'origin_returned_move_id': nest_line.move_id.id,
-            #'procure_method': 'make_to_stock',
+            'move_dest_ids': [(6,0,self.stock_move.ids)]
         }
+        if stock_move:
+            vals['move_dest_ids'] = [(6,0, self.stock_move.mapped('move_orig_ids').ids)]
+            vals['procure_method'] = 'make_to_order'
         if stock_move and stock_move.quantity_done <= self.qty_consumed:
             return False
         if stock_move and stock_move.quantity_done > self.qty_consumed:
@@ -125,8 +128,8 @@ class MRPNest(models.Model):
     def button_reset(self):
         self.manufacturing_ids.write({'vc_nest_id': False})
         self.component_ids = False
-        batches = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id)])
-        batches.unlink()
+        picking = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id)])
+        picking.unlink()
         self.state = 'Draft'
             
     def button_confirm(self):
@@ -135,6 +138,7 @@ class MRPNest(models.Model):
         key = (lambda x : x.product_id.id)
         for key, group in groupby(sorted(self.manufacturing_ids.mapped('move_raw_ids'), key=key), key=key):
             moves = self.env['stock.move'].concat(*list(group))
+            moves.write({'procure_method':'make_to_order'})
             nest_line_id = self.env['velocity_composite.mrp_nest_lines'].sudo().create({
                 'stock_move': [(6,0, moves.ids)],
                 'nest_id': self.id
@@ -148,14 +152,20 @@ class MRPNest(models.Model):
     def button_close(self):
         for record in self.mapped('component_ids'):
             for move in record.stock_move:
-                move.quantity_done = record.qty_to_consume * record.qty_ratio
+                move.quantity_done = move.product_qty * record.qty_ratio
             
         for mo in self.manufacturing_ids:
-            mo.vc_total_production_time = self.total_production_time
-            mo.action_generate_serial()
-            res = mo.button_mark_done()
-            if res is not True:
-                return res
+            if mo.state != 'done':
+                mo.vc_total_production_time = self.total_production_time
+                if mo.unreserve_visible:
+                    mo.do_unreserve()
+                mo.action_assign()
+                mo.qty_producing = mo.product_qty
+                if mo.product_tracking not in ["none",False] and not mo.lot_producing_id:    
+                    mo.action_generate_serial()
+                res = mo.button_mark_done()
+                if res is not True:
+                    return res
         picking = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id), ('state','=','done')], order='id desc', limit=1)
         self.return_picking(picking)
         self.state = 'Close'
