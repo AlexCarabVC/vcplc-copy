@@ -6,6 +6,7 @@ class LotTracker(models.Model):
     _description = 'Lot Tracker'
     
     lot_id = fields.Many2one("stock.lot", "Lot", ondelete="restrict")
+    component_lot_id = fields.Many2one("stock.lot","Component", ondelete="restrict")
     remaining_life = fields.Float("Remaning Life(Hrs)")
     actual_life = fields.Float("Actual Life(Hrs)")
     production_id = fields.Many2one("mrp.production","Production Order")

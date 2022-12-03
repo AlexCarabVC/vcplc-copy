@@ -13,8 +13,8 @@ class StockBatchPicking(models.Model):
                     if lot.vc_components:
                         remaining_life = []
                         for component in lot.vc_components:
-                            component.remaining_life = component.lot_id.vc_remaining_life_hrs
-                            remaining_life.append(component.lot_id.vc_remaining_life_hrs)
+                            component.remaining_life = component.component_lot_id.vc_remaining_life_hrs
+                            remaining_life.append(component.component_lot_id.vc_remaining_life)
                         if remaining_life:
                             lot.vc_remaining_life = min(remaining_life)
         return res

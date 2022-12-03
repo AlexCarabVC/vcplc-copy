@@ -55,7 +55,7 @@ class NestComponents(models.Model):
         if stock_move and stock_move.quantity_done <= self.qty_consumed:
             return False
         if stock_move and stock_move.quantity_done > self.qty_consumed:
-            vals['product_uom_qty'] = stock_move.quantity_done - self.qty_consumed
+            vals['product_uom_qty'] = stock_move.quantity_done - (self.qty_consumed or self.qty_to_consume)
         return vals
 
 class MRPNest(models.Model):
@@ -152,7 +152,9 @@ class MRPNest(models.Model):
     def button_close(self):
         for record in self.mapped('component_ids'):
             for move in record.stock_move:
+                move._do_unreserve()
                 move.quantity_done = move.product_qty * record.qty_ratio
+                move._action_assign(move.quantity_done)
             
         for mo in self.manufacturing_ids:
             if mo.state != 'done':
