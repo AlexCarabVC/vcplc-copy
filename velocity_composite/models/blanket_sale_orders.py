@@ -30,6 +30,12 @@ class BlanketSaleOrder(models.Model):
         for record in self:
             record.sale_order_lines_count = self.env['sale.order.line'].sudo().search_count([('order_id.blanket_sale_id','=', record.id)])
     
+    def get_product_line(self, product_id):
+        self.ensure_one()
+        blanker_order_line = self.order_line_ids.filtered(lambda x : x.product_id.id == product_id.id)
+        return blanker_order_line and blanker_order_line[0] or False
+        
+            
 class BlanketSaleOrderLines(models.Model):
     _name = 'velocity_composite.blanket_sale_line'
     _description = 'Blanket Sale Order Lines'
@@ -45,16 +51,21 @@ class BlanketSaleOrderLines(models.Model):
     agreed_quantity = fields.Float("Quantity Agreed", required=True)
     product_uom_id = fields.Many2one("uom.uom", required=True, default=_default_product_uom)
     quantity_clip_rate = fields.Float("Quantity Clip Rate")
-    quantity_order_till_date = fields.Float("Quantity Ordered Till Date")
+    quantity_order_till_date = fields.Float("Quantity Ordered Till Date", compute="_compute_quantity_ordered")
     balance_quantity = fields.Float("Balance Quantity", compute="_compute_balance_quantity")
     percentage_done = fields.Float("Percentage Achieved", compute="_compute_percentage_done")
     start_date = fields.Date("Start Date")
     sequence = fields.Integer("Sequence", default=1)
     company_id = fields.Many2one('res.company', related="blanket_sale_id.company_id", store=True)
     
+    @api.onchange('product_id')
+    def _onchange_product_id(self):
+        for record in self:
+            record.product_uom_id = record.product_id and record.product_id.uom_id or False
+            
     def _compute_quantity_ordered(self):
         for record in self:
-            record.quantity_order_till_date = sum(map(lambda x: x.product_uom._compute_quantity(x.product_oum_qty, record.product_uom_id), 
+            record.quantity_order_till_date = sum(map(lambda x: x.product_uom._compute_quantity(x.product_uom_qty, record.product_uom_id), 
                                                         self.env['sale.order.line'].sudo().search([
                                                             ('blanket_sale_id', '=', record.blanket_sale_id.id),
                                                             ('product_id','=', record.product_id.id)])))
@@ -65,7 +76,7 @@ class BlanketSaleOrderLines(models.Model):
     
     def _compute_percentage_done(self):
         for record in self:
-            record.percentage_done = (record.quantity_order_till_date / record.agreed_quantity or 1) * 100
+            record.percentage_done = record.quantity_order_till_date and (record.quantity_order_till_date / record.agreed_quantity) * 100 or 0
 
 class BlanketSaleOrderSchedule(models.Model):
     _name = 'velocity_composite.order_schedule'
