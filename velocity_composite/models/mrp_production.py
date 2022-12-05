@@ -14,6 +14,7 @@ class MRPProduction(models.Model):
                                     'vc_components': [(0,0,{
                                                         'actual_life': x.vc_actual_life_hrs,
                                                         'production_id': self.id,
+                                                        'expiration_date': x.expiration_date,
                                                         'component_lot_id': x.id
                                                     }) for x in self.move_raw_ids.mapped('lot_ids')]
                                     })

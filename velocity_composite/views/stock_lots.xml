@@ -20,6 +20,7 @@
                             <field name="component_lot_id" />
                             <field name="remaining_life" />
                             <field name="actual_life" />
+                            <field name="expiration_date" />
                         </tree>
                     </field>
                 </page>
