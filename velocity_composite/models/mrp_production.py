@@ -35,9 +35,9 @@ class MRPProduction(models.Model):
                     part_number.append(new_list[1])
                 if new_list and len(new_list) >= 3:
                     ply_ids.append(new_list[2])
-        ply_ref = set(ply_ref)
-        part_number = set(part_number) if part_number else []
-        ply_ids = set(ply_ids) if ply_ids else []
+        ply_ref = set(list(filter(None,ply_ref)))
+        part_number = set(list(filter(None,part_number)))
+        ply_ids = set(list(filter(None,ply_ids)))        
 
         return {
             'ply_ref': ply_ref,
