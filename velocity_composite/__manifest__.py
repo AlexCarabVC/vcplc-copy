@@ -63,6 +63,9 @@
         'views/blanket_orders.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
+
+        'reports/views/ply_report.xml',
+        'reports/views/ply_check_report.xml',
         
         'views/menu_items.xml'
     ],
