@@ -5,6 +5,12 @@ class SaleOrders(models.Model):
     
     blanket_sale_id = fields.Many2one("velocity_composite.blanket_sale", "Blanket Sale")
     
+    @api.onchange('blanket_sale_id')
+    def _onchange_blanket_sale(self):
+        for record in self:
+            if not record.partner_id:
+                record.partner_id = record.blanket_sale_id.partner_id
+
 class SaleOrderLines(models.Model):
     _inherit = 'sale.order.line'
     
