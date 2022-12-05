@@ -67,7 +67,7 @@ class StockMoves(models.Model):
                 lot = self.env['stock.lot'].sudo().search([('name','=',key)], limit=1)
             lot.vc_remaining_life -= lot_data[key]['time']
             for component in lot.vc_components:
-                component.remaining_life -= lot_data[key]['time']
+                component.remaining_life -= (lot_data[key]['time'] / 60)
         return res
     
     @api.depends('lot_id','location_id')

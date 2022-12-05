@@ -55,4 +55,6 @@ class FreezerLogs(models.Model):
             lots = lots.filtered(lambda x: x.product_id.vc_product_type_id.specification_id.id == res.specification_id.id)
             for lot in lots:
                 lot.vc_remaining_life -= res.total_time
+                for component in lot.vc_components:
+                    component.remaining_life -= (res.total_time / 60)
         return res
