@@ -19,5 +19,28 @@ class MRPProduction(models.Model):
                                     })
         return res
 
-    
+    def get_ply_ref(self):
+        self.ensure_one()
+        ply_list = self.product_id.vc_ply_ids
+
+        ply_ref = []
+        part_number = []
+        ply_ids = []
+        if ply_list:
+            for ply in ply_list.mapped('name.default_code'):
+                ply_ref.append(ply.split('_')[0])
+                if ply_ref:
+                    part_number.append(ply.split('_')[1])
+                if ply_ids:
+                    ply_ids.append(ply.split('_')[2])
+        ply_ref = set(ply_ref)
+        part_number = set(part_number) if part_number else []
+        ply_ids = set(ply_ids) if ply_ids else []
+
+        return {
+            'ply_ref': ply_ref,
+            'part_number': part_number,
+            'ply_ids': ply_ids,
+        }
+
     

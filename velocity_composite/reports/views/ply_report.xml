@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="ply_report">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="oe_structure"/>
+                <div>
+                    <strong>
+                        <span style="font-size:30px;" t-field="doc.product_id"/>
+                    </strong>
+                </div>
+
+                <br/><br/><br/>
+                <!-- <div class="row">
+                    <table class="table table-bordered" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th style="border:1px solid black; text-align:left;">Ply name</th>
+                                <th style="border:1px solid black; text-align:right;">Sequence</th>
+                                <th style="border:1px solid black; text-align:right;">Surface area</th>
+                                <th style="border:1px solid black; text-align:right;">Absolute Length</th>
+                                <th style="border:1px solid black; text-align:right;">Absolute Width</th>
+                                <th style="border:1px solid black; text-align:right;">Absolute Area</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-if="doc.product_id.vc_ply_ids">
+                                <t t-foreach="doc.product_id.vc_ply_ids" t-as="line">
+                                <tr>
+                                    <td style="border:1px solid black; text-align:left;"><span t-field="line.name"/></td>
+                                    <td style="border:1px solid black; text-align:right;"><span t-field="line.sequence"/></td>
+                                    <td style="border:1px solid black; text-align:right;" name="td_surface_area">
+                                        <span t-field="line.vc_surface_area"/>
+                                        <span t-field="line.vc_surface_area_uom"/>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:right;" name="td_abs_length">
+                                        <span t-field="line.vc_abs_length"/>
+                                        <span t-field="line.vc_abs_length_uom"/>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:right;" name="td_abs_width">
+                                        <span t-field="line.vc_abs_width"/>
+                                        <span t-field="line.vc_abs_width_uom"/>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:right;" name="td_abs_area">
+                                        <span t-field="line.vc_abs_area"/>
+                                        <span t-field="line.vc_abs_area_uom"/>
+                                    </td>
+                                    </tr>
+                                </t>
+                            </t>    
+                        </tbody>
+                    </table>
+                </div> -->
+
+                <div class="row">
+                    <table class="table table-sm o_main_table" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;">Ply name</th>
+                                <th style="text-align:right;">Sequence</th>
+                                <th style="text-align:right;">Surface area</th>
+                                <th style="text-align:right;">Absolute Length</th>
+                                <th style="text-align:right;">Absolute Width</th>
+                                <th style="text-align:right;">Absolute Area</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-if="doc.product_id.vc_ply_ids">
+                                <t t-foreach="doc.product_id.vc_ply_ids" t-as="line">
+                                <tr>
+                                    <td style="text-align:left;"><span t-field="line.name"/></td>
+                                    <td style="text-align:right;"><span t-field="line.sequence"/></td>
+                                    <td style="border:1px solid black; text-align:right;" name="td_surface_area">
+                                        <span t-field="line.vc_surface_area"/>
+                                        <span t-field="line.vc_surface_area_uom"/>
+                                    </td>
+                                    <td style="text-align:right;" name="td_abs_length">
+                                        <span t-field="line.vc_abs_length"/>
+                                        <span t-field="line.vc_abs_length_uom"/>
+                                    </td>
+                                    <td style="text-align:right;" name="td_abs_width">
+                                        <span t-field="line.vc_abs_width"/>
+                                        <span t-field="line.vc_abs_width_uom"/>
+                                    </td>
+                                    <td style="text-align:right;" name="td_abs_area">
+                                        <span t-field="line.vc_abs_area"/>
+                                        <span t-field="line.vc_abs_area_uom"/>
+                                    </td>
+                                    </tr>
+                                </t>
+                            </t>    
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="velocity_composite_ply_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="velocity_composite.ply_report"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_ply" model="ir.actions.report">
+        <field name="name">Ply Report</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.velocity_composite_ply_report</field>
+        <field name="report_file">velocity_composite.velocity_composite_ply_report</field>
+        <field name="print_report_name">'Ply Report - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_mrp_production"/>
+        <field name="binding_type">report</field>
+        <field name="multi">True</field>
+    </record>
+</odoo>

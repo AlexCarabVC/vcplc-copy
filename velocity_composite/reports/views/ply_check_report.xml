@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="ply_check_report">
+
+        <t t-call="web.basic_layout">
+
+            <div class="page">
+                <t t-set="ply_ref" t-value="doc.get_ply_ref()['ply_ref']" />
+                <t t-set="part_number" t-value="doc.get_ply_ref()['part_number']" />
+                <t t-set="ply_ids" t-value="list(doc.get_ply_ref()['ply_ids'])" />
+                <t t-set="ply_ids_count" t-value="len(ply_ids)" />
+                <t t-set="components" t-value="doc.move_raw_ids" />
+
+                <div class="row">
+                    <div class="col-3 text-center">
+                        <t t-if="doc.name">
+                            <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('EAN13', doc.name or '', 270, 35)" />
+                        </t>
+
+                        <span t-field="doc.name" />
+
+                    </div>
+                    <div class="col-5 text-center">
+                        <h2>
+                            <span>Ply Check Sheet</span>
+                        </h2>
+                    </div>
+                    <div class="col-4 text-right">
+                        <h3>
+                            <t t-if="ply_ref" t-esc="','.join(ply_ref) " />
+                        </h3>
+                    </div>
+                </div>
+
+                <br />
+                <br />
+
+                <div>
+                    <div class="row">
+                        <div class="col-9 text-left">
+                            <h3>
+                                <strong>
+                                    Kit Ref.
+                                    <span style="border:1px solid black;" t-field="doc.product_id.default_code" />
+                                </strong>
+                            </h3>
+                            <h4>
+                                <strong>
+                                    Part No .
+                                    <span style="border:1px solid black;" t-if="part_number" t-esc="','.join(part_number)" />
+                                </strong>
+                            </h4>
+                            <h4>
+                                <strong>
+                                    Material
+                                    <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.default_code'))" />
+                                </strong>
+                            </h4>
+                        </div>
+                        <div class="col-2 text-right" style="margin:0px;">
+                            <h4>
+                                <span>Cutter/Kitter</span>
+                            </h4>
+                        </div>
+                        <div class="col-1 text-left" style="width:50px;height:50px;border:1px solid black;margin:0px;" />
+
+
+                    </div>
+
+                </div>
+
+                <hr />
+                <div class="row">
+                    <t t-if="120 &gt;= ply_ids_count">
+                        <div class="col-3" style="padding:5px;">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="width:80%;height:24px;">
+                                        Ply ref
+                                    </th>
+                                        <th class="text-center" style="width:20%;height:24px;">
+                                        Yes/No
+                                    </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <t t-foreach="range(0,30)" t-as="i">
+
+                                        <tr>
+                                            <td style="width:80%;height:24px;">
+                                                <span t-if="i &lt; ply_ids_count " t-esc="ply_ids[i]" />
+                                                <span t-else="" />
+                                            </td>
+                                            <td style="width:20%;height:24px;">
+                                                <span />
+                                            </td>
+                                        </tr>
+
+                                    </t>
+                                </tbody>
+
+                            </table>
+                        </div>
+                        <div class="col-3" style="padding:5px;">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="width:80%;height:24px;">
+                                        Ply ref
+                                    </th>
+                                        <th class="text-center" style="width:20%;height:24px;">
+                                        Yes/No
+                                    </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <!--<t t-foreach="ply_ids" t-as="ply">-->
+                                    <t t-foreach="range(30,60)" t-as="i">
+
+                                        <tr>
+                                            <td style="width:80%;height:24px;">
+                                                <span t-if="i &lt; ply_ids_count " t-esc="ply_ids[i]" />
+                                                <span t-else="" />
+                                            </td>
+                                            <td style="width:20%;height:24px;">
+                                                <span />
+                                            </td>
+                                        </tr>
+                                        <!--</t>-->
+                                    </t>
+                                </tbody>
+
+                            </table>
+                        </div>
+                        <div class="col-3" style="padding:5px;">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="width:80%;height:24px;">
+                                        Ply ref
+                                    </th>
+                                        <th class="text-center" style="width:20%;height:24px;">
+                                        Yes/No
+                                    </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <!--<t t-foreach="ply_ids" t-as="ply">-->
+                                    <t t-foreach="range(60,90)" t-as="i">
+
+                                        <tr>
+                                            <td style="width:80%;height:24px;">
+                                                <span t-if="i &lt; ply_ids_count " t-esc="ply_ids[i]" />
+                                                <span t-else="" />
+                                            </td>
+                                            <td style="width:20%;height:24px;">
+                                                <span />
+                                            </td>
+                                        </tr>
+                                        <!--</t>-->
+                                    </t>
+                                </tbody>
+
+                            </table>
+                        </div>
+                        <div class="col-3" style="padding:5px;">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="width:80%;height:24px;">
+                                        Ply ref
+                                    </th>
+                                        <th class="text-center" style="width:20%;height:24px;">
+                                        Yes/No
+                                    </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <!--<t t-foreach="ply_ids" t-as="ply">-->
+                                    <t t-foreach="range(90,120)" t-as="i">
+
+                                        <tr>
+                                            <td style="width:80%;height:24px;">
+                                                <span t-if="i &lt; ply_ids_count " t-esc="ply_ids[i]" />
+                                                <span t-else="" />
+                                            </td>
+                                            <td style="width:20%;height:24px;">
+                                                <span />
+                                            </td>
+                                        </tr>
+                                        <!--</t>-->
+                                    </t>
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </t>
+                </div>
+
+            </div>
+        </t>
+
+    </template>
+
+
+    <template id="velocity_composite_ply_check_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="velocity_composite.ply_check_report" />
+            </t>
+        </t>
+    </template>
+
+
+    <record id="paperformat_ply_check_report" model="report.paperformat">
+        <field name="name">Velocity Ply Check Paperformat</field>
+        <field name="default" eval="True" />
+        <field name="format">custom</field>
+        <field name="page_height">297</field>
+        <field name="page_width">210</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">7</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_ply_check" model="ir.actions.report">
+        <field name="name">Ply Check</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.velocity_composite_ply_check_report</field>
+        <field name="report_file">velocity_composite.velocity_composite_ply_check_report</field>
+        <field name="print_report_name">'Ply Check Report - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_mrp_production" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_ply_check_report" />
+        <field name="multi">True</field>
+    </record>
+</odoo>
