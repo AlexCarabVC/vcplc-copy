@@ -28,11 +28,13 @@ class MRPProduction(models.Model):
         ply_ids = []
         if ply_list:
             for ply in ply_list.mapped('name.default_code'):
-                ply_ref.append(ply.split('_')[0])
-                if ply_ref:
-                    part_number.append(ply.split('_')[1])
-                if ply_ids:
-                    ply_ids.append(ply.split('_')[2])
+                new_list = ply.split('_')
+                if new_list and len(new_list) >=1:
+                    ply_ref.append(new_list[0])
+                if new_list and len(new_list) >= 2:
+                    part_number.append(new_list[1])
+                if new_list and len(new_list) >= 3:
+                    ply_ids.append(new_list[2])
         ply_ref = set(ply_ref)
         part_number = set(part_number) if part_number else []
         ply_ids = set(ply_ids) if ply_ids else []

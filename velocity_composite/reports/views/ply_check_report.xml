@@ -25,7 +25,7 @@
                             <span>Ply Check Sheet</span>
                         </h2>
                     </div>
-                    <div class="col-4 text-right">
+                    <div class="col-4" style="text-align: right;">
                         <h3>
                             <t t-if="ply_ref" t-esc="','.join(ply_ref) " />
                         </h3>
@@ -71,7 +71,7 @@
 
                 <hr />
                 <div class="row">
-                    <t t-if="120 &gt;= ply_ids_count">
+                    <t t-if="100 &gt;= ply_ids_count">
                         <div class="col-3" style="padding:5px;">
                             <table class="table table-sm table-bordered">
                                 <thead>
@@ -87,7 +87,7 @@
 
                                 <tbody>
 
-                                    <t t-foreach="range(0,30)" t-as="i">
+                                    <t t-foreach="range(0,25)" t-as="i">
 
                                         <tr>
                                             <td style="width:80%;height:24px;">
@@ -118,8 +118,7 @@
                                 </thead>
 
                                 <tbody>
-                                    <!--<t t-foreach="ply_ids" t-as="ply">-->
-                                    <t t-foreach="range(30,60)" t-as="i">
+                                    <t t-foreach="range(25,50)" t-as="i">
 
                                         <tr>
                                             <td style="width:80%;height:24px;">
@@ -130,7 +129,6 @@
                                                 <span />
                                             </td>
                                         </tr>
-                                        <!--</t>-->
                                     </t>
                                 </tbody>
 
@@ -150,8 +148,7 @@
                                 </thead>
 
                                 <tbody>
-                                    <!--<t t-foreach="ply_ids" t-as="ply">-->
-                                    <t t-foreach="range(60,90)" t-as="i">
+                                    <t t-foreach="range(50,75)" t-as="i">
 
                                         <tr>
                                             <td style="width:80%;height:24px;">
@@ -162,7 +159,6 @@
                                                 <span />
                                             </td>
                                         </tr>
-                                        <!--</t>-->
                                     </t>
                                 </tbody>
 
@@ -182,8 +178,7 @@
                                 </thead>
 
                                 <tbody>
-                                    <!--<t t-foreach="ply_ids" t-as="ply">-->
-                                    <t t-foreach="range(90,120)" t-as="i">
+                                    <t t-foreach="range(75,100)" t-as="i">
 
                                         <tr>
                                             <td style="width:80%;height:24px;">
@@ -194,7 +189,6 @@
                                                 <span />
                                             </td>
                                         </tr>
-                                        <!--</t>-->
                                     </t>
                                 </tbody>
 
