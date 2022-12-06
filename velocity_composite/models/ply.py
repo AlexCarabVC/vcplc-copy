@@ -3,6 +3,7 @@ from odoo import models, fields, api
 class Ply(models.Model):
     _name = 'velocity_composite.ply'
     _description = 'Ply'
+    _order = 'sequence asc'
 
     name = fields.Many2one('product.template','Ply Name')
     product_id = fields.Many2one('product.template','Product')
