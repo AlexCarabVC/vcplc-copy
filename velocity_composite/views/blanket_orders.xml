@@ -60,6 +60,8 @@
                     <field name="end_date" />
                     <field name="company_id" invisible="1"/>
                     <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="pricelist_id" invisible="1"/>
+                    <field name="pricelist_id" options="{'no_open':True,'no_create': True}" domain="[('company_id','=',company_id),('company_id','=',False)]" groups="product.group_product_pricelist"/>
                 </group>
                 </group>
                 <notebook>

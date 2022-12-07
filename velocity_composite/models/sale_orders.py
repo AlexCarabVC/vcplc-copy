@@ -10,6 +10,8 @@ class SaleOrders(models.Model):
         for record in self:
             if not record.partner_id:
                 record.partner_id = record.blanket_sale_id.partner_id
+                record.pricelist_id = record.blanket_sale_id.pricelist_id
+                record.company_id = record.blanket_sale_id.company_id
 
 class SaleOrderLines(models.Model):
     _inherit = 'sale.order.line'

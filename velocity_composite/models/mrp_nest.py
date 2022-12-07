@@ -4,6 +4,7 @@ from itertools import groupby
 class NestComponents(models.Model):
     _name = 'velocity_composite.mrp_nest_lines'
     _description = 'Nest Components'
+    _check_company_auto = True
     
     product_id = fields.Many2one('product.product','Product', compute="_compute_product_id", store=True)
     stock_move = fields.Many2many("stock.move", string="Move")
@@ -12,6 +13,7 @@ class NestComponents(models.Model):
     product_uom = fields.Many2one("uom.uom","Product UoM", related="product_id.uom_id")
     qty_ratio = fields.Float("Quantity Ratio", compute="_compute_qty_ratio", store=True)
     nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest")
+    company_id = fields.Many2one('res.company', related="nest_id.company_id" , required=True, store=True)
     
     @api.depends('stock_move')
     def _compute_product_id(self):
@@ -61,6 +63,7 @@ class NestComponents(models.Model):
 class MRPNest(models.Model):
     _name = 'velocity_composite.mrp_nest'
     _description = 'Nest'
+    _check_company_auto = True
     
     name = fields.Char("Name", required=True, readonly=True, default=_("New"))
     product_id = fields.Many2one("product.product","Product", required=True)
@@ -70,6 +73,8 @@ class MRPNest(models.Model):
     manufacturing_order_count = fields.Integer("Manfacturing Order Count", compute="_compute_manufacturing_count")
     transfer_count = fields.Integer("Tranfer Count", compute="_compute_transfer_count")
     total_production_time = fields.Float("Total Production time(Hrs)")
+    company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
+    
     
     def return_picking(self, picking):
         picking_type_id = self.env.company.vc_picking_operation
@@ -103,7 +108,8 @@ class MRPNest(models.Model):
             'move_type': 'direct',
             'location_id': picking_type_id.default_location_src_id.id,
             'location_dest_id': picking_type_id.default_location_dest_id.id,
-            'vc_nest_id': self.id
+            'vc_nest_id': self.id,
+            'company_id': self.company_id.id,
         }
 
     def _compute_transfer_count(self):

@@ -21,7 +21,8 @@ class BlanketSaleOrder(models.Model):
     schedule_line_ids = fields.One2many("velocity_composite.order_schedule", "blanket_sale_id", "Schedule")
     sale_order_count = fields.Integer("Sale Order Count", compute="_compute_sale_orders")
     sale_order_lines_count = fields.Integer("Sale Order Count", compute="_compute_sale_lines_orders")
-
+    pricelist_id = fields.Many2one("product.pricelist","Price List", required=True)
+    
     def _compute_sale_orders(self):
         for record in self:
             record.sale_order_count = self.env['sale.order'].sudo().search_count([('blanket_sale_id','=', record.id)])
@@ -35,7 +36,13 @@ class BlanketSaleOrder(models.Model):
         blanker_order_line = self.order_line_ids.filtered(lambda x : x.product_id.id == product_id.id)
         return blanker_order_line and blanker_order_line[0] or False
         
-            
+    @api.onchange("pricelist_id")
+    def _onchange_pricelist(self):
+        for record in self:
+            if record.pricelist_id:
+                record.currency_id = record.pricelist_id.currency_id
+    
+                        
 class BlanketSaleOrderLines(models.Model):
     _name = 'velocity_composite.blanket_sale_line'
     _description = 'Blanket Sale Order Lines'
@@ -68,7 +75,8 @@ class BlanketSaleOrderLines(models.Model):
             record.quantity_order_till_date = sum(map(lambda x: x.product_uom._compute_quantity(x.product_uom_qty, record.product_uom_id), 
                                                         self.env['sale.order.line'].sudo().search([
                                                             ('blanket_sale_id', '=', record.blanket_sale_id.id),
-                                                            ('product_id','=', record.product_id.id)])))
+                                                            ('product_id','=', record.product_id.id),
+                                                            ('state','in',['sale','done'])])))
                                                   
     def _compute_balance_quantity(self):
         for record in self:
