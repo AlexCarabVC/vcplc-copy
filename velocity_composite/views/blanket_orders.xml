@@ -75,10 +75,10 @@
                                 <field name="agreed_quantity" />
                                 <field name="product_uom_id" />
                                 <field name="quantity_clip_rate"/>
+                                <field name="price_clip_rate" />
                                 <field name="quantity_order_till_date"/>
                                 <field name="balance_quantity" optional="show"/>
                                 <field name="percentage_done" widget="progressbar" optional="show"/>
-                                <field name="start_date"/>
                                 <field name="blanket_sale_id" invisible="1"/>
                                 <field name="company_id" invisible="1"/>
                             </tree>

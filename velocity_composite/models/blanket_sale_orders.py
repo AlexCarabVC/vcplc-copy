@@ -57,11 +57,11 @@ class BlanketSaleOrderLines(models.Model):
     agreed_unit_price = fields.Monetary("Agreed Unit Price", required=True, currency_field="currency_id")
     agreed_quantity = fields.Float("Quantity Agreed", required=True)
     product_uom_id = fields.Many2one("uom.uom", required=True, default=_default_product_uom)
-    quantity_clip_rate = fields.Float("Quantity Clip Rate")
+    quantity_clip_rate = fields.Float("Quantity Clip Rate", compute="_compute_clip_rate")
+    price_clip_rate = fields.Float("Quantity Clip Rate", compute="_compute_clip_rate")
     quantity_order_till_date = fields.Float("Quantity Ordered Till Date", compute="_compute_quantity_ordered")
     balance_quantity = fields.Float("Balance Quantity", compute="_compute_balance_quantity")
     percentage_done = fields.Float("Percentage Achieved", compute="_compute_percentage_done")
-    start_date = fields.Date("Start Date")
     sequence = fields.Integer("Sequence", default=1)
     company_id = fields.Many2one('res.company', related="blanket_sale_id.company_id", store=True)
     
@@ -86,6 +86,17 @@ class BlanketSaleOrderLines(models.Model):
         for record in self:
             record.percentage_done = record.quantity_order_till_date and (record.quantity_order_till_date / record.agreed_quantity) * 100 or 0
 
+    def _clip_rate(self, value):
+        start = self.blanket_sale_id.start_date
+        today = fields.datetime.now()
+        end = self.blanket_sale_id.end_date
+        return (value * (start - today).days)/((start - end).days or 1) 
+          
+    def _compute_clip_rate(self):
+        for record in self:
+            if record.blanket_sale_id.start_date and record.blanket_sale_id.end_date:
+                record.quantity_clip_rate = record._clip_rate(record.agreed_quantity)
+                record.price_clip_rate = record._clip_rate(record.agreed_unit_price)
 class BlanketSaleOrderSchedule(models.Model):
     _name = 'velocity_composite.order_schedule'
     _description = 'Schedule for Blanket Order'
