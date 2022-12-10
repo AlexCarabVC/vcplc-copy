@@ -92,6 +92,7 @@ class BlanketSaleOrderLines(models.Model):
         end = self.blanket_sale_id.end_date
         return (value * (start - today).days)/((start - end).days or 1) 
           
+    @api.depends('agreed_quantity', 'agreed_unit_price', 'blanket_sale_id.start_date', 'blanket_sale_id.end_date')
     def _compute_clip_rate(self):
         for record in self:
             record.quantity_clip_rate = 0
@@ -99,6 +100,7 @@ class BlanketSaleOrderLines(models.Model):
             if record.blanket_sale_id.start_date and record.blanket_sale_id.end_date:
                 record.quantity_clip_rate = record._clip_rate(record.agreed_quantity)
                 record.price_clip_rate = record._clip_rate(record.agreed_unit_price)
+    
 class BlanketSaleOrderSchedule(models.Model):
     _name = 'velocity_composite.order_schedule'
     _description = 'Schedule for Blanket Order'
