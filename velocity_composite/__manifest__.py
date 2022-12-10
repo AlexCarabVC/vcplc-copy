@@ -38,6 +38,7 @@
     'data': [
         'data/ir_sequence.xml',
         
+        'security/security_groups.xml',
         'security/ir.model.access.csv',
         'views/res_config_settings.xml',
         'views/platform.xml',
