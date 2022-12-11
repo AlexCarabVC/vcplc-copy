@@ -58,7 +58,7 @@ class BlanketSaleOrderLines(models.Model):
     agreed_quantity = fields.Float("Quantity Agreed", required=True)
     product_uom_id = fields.Many2one("uom.uom", required=True, default=_default_product_uom)
     quantity_clip_rate = fields.Float("Quantity Clip Rate", compute="_compute_clip_rate")
-    price_clip_rate = fields.Float("Quantity Clip Rate", compute="_compute_clip_rate")
+    price_clip_rate = fields.Float("Price Clip Rate", compute="_compute_clip_rate")
     quantity_order_till_date = fields.Float("Quantity Ordered Till Date", compute="_compute_quantity_ordered")
     balance_quantity = fields.Float("Balance Quantity", compute="_compute_balance_quantity")
     percentage_done = fields.Float("Percentage Achieved", compute="_compute_percentage_done")
@@ -90,7 +90,7 @@ class BlanketSaleOrderLines(models.Model):
         start = self.blanket_sale_id.start_date
         today = fields.datetime.now()
         end = self.blanket_sale_id.end_date
-        return (value * (start - today).days)/((start - end).days or 1) 
+        return (value * (today - start).days)/((end - start).days or 1) 
           
     @api.depends('agreed_quantity', 'agreed_unit_price', 'blanket_sale_id.start_date', 'blanket_sale_id.end_date')
     def _compute_clip_rate(self):
