@@ -6,9 +6,11 @@ class LotTracker(models.Model):
     _description = 'Lot Tracker'
     
     lot_id = fields.Many2one("stock.lot", "Lot", ondelete="restrict")
+    component_lot_id = fields.Many2one("stock.lot","Component", ondelete="restrict")
     remaining_life = fields.Float("Remaning Life(Hrs)")
     actual_life = fields.Float("Actual Life(Hrs)")
     production_id = fields.Many2one("mrp.production","Production Order")
+    expiration_date = fields.Datetime("Expiration Date")
     
 class Lots(models.Model):
     _inherit = 'stock.lot'
@@ -40,8 +42,8 @@ class Lots(models.Model):
         rec = super(Lots, self).create(vals)
         if rec.product_id.vc_product_type_id and \
             rec.product_id.vc_product_type_id.product_tracking:
-                rec.vc_actual_life = rec.product_id.vc_product_type_id.default_life
-                rec.vc_remaining_life = rec.product_id.vc_product_type_id.default_life
-                rec.expiration_date = fields.datetime.now() + timedelta(minutes=rec.vc_actual_life)
+                rec.vc_actual_life = vals.get('vc_actual_life', rec.product_id.vc_product_type_id.default_life)
+                rec.vc_remaining_life = vals.get('vc_remaining_life', rec.product_id.vc_product_type_id.default_life)
+                rec.expiration_date = vals.get('expiration_date', fields.datetime.now() + timedelta(minutes=rec.vc_actual_life))
         return rec
                 

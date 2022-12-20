@@ -10,14 +10,38 @@ class MRPProduction(models.Model):
         res = super(MRPProduction, self).action_generate_serial()
         if self.lot_producing_id and self.product_id.vc_product_type_id.product_life:
             self.lot_producing_id.vc_actual_life = self.product_id.vc_product_type_id.default_life
-            self.lot_producing_id.vc_remaining_life = min(self.move_raw_ids.lot_ids.mapped('vc_remaining_life')) - (self.vc_total_production_time * 60)
             self.lot_producing_id.write({
                                     'vc_components': [(0,0,{
-                                                        'remaining_life': x.vc_remaining_life_hrs,
                                                         'actual_life': x.vc_actual_life_hrs,
-                                                        'production_id': self.id
+                                                        'production_id': self.id,
+                                                        'expiration_date': x.expiration_date,
+                                                        'component_lot_id': x.id
                                                     }) for x in self.move_raw_ids.mapped('lot_ids')]
                                     })
         return res
 
-    
+    def get_ply_ref(self):
+        self.ensure_one()
+        ply_list = self.product_id.vc_ply_ids
+        
+        ply_ref = []
+        part_number = []
+        ply_ids = []
+        if ply_list:
+            for ply in ply_list.mapped('name.default_code'):
+                new_list = ply.split('_')
+                if new_list and len(new_list) >=1:
+                    ply_ref.append(new_list[0][:3])
+                if new_list and len(new_list) >= 2:
+                    part_number.append(new_list[1])
+                if new_list and len(new_list) >= 3:
+                    ply_ids.append(new_list[2])
+        ply_ref = set(list(filter(None,ply_ref)))
+        part_number = set(list(filter(None,part_number)))
+        ply_ids = list(filter(None,ply_ids))
+
+        return {
+            'ply_ref': ply_ref,
+            'part_number': part_number,
+            'ply_ids': ply_ids,
+        }

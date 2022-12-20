@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record model="ir.rule" id="blanket_sale_order_multi_company">
+        <field name="name">Blanket Order multi-company</field>
+        <field name="model_id" search="[('model','=','velocity_composite.blanket_sale')]" model="ir.model"/>
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record model="ir.rule" id="nest_multi_company">
+        <field name="name">Nest multi-company</field>
+        <field name="model_id" search="[('model','=','velocity_composite.mrp_nest')]" model="ir.model"/>
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

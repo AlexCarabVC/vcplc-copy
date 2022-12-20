@@ -25,7 +25,6 @@
                 'stock', 
                 'product', 
                 'maintenance',
-                'stock_picking_batch',
                 'crm',
                 'project',
                 'mrp_plm',
@@ -39,7 +38,9 @@
     'data': [
         'data/ir_sequence.xml',
         
+        'security/security_groups.xml',
         'security/ir.model.access.csv',
+        'views/res_config_settings.xml',
         'views/platform.xml',
         'views/industry.xml',
         'views/product_categories.xml',
@@ -53,7 +54,7 @@
         'views/stock_move_line.xml',
         'views/stock_lots.xml',
         'views/mrp_production.xml',
-        'views/stock_picking_batch.xml',
+        'views/stock_picking.xml',
         'views/mrp_nest.xml',
         'views/purchase_orders.xml',
         'views/projects.xml',
@@ -63,6 +64,11 @@
         'views/blanket_orders.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
+        'reports/views/manufacture_order_report.xml',
+        'reports/views/manufature_order_sheet_template.xml',
+        'reports/views/ply_report.xml',
+        'reports/views/ply_check_report.xml',
+        'reports/views/stock_lot_report.xml',
         
         'views/menu_items.xml'
     ],

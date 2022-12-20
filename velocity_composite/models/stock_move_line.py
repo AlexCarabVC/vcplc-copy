@@ -3,11 +3,11 @@ from odoo import models, fields, api
 class StockMoves(models.Model):
     _inherit = 'stock.move.line'
     
-    vc_total_hours = fields.Float("Time Deduction (Hrs)")
+    vc_total_hours = fields.Float("Time Deduction (Hrs)", readonly=False, compute="_compute_total_deduction", store=True)
     vc_total_time = fields.Float("Total Time(Mins)", compute="_compute_total_time", store=True)
     vc_required_process_time = fields.Boolean("Process time required", 
                                             compute="_compute_required_process_time", store=True)
-    vc_total_lot_quantity = fields.Float("Total Lot Quantity", related="lot_id.product_qty", store=True)
+    vc_total_lot_quantity = fields.Float("Total Lot Quantity", compute="_compute_available_quantity", store=True)
     
     @api.depends('product_id','product_id.vc_product_type_id')
     def _compute_required_process_time(self):
@@ -19,23 +19,31 @@ class StockMoves(models.Model):
         for record in self:
             record.vc_total_time = (record.vc_total_hours * 60)
     
-    @api.onchange('lot_id')
-    def _onchange_lot_id(self):
+    def _compute_ambient_time(self):
         for record in self:
             tracking_enabled = record.lot_id.product_id.vc_product_type_id.product_tracking
-            if record.lot_id and tracking_enabled:
-                last_move = record.env['stock.move.line'].sudo().search(['&','&','&',
+            is_freezer = record.location_dest_id.vc_is_freezer 
+            if record.lot_id and tracking_enabled and is_freezer:
+                last_move = record.env['stock.move.line'].sudo().search([
                                                              ('lot_id','=',record.lot_id.id),
                                                              ('state','=', 'done'),
                                                              ('picking_id','!=',False),
-                                                             '|',
-                                                             ('location_id.vc_is_freezer','=',True),
-                                                             ('location_dest_id.vc_is_freezer','=',True)
+                                                             ('location_id.vc_is_freezer','=',True)
                                                              ], limit = 1, order='id desc')
                 if last_move.location_id.vc_is_freezer:
-                    delta = record.picking_id.date_done or record.picking_id.scheduled_date - last_move.picking_id.date_done 
-                    sec = delta.total_seconds()
-                    record.vc_total_hours = sec / (60 * 60)
+                    start_date = record.picking_id.date_done or record.picking_id.scheduled_date
+                    if start_date:
+                        delta = start_date - last_move.picking_id.date_done 
+                        sec = delta.total_seconds()
+                        record.vc_total_hours = sec / (60 * 60)
+                    
+    @api.depends('lot_id','location_id','location_dest_id')
+    def _compute_total_deduction(self):
+        self._compute_ambient_time()
+        
+    @api.onchange('lot_id','location_id','location_dest_id')
+    def _onchange_lot_id(self):
+        self._compute_ambient_time()
     
     def _action_done(self):
         lot_data = {}
@@ -57,5 +65,16 @@ class StockMoves(models.Model):
             lot = lot_data[key]['lot']
             if not lot:
                 lot = self.env['stock.lot'].sudo().search([('name','=',key)], limit=1)
-            lot.vc_remaining_life -= lot_data[key]['time']   
+            lot.vc_remaining_life -= lot_data[key]['time']
+            for component in lot.vc_components:
+                component.remaining_life -= (lot_data[key]['time'] / 60)
         return res
+    
+    @api.depends('lot_id','location_id')
+    def _compute_available_quantity(self):
+        for record in self:
+            record.vc_total_lot_quantity = 0
+            if record.lot_id and record.location_id:
+                record.vc_total_lot_quantity = sum(record.lot_id.quant_ids.filtered(lambda x: x.location_id.id == record.location_id.id).mapped('quantity'))
+                
+                

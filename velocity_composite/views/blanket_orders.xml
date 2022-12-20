@@ -51,6 +51,7 @@
                 <group>
                     <field name="currency_id" invisible="1" />
                     <field name="partner_id" />
+                    <field name="customer_po" />
                     <field name="phone" />
                     <field name="email" />
                 </group>
@@ -60,12 +61,14 @@
                     <field name="end_date" />
                     <field name="company_id" invisible="1"/>
                     <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="pricelist_id" invisible="1"/>
+                    <field name="pricelist_id" options="{'no_open':True,'no_create': True}" domain="['|',('company_id','=',company_id),('company_id','=',False)]" groups="product.group_product_pricelist"/>
                 </group>
                 </group>
                 <notebook>
                     <page string="Order Lines" name="order_lines">
                         <field name="order_line_ids">
-                            <tree editable="top">
+                            <tree editable="bottom">
                                 <field name="sequence" widget="handle" />
                                 <field name="product_id" />
                                 <field name="currency_id" invisible="1" />
@@ -73,10 +76,10 @@
                                 <field name="agreed_quantity" />
                                 <field name="product_uom_id" />
                                 <field name="quantity_clip_rate"/>
+                                <field name="price_clip_rate" />
                                 <field name="quantity_order_till_date"/>
                                 <field name="balance_quantity" optional="show"/>
                                 <field name="percentage_done" widget="progressbar" optional="show"/>
-                                <field name="start_date"/>
                                 <field name="blanket_sale_id" invisible="1"/>
                                 <field name="company_id" invisible="1"/>
                             </tree>
@@ -84,7 +87,7 @@
                     </page>
                     <page string="Schedule" name="schedule">
                         <field name="schedule_line_ids">
-                            <tree editable="top">
+                            <tree editable="bottom">
                                 <field name="delivery_date"/>
                                 <field name="product_id" />
                                 <field name="qty_to_delivered" />

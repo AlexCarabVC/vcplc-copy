@@ -35,11 +35,11 @@
                       </span>
                     </div>
                   </button>
-                  <button name="%(action_stock_picking_batch_nest)d" class="oe_stat_button" icon="fa-bars" type="action">
+                  <button name="%(action_stock_picking_nest)d" class="oe_stat_button" icon="fa-bars" type="action">
                     <div class="o_form_field o_stat_info">
                       <span class="o_stat_text">
-                          <field name="batch_transfer_count"/>
-                          <span> Batch Transfers</span>
+                          <field name="transfer_count"/>
+                          <span>Transfers</span>
                       </span>
                     </div>
                   </button>
@@ -55,7 +55,8 @@
                 </group>
                 <group>
                     <field name="manufacturing_ids" invisible="1"/>
-                    <field name="total_production_time" attrs="{'invisible': [('state', 'in', ['Draft'])], 'required':[('state','in', ['Draft','Confirmed'])]}" />
+                    <field name="company_id" invisible="1"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
                 </group>
                 </group>
                 <notebook>

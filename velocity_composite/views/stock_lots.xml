@@ -16,9 +16,11 @@
                 <page name="components" string="Components" attrs="{'invisible':[('vc_components','=',False)]}">
                     <field name="vc_components">
                         <tree create="0" edit="0" delete="0">
-                            <field name="lot_id" />
+                            <field name="lot_id" invisible="1"/>
+                            <field name="component_lot_id" />
                             <field name="remaining_life" />
                             <field name="actual_life" />
+                            <field name="expiration_date" />
                         </tree>
                     </field>
                 </page>

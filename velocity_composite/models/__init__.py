@@ -14,10 +14,12 @@ from . import stock_lots
 from . import stock_move_line
 from . import mrp_nest
 from . import mrp_production
-from . import stock_batch_picking
+from . import stock_picking
 from . import purchase_orders
 from . import projects
 from . import crm
 from . import product_supplier
 from . import sale_orders
 from . import blanket_sale_orders
+from . import res_company
+from . import res_config_settings
