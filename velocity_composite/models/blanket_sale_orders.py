@@ -22,6 +22,7 @@ class BlanketSaleOrder(models.Model):
     sale_order_count = fields.Integer("Sale Order Count", compute="_compute_sale_orders")
     sale_order_lines_count = fields.Integer("Sale Order Count", compute="_compute_sale_lines_orders")
     pricelist_id = fields.Many2one("product.pricelist","Price List", required=True)
+    customer_po = fields.Char("Customer PO")
     
     def _compute_sale_orders(self):
         for record in self:
@@ -55,7 +56,7 @@ class BlanketSaleOrderLines(models.Model):
     currency_id = fields.Many2one("res.currency", "Currency", related="blanket_sale_id.currency_id", store=True)
     product_id = fields.Many2one("product.product","Product", required=True)
     agreed_unit_price = fields.Monetary("Agreed Unit Price", required=True, currency_field="currency_id")
-    agreed_quantity = fields.Float("Quantity Agreed", required=True)
+    agreed_quantity = fields.Float("Quantity Agreed", required=True, default=1)
     product_uom_id = fields.Many2one("uom.uom", required=True, default=_default_product_uom)
     quantity_clip_rate = fields.Float("Quantity Clip Rate", compute="_compute_clip_rate")
     price_clip_rate = fields.Float("Price Clip Rate", compute="_compute_clip_rate")

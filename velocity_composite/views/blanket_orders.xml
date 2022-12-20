@@ -51,6 +51,7 @@
                 <group>
                     <field name="currency_id" invisible="1" />
                     <field name="partner_id" />
+                    <field name="customer_po" />
                     <field name="phone" />
                     <field name="email" />
                 </group>
@@ -67,7 +68,7 @@
                 <notebook>
                     <page string="Order Lines" name="order_lines">
                         <field name="order_line_ids">
-                            <tree editable="top">
+                            <tree editable="bottom">
                                 <field name="sequence" widget="handle" />
                                 <field name="product_id" />
                                 <field name="currency_id" invisible="1" />
@@ -86,7 +87,7 @@
                     </page>
                     <page string="Schedule" name="schedule">
                         <field name="schedule_line_ids">
-                            <tree editable="top">
+                            <tree editable="bottom">
                                 <field name="delivery_date"/>
                                 <field name="product_id" />
                                 <field name="qty_to_delivered" />
