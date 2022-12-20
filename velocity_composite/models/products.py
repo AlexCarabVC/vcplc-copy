@@ -49,7 +49,7 @@ class ProductTemplate(models.Model):
     vc_abs_length_uom = fields.Many2one("uom.uom","Abs Length UoM")
     vc_abs_width = fields.Float('Abs Width')
     vc_abs_width_uom = fields.Many2one("uom.uom","Abs Width UoM")
-    vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area')
+    vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area',digits=(15, 5))
     vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
 
     vc_ply_count = fields.Integer('Ply Count', compute='_compute_ply_count', compute_sudo=True)
