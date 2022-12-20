@@ -30,7 +30,7 @@ class Ply(models.Model):
     @api.depends('vc_abs_length','vc_abs_width')
     def _compute_abs_area(self):
         for record in self:
-            record.vc_abs_area = record.vc_abs_length * record.vc_abs_width
+            record.vc_abs_area = (record.vc_abs_length * record.vc_abs_width)/1000000
 
     def update_dimensions(self):
         for record in self:
