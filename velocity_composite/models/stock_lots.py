@@ -30,7 +30,7 @@ class Lots(models.Model):
     @api.depends('vc_actual_life')
     def _compute_actual_life_hrs(self):
         for record in self:
-            record.vc_actual_life_hrs = record.vc_remaining_life / 60
+            record.vc_actual_life_hrs = record.vc_actual_life / 60
     
     @api.depends('product_id')
     def _compute_show_life(self):
