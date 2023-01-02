@@ -19,6 +19,7 @@
 
     # any module necessary for this one to work correctly
     'depends': ['base', 
+                'base_automation',
                 'mrp', 
                 'purchase', 
                 'purchase_stock', 
@@ -36,7 +37,9 @@
 
     # always loaded
     'data': [
+        'data/mail_template.xml',
         'data/ir_sequence.xml',
+        'data/base_automation.xml',
         
         'security/security_groups.xml',
         'security/ir.model.access.csv',
