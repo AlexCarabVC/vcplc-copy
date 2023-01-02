@@ -21,6 +21,7 @@
             <header>
                 <button class="oe_higlight" states="Draft" name="button_add_manufacturing_orders" type="object" string="Add Manufacturing Orders"/>
                 <button class="oe_higlight" states="Draft" name="button_confirm" type="object" string="Confirm"/>
+                <button class="oe_higlight" states="Confirmed" name="%(action_mrp_allocation)d" type="action" string="Allocation"/>
                 <button class="oe_higlight" states="Confirmed" name="button_reset" type="object" string="Reset to Draft"/>
                 <button class="oe_higlight" states="Confirmed" name="button_close" type="object" string="Close"/>
                 <field name="state" widget="statusbar"/>

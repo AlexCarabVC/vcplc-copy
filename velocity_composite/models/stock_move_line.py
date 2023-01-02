@@ -75,6 +75,5 @@ class StockMoves(models.Model):
         for record in self:
             record.vc_total_lot_quantity = 0
             if record.lot_id and record.location_id:
-                record.vc_total_lot_quantity = sum(record.lot_id.quant_ids.filtered(lambda x: x.location_id.id == record.location_id.id).mapped('quantity'))
-                
-                
+                record.vc_total_lot_quantity = self.env['stock.quant']._get_available_quantity(product_id=record.product_id, location_id=record.location_id, lot_id=record.lot_id, strict=True)
+                #sum(record.lot_id.quant_ids.filtered(lambda x: x.location_id.id == record.location_id.id).mapped('quantity'))
