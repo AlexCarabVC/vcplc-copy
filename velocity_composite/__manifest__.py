@@ -43,7 +43,6 @@
         
         'security/security_groups.xml',
         'security/ir.model.access.csv',
-        'views/res_config_settings.xml',
         'views/platform.xml',
         'views/industry.xml',
         'views/product_categories.xml',
@@ -66,6 +65,7 @@
         'views/product_supplier.xml',
         'views/sale_order.xml',
         'views/blanket_orders.xml',
+        'views/stock_picking_type.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
         'reports/views/manufacture_order_report.xml',

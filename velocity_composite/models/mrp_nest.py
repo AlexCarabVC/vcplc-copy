@@ -22,7 +22,7 @@ class NestComponents(models.Model):
     qty_consumed = fields.Float("Quantity Consumed")
     product_uom = fields.Many2one("uom.uom","Product UoM", related="product_id.uom_id")
     qty_ratio = fields.Float("Quantity Ratio", compute="_compute_qty_ratio", store=True)
-    nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest")
+    nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest", ondelete="cascade")
     company_id = fields.Many2one('res.company', related="nest_id.company_id", store=True)
     
     @api.depends('stock_move')
@@ -82,12 +82,28 @@ class MRPNest(models.Model):
     state = fields.Selection([('Draft', 'Draft'), ('Confirmed','Confirmed'),('Close','Close')], default="Draft")
     manufacturing_order_count = fields.Integer("Manfacturing Order Count", compute="_compute_manufacturing_count")
     transfer_count = fields.Integer("Tranfer Count", compute="_compute_transfer_count")
-    total_production_time = fields.Float("Total Production time(Hrs)")
+    total_production_time = fields.Float("Over-Write Total Production time(Hrs)")
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
     mrp_allocations = fields.One2many("velocity_composite.nest_serial_allocation", "nest_id", "Allocations")
+    warehouse_id = fields.Many2one("stock.warehouse", required=True, ondelete='restrict', check_company=True)
+    operation_type_id = fields.Many2one("stock.picking.type", required=True, ondelete='restrict', check_company=True)
     
+    @api.onchange('company_id')
+    def _onchange_company_id(self):
+        if self.company_id:
+            warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.company_id.id)], limit=1)
+            self.warehouse_id = warehouse
+        else:
+            self.warehouse_id = False
+    
+    @api.onchange('warehouse_id')
+    def _onchange_warehouse_id(self):
+        if self.warehouse_id:
+            self.operation_type_id = self.env['stock.picking.type'].search([('warehouse_id','=',self.warehouse_id.id),('vc_is_picking','=',True)], limit = 1)
+            
+            
     def return_picking(self, picking):
-        picking_type_id = self.env.company.vc_picking_operation
+        picking_type_id = self.operation_type_id
         if not picking_type_id or not picking_type_id.default_location_src_id or not picking_type_id.default_location_dest_id:
             raise ValidationError("Please configure the Picking Operation. Before proceding with Nest.")
         
@@ -109,7 +125,7 @@ class MRPNest(models.Model):
         return    
         
     def _prepare_picking_vals(self):
-        picking_type_id = self.env.company.vc_picking_operation
+        picking_type_id = self.operation_type_id
         if not picking_type_id or not picking_type_id.default_location_src_id or not picking_type_id.default_location_dest_id:
             raise ValidationError("Please configure the Picking Operation. Before proceding with Nest.")
         return {
@@ -183,14 +199,10 @@ class MRPNest(models.Model):
             for move in record.stock_move.filtered(lambda x: x.state not in ['done','cancel']):
                 move._do_unreserve()
                 move.quantity_done = move.product_qty * record.qty_ratio
-                move._action_assign(move.quantity_done)
             
         for mo in self.manufacturing_ids:
             if mo.state != 'done':
                 mo.vc_total_production_time = self.total_production_time
-                if mo.unreserve_visible:
-                    mo.do_unreserve()
-                mo.action_assign()
                 mo.qty_producing = mo.product_qty
                 if mo.product_tracking not in ["none",False] and not mo.lot_producing_id:    
                     mo.action_generate_serial()
