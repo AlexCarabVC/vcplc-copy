@@ -21,6 +21,7 @@
             <header>
                 <button class="oe_higlight" states="Draft" name="button_add_manufacturing_orders" type="object" string="Add Manufacturing Orders"/>
                 <button class="oe_higlight" states="Draft" name="button_confirm" type="object" string="Confirm"/>
+                <button class="oe_higlight" states="Confirmed" name="%(action_mrp_allocation)d" type="action" string="Allocation"/>
                 <button class="oe_higlight" states="Confirmed" name="button_reset" type="object" string="Reset to Draft"/>
                 <button class="oe_higlight" states="Confirmed" name="button_close" type="object" string="Close"/>
                 <field name="state" widget="statusbar"/>
@@ -35,11 +36,11 @@
                       </span>
                     </div>
                   </button>
-                  <button name="%(action_stock_picking_batch_nest)d" class="oe_stat_button" icon="fa-bars" type="action">
+                  <button name="%(action_stock_picking_nest)d" class="oe_stat_button" icon="fa-bars" type="action">
                     <div class="o_form_field o_stat_info">
                       <span class="o_stat_text">
-                          <field name="batch_transfer_count"/>
-                          <span> Batch Transfers</span>
+                          <field name="transfer_count"/>
+                          <span>Transfers</span>
                       </span>
                     </div>
                   </button>
@@ -51,11 +52,15 @@
                 </h1>
                 <group>
                 <group>
-                    <field name="product_id"/>
+                    <field name="product_id" />
+                    <field name="total_production_time" />
                 </group>
                 <group>
                     <field name="manufacturing_ids" invisible="1"/>
-                    <field name="total_production_time" attrs="{'invisible': [('state', 'in', ['Draft'])], 'required':[('state','in', ['Draft','Confirmed'])]}" />
+                    <field name="company_id" invisible="1"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="warehouse_id" domain="[('company_id','=',company_id)]" groups="stock.group_stock_multi_warehouses" force_save="1"/>
+                    <field name="operation_type_id" domain="[('warehouse_id','=',warehouse_id),('vc_is_picking','=',True)]" groups="stock.group_stock_multi_warehouses" force_save="1"/>
                 </group>
                 </group>
                 <notebook>

@@ -4,6 +4,9 @@
         <field name="model">stock.location</field>
         <field name="inherit_id" ref="stock.view_location_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//field[@name='usage']" position="after">
+                <field name="vc_is_ambient_location"/>
+            </xpath>
             <xpath expr="//field[@name='return_location']" position="after">
                 <field name="vc_is_freezer"/>
                 <field name="vc_equipment_id" domain="[('vc_is_freezer','=',True)]" attrs="{'invisible':[('vc_is_freezer','=',False)]}"/>

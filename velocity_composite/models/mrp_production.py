@@ -1,4 +1,5 @@
 from odoo import api, fields, models, _
+from datetime import timedelta
 
 class MRPProduction(models.Model):
     _inherit = 'mrp.production'
@@ -6,18 +7,77 @@ class MRPProduction(models.Model):
     vc_nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest", copy=False)
     vc_total_production_time = fields.Float("Total Production Time(Hrs)", copy=False)
     
-    def action_generate_serial(self):
-        res = super(MRPProduction, self).action_generate_serial()
-        if self.lot_producing_id and self.product_id.vc_product_type_id.product_life:
-            self.lot_producing_id.vc_actual_life = self.product_id.vc_product_type_id.default_life
-            self.lot_producing_id.vc_remaining_life = min(self.move_raw_ids.lot_ids.mapped('vc_remaining_life')) - (self.vc_total_production_time * 60)
-            self.lot_producing_id.write({
-                                    'vc_components': [(0,0,{
-                                                        'remaining_life': x.vc_remaining_life_hrs,
-                                                        'actual_life': x.vc_actual_life_hrs,
-                                                        'production_id': self.id
-                                                    }) for x in self.move_raw_ids.mapped('lot_ids')]
-                                    })
+    def _post_inventory(self, cancel_backorder=False):
+        res = super()._post_inventory()
+        for mo in self:
+            if mo.lot_producing_id and mo.product_id.vc_product_type_id.product_life:
+                lots = mo.move_raw_ids.mapped('lot_ids')
+                data_to_update = {}
+                
+                for lot in lots:
+                    last_move = self.env['stock.move.line'].sudo().search([
+                                                                ('lot_id','=', lot.id),
+                                                                ('state','=', 'done'),
+                                                                ('picking_id','!=',False),
+                                                                ('location_id.vc_is_freezer','=',True)
+                                                                ], limit = 1, order='id desc')
+                    if last_move.location_id.vc_is_freezer:
+                        if not mo.vc_total_production_time:
+                            start_date = last_move.picking_id.date_done
+                            end_date = fields.Datetime.now()
+                            delta = end_date - start_date
+                            sec = delta.total_seconds()
+                            total_hours = sec / (60 * 60)
+                        else:
+                            total_hours = mo.vc_total_production_time   
+                        
+                        self.env['velocity_composite.lot_tracker'].sudo().create({
+                                                            'actual_life': lot.vc_actual_life_hrs,
+                                                            'production_id': mo.id,
+                                                            'expiration_date': lot.expiration_date,
+                                                            'component_lot_id': lot.id,
+                                                            'remaining_life': lot.vc_remaining_life_hrs - total_hours,
+                                                            'lot_id': mo.lot_producing_id.id
+                                                        })
+                        if ('expiration_date' not in data_to_update.keys()) or (lot.expiration_date < data_to_update.get('expiration_date')):
+                            data_to_update['expiration_date'] = lot.expiration_date
+                        if ('remaining_life' not in data_to_update.keys()) or ((lot.vc_remaining_life - (total_hours * 60)) < data_to_update.get('remaining_life')):
+                            data_to_update['remaining_life'] = (lot.vc_remaining_life - (total_hours * 60))
+                        if ('actual_life' not in data_to_update.keys()) or ((lot.vc_actual_life) < data_to_update.get('actual_life')):
+                            data_to_update['actual_life'] = lot.vc_actual_life
+                        
+                        # Update lot if fully consumed.
+                        if not any(list(filter(lambda x: (x.quantity > 0 and x.reserved_quantity > 0), lot.quant_ids.filtered(lambda x: x.location_id.id == mo.location_src_id.id)))):
+                            lot.vc_remaining_life -= (total_hours * 60)
+
+                # Update Final Serial
+                mo.lot_producing_id.vc_actual_life = data_to_update['actual_life']
+                mo.lot_producing_id.vc_remaining_life = data_to_update['remaining_life']
+                mo.lot_producing_id.expiration_date = data_to_update['expiration_date']
         return res
 
-    
+    def get_ply_ref(self):
+        self.ensure_one()
+        ply_list = self.product_id.vc_ply_ids
+        
+        ply_ref = []
+        part_number = []
+        ply_ids = []
+        if ply_list:
+            for ply in ply_list.mapped('name.default_code'):
+                new_list = ply.split('_')
+                if new_list and len(new_list) >=1:
+                    ply_ref.append(new_list[0][:3])
+                if new_list and len(new_list) >= 2:
+                    part_number.append(new_list[1])
+                if new_list and len(new_list) >= 3:
+                    ply_ids.append(new_list[2])
+        ply_ref = set(list(filter(None,ply_ref)))
+        part_number = set(list(filter(None,part_number)))
+        ply_ids = list(filter(None,ply_ids))
+
+        return {
+            'ply_ref': ply_ref,
+            'part_number': part_number,
+            'ply_ids': ply_ids,
+        }

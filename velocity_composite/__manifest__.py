@@ -19,13 +19,13 @@
 
     # any module necessary for this one to work correctly
     'depends': ['base', 
+                'base_automation',
                 'mrp', 
                 'purchase', 
                 'purchase_stock', 
                 'stock', 
                 'product', 
                 'maintenance',
-                'stock_picking_batch',
                 'crm',
                 'project',
                 'mrp_plm',
@@ -37,8 +37,11 @@
 
     # always loaded
     'data': [
+        'data/mail_template.xml',
         'data/ir_sequence.xml',
+        'data/base_automation.xml',
         
+        'security/security_groups.xml',
         'security/ir.model.access.csv',
         'views/platform.xml',
         'views/industry.xml',
@@ -53,7 +56,8 @@
         'views/stock_move_line.xml',
         'views/stock_lots.xml',
         'views/mrp_production.xml',
-        'views/stock_picking_batch.xml',
+        'views/stock_picking.xml',
+        'views/mrp_allocations.xml',
         'views/mrp_nest.xml',
         'views/purchase_orders.xml',
         'views/projects.xml',
@@ -61,8 +65,14 @@
         'views/product_supplier.xml',
         'views/sale_order.xml',
         'views/blanket_orders.xml',
+        'views/stock_picking_type.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
+        'reports/views/manufacture_order_report.xml',
+        'reports/views/manufature_order_sheet_template.xml',
+        'reports/views/ply_report.xml',
+        'reports/views/ply_check_report.xml',
+        'reports/views/stock_lot_report.xml',
         
         'views/menu_items.xml'
     ],

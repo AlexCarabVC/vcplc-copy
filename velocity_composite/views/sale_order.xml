@@ -18,6 +18,7 @@
         <field name="view_mode">tree,kanban,form</field>
         <field name="search_view_id" ref="sale.sale_order_view_search_inherit_quotation"/>
         <field name="domain">[('blanket_sale_id','=',active_id)]</field>
+        <field name="context">{'default_blanket_sale_id': active_id}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
             Create a new quotation, the first step of a new sale!

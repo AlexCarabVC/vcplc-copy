@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_purchase_approval" model="mail.template">
+            <field name="name">Purchase: Manager Approval</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="subject">Purchase Order Approval: {{ object.name or 'n/a' }}</field>
+            <field name="email_to">{{ object.user_id.employee_parent_id.work_email }}</field>
+            <field name="email_cc">{{ object.user_id.email }}</field>
+            <field name="description">Request via email for purchase orders requiring manager approval.</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.user_id.employee_parent_id.name or ''"/>
+        <br/><br/>
+        Please approve the following PO which was requested by <span style="font-weight:bold;" t-out="object.user_id.name or ''"/>
+        <br/><br/>
+        <div style="text-align: center; padding: 16px 0px 16px 0px;">
+            <a style="background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;" t-att-href="object.get_portal_url()" target="_blank">View the PO</a>
+        </div>
+        <br/><br/>
+        Thank you.
+    </p>
+</div>
+            </field>
+            <field name="report_template" ref="purchase.action_report_purchase_order"/>
+            <field name="report_name">PO_{{ (object.name or '').replace('/','_') }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>
