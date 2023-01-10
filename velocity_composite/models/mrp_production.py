@@ -51,9 +51,9 @@ class MRPProduction(models.Model):
                             lot.vc_remaining_life -= (total_hours * 60)
 
                 # Update Final Serial
-                mo.lot_producing_id.vc_actual_life = data_to_update['actual_life']
-                mo.lot_producing_id.vc_remaining_life = data_to_update['remaining_life']
-                mo.lot_producing_id.expiration_date = data_to_update['expiration_date']
+                mo.lot_producing_id.vc_actual_life = data_to_update.get('actual_life')
+                mo.lot_producing_id.vc_remaining_life = data_to_update.get('remaining_life')
+                mo.lot_producing_id.expiration_date = data_to_update.get('expiration_date')
         return res
 
     def get_ply_ref(self):
