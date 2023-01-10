@@ -29,5 +29,34 @@
         <field name="paperformat_id" ref="velocity_composite.paperformat_report_order_sheet" />
         <field name="multi">True</field>
     </record>
+
+    <record id="paperformat_report_kit_passport" model="report.paperformat">
+        <field name="name">kit password Paperformat</field>
+        <field name="default" eval="True" />
+        <field name="format">custom</field>
+        <field name="page_height">297</field>
+        <field name="page_width">210</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">7</field>
+        <field name="margin_left">4</field>
+        <field name="margin_right">4</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+
+    </record>
+
+    <record id="report_kit_passport" model="ir.actions.report">
+        <field name="name">Kit Passport</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.reports_kit_passport</field>
+        <field name="report_file">velocity_composite.reports_kit_passport</field>
+        <field name="binding_model_id" ref="velocity_composite.model_stock_lot"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_report_kit_passport" />
+        <field name="multi">True</field>
+    </record>
     
 </odoo>
