@@ -2,7 +2,7 @@
 <odoo>
     <template id="report_order_sheet">
         <t t-call="web.html_container">
-                <t t-call="web.external_layout">
+                <t t-call="web.basic_layout">
                     <div class="page">
                         <t t-set="prod_default_code" t-value="o.product_id.default_code[4:7]" />
                         <div style="position:absolute;top:0.26in;left:0.39in;width:0.61in;line-height:0.18in;"><span style="font-style:normal;font-weight:bold;font-size:10pt;font-family:Helvetica;color:#000000">MO Ref.</span><span style="font-style:normal;font-weight:bold;font-size:10pt;font-family:Helvetica;color:#000000"> </span><br/><span></span></div>
@@ -27,7 +27,7 @@
                         <div style="position:absolute;top:2.44in;left:0.39in;width:0.86in;line-height:0.32in;"><span style="font-style:normal;font-weight:normal;font-size:15pt;font-family:Helvetica;color:#000000">Kit ref.</span><span style="font-style:normal;font-weight:normal;font-size:8pt;font-family:Helvetica;color:#000000"> </span><br/><span></span></div>
                         <div style="position:absolute;top:2.36in;left:1.84in;width:3.62in;height:0.40in; border: 1px solid #000;"></div>
                         
-                        <div style="position:absolute;top:2.38in;left:1.89in;width:3.02in;line-height:0.32in;"><span style="font-style:normal;font-weight:normal;font-size:15pt;font-family:Helvetica;color:#000000" t-field="o.product_id.default_code" ></span><span style="font-style:normal;font-weight:normal;font-size:8pt;font-family:Helvetica;color:#000000"> </span><br/><span></span></div>
+                        <div style="position:absolute;top:2.38in;left:1.89in;width:3.8in;line-height:0.32in;"><span style="font-style:normal;font-weight:normal;font-size:12pt;font-family:Helvetica;color:#000000" t-field="o.product_id.default_code" ></span><span style="font-style:normal;font-weight:normal;font-size:8pt;font-family:Helvetica;color:#000000"> </span><br/><span></span></div>
 
                         <div style="position:absolute;top:2.36in;left:5.54in;width:0.61in;height:0.40in; border: 1px solid #000;"></div>
 
@@ -35,7 +35,7 @@
                         
                         <div style="position:absolute;top:2.93in;left:0.39in;width:0.93in;line-height:0.28in;"><span style="font-style:normal;font-weight:normal;font-size:15pt;font-family:Helvetica;color:#000000">Material</span><span style="font-style:normal;font-weight:normal;font-size:8pt;font-family:Helvetica;color:#000000"> </span><br/><span></span></div>
                         <div style="position:absolute;top:2.83in;left:1.84in;width:4.30in;height:0.40in; border: 1px solid #000;"></div>
-                        <div style="position:absolute;top:2.85in;left:1.89in;width:2.96in;line-height:0.28in;"><span style="font-style:normal;font-weight:normal;font-size:15pt;font-family:Helvetica;color:#000000" t-field="o.bom_id.bom_line_ids[0].product_id.default_code" ></span><span style="font-style:normal;font-weight:normal;font-size:8pt;font-family:Helvetica;color:#000000"> </span><br/><span></span></div>
+                        <div style="position:absolute;top:2.85in;left:1.89in;width:4.3in;line-height:0.28in;"><span style="font-style:normal;font-weight:normal;font-size:12pt;font-family:Helvetica;color:#000000" t-field="o.bom_id.bom_line_ids[0].product_id.default_code" ></span><span style="font-style:normal;font-weight:normal;font-size:8pt;font-family:Helvetica;color:#000000"> </span><br/><span></span></div>
 
 
                         <div style="position:absolute;top:3.35in;left:0.39in;"><span style="font-style:normal;font-weight:bold;font-size:10pt;font-family:Helvetica;color:#000000">Cell</span><span style="font-style:normal;font-weight:bold;font-size:10pt;font-family:Helvetica;color:#000000"> </span><br/><span></span></div>
