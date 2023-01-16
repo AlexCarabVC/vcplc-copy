@@ -22,8 +22,8 @@
         <field name="name">Order Sheet</field>
         <field name="model">mrp.production</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">velocity_composite.report_order_sheet</field>
-        <field name="report_file">velocity_composite.report_order_sheet</field>
+        <field name="report_name">velocity_composite.report_manufacture_order</field>
+        <field name="report_file">velocity_composite.report_manufacture_order</field>
         <field name="binding_model_id" ref="mrp.model_mrp_production"/>
         <field name="binding_type">report</field>
         <field name="paperformat_id" ref="velocity_composite.paperformat_report_order_sheet" />
