@@ -84,6 +84,7 @@
         <field name="arch" type="xml">
         	<xpath expr="//field[@name='product_tooltip']" position="after">
                 <field name="vc_revision"/>
+                <field name="vc_customer_part_no"/>
                 <field name="vc_projectcode"/>
                 <field name="vc_customer" readonly="1" force_save="1"/>
                 <field name="vc_platform" readonly="1" force_save="1"/>
