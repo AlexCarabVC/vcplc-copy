@@ -195,17 +195,22 @@ class MRPNest(models.Model):
     def button_close(self):
         if not all(map(lambda x: bool(x.lot_ids), self.mrp_allocations)):
             raise ValidationError("Please allocate Lots before closing the Manufacturing Orders!")
-        for record in self.mapped('component_ids'):
-            for move in record.stock_move.filtered(lambda x: x.state not in ['done','cancel']):
-                move._do_unreserve()
-                move.quantity_done = move.product_qty * record.qty_ratio
-            
+        # Assign Serial Number
         for mo in self.manufacturing_ids:
             if mo.state != 'done':
                 mo.vc_total_production_time = self.total_production_time
                 mo.qty_producing = mo.product_qty
                 if mo.product_tracking not in ["none",False] and not mo.lot_producing_id:    
                     mo.action_generate_serial()
+        
+        for record in self.mapped('component_ids'):
+            for move in record.stock_move.filtered(lambda x: x.state not in ['done','cancel']):
+                move._do_unreserve()
+                move.quantity_done = move.product_qty * record.qty_ratio
+        
+        #Mark MO as Closed.
+        for mo in self.manufacturing_ids:
+            if mo.state != 'done':
                 res = mo.button_mark_done()
                 if res is not True:
                     return res
