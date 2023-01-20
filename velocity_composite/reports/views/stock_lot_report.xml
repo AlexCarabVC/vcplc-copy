@@ -84,7 +84,7 @@
                                     <span>Last OUT</span>
                                 </td>
                                 <td style="width:60%;">
-                                    <span t-if="lines.filtered(lambda x:x.location_id.vc_is_freezer)" t-field="line.filtered(lambda x:x.location_id.vc_is_freezer).date" />
+                                    <span t-if="lines.filtered(lambda x:x.location_id.vc_is_freezer)" t-field="lines.filtered(lambda x:x.location_id.vc_is_freezer).date" />
                                 </td>
                             </tr>
                             <tr style="height:50px">

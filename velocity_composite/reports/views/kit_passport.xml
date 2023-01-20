@@ -17,17 +17,23 @@
                         <div class="col-8" style="margin-right:0px;">
                             <div class="row" style="display: flex;margin-bottom:10px">
                                 <div class="col-2">Kit Ref.</div>
-                                <div class="col-8" style="border: 1px solid black;px;height: 30px;">
+                                <div class="col-7" style="border: 1px solid black;px;height: 30px;">
                                     <div><strong><span t-field="lot.product_id.default_code" /></strong></div>
                                 </div>
                                 <div class="col-2" style="height: 30px;border: 1px black;margin-left:2px">
-                                    <div style="height: 30px; border: 1px solid black"></div>
+                                    <div style="height: 30px;width : 150px; border: 1px solid black"></div>
                                 </div>
                             </div>
-                            <div class="row" style="display: flex;">
+                            <div class="row" style="display: flex;margin-bottom:10px">
                                 <div class="col-2">Material</div>
                                 <div class="col-10" style="border: 1px solid black;px;height: 30px;">
                                     <strong><span t-if="lot.vc_components" t-esc="', '.join(lot.vc_components.mapped('component_lot_id.product_id.default_code'))"/></strong>
+                                </div>
+                            </div>
+                            <div class="row" style="display: flex;margin-bottom:10px">
+                                <div class="col-2">Product Description</div>
+                                <div class="col-10" style="border: 1px solid black;px;height: 80px;margin-top:5px">
+                                    <strong><span t-esc="lot.product_id.description_purchase"/></strong>
                                 </div>
                             </div>
                             
@@ -48,7 +54,7 @@
                                     <span t-field="component.component_lot_id.name" />
                                 </td>
                                 <td class="text-center">
-                                    <span t-field="component.expiration_date" />
+                                    <span t-esc="component.expiration_date.strftime('%d/%m/%Y')" />
                                 </td>
                             </tr>
                         </t>
@@ -64,7 +70,7 @@
                                     <span t-field="lot.vc_remaining_life_hrs" />
                                 </td>
                                 <td>
-                                    <span>dd/mm/yyyy hh:mm</span>>
+                                    <span>dd/mm/yyyy</span>
                                 </td>
                             </tr>
                         </t>
