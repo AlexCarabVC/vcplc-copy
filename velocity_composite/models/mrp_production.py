@@ -47,7 +47,7 @@ class MRPProduction(models.Model):
                             data_to_update['actual_life'] = lot.vc_actual_life
                         
                         # Update lot if fully consumed.
-                        if not any(list(filter(lambda x: (x.quantity > 0 and x.reserved_quantity > 0), lot.quant_ids.filtered(lambda x: x.location_id.id == mo.location_src_id.id)))):
+                        if not any(list(filter(lambda x: (x.available_quantity > 0 or x.quantity > 0 or x.reserved_quantity > 0), lot.quant_ids.filtered(lambda x: x.location_id.id == mo.location_src_id.id)))):
                             lot.vc_remaining_life -= (total_hours * 60)
 
                 # Update Final Serial
