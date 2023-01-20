@@ -69,11 +69,11 @@
         
         'wizards/views/mrp_order_selection_view.xml',
         'reports/views/manufacture_order_report.xml',
-        'reports/views/manufature_order_sheet_template.xml',
         'reports/views/ply_report.xml',
         'reports/views/ply_check_report.xml',
         'reports/views/stock_lot_report.xml',
-        
+        'reports/views/kit_passport.xml',
+        'reports/views/mo_reports_template.xml',
         'views/menu_items.xml'
     ],
     'application': True

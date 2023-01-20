@@ -28,6 +28,7 @@
                 <field name="vc_abs_width_uom"/>
                 <field name="vc_abs_area"/>
                 <field name="vc_abs_area_uom"/>
+                <field name="vc_rolled_flag" />
             </tree>
         </field>
     </record>

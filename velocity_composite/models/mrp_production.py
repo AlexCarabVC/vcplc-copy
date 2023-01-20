@@ -1,5 +1,6 @@
 from odoo import api, fields, models, _
-from datetime import timedelta
+from datetime import date, datetime, timedelta
+
 
 class MRPProduction(models.Model):
     _inherit = 'mrp.production'
@@ -64,14 +65,14 @@ class MRPProduction(models.Model):
         part_number = []
         ply_ids = []
         if ply_list:
-            for ply in ply_list.mapped('name.default_code'):
-                new_list = ply.split('_')
+            for ply in ply_list:
+                new_list = ply.name.default_code.split('_')
                 if new_list and len(new_list) >=1:
                     ply_ref.append(new_list[0][:3])
                 if new_list and len(new_list) >= 2:
                     part_number.append(new_list[1])
                 if new_list and len(new_list) >= 3:
-                    ply_ids.append(new_list[2])
+                    ply_ids.append((ply.vc_rolled_flag,new_list[2]))
         ply_ref = set(list(filter(None,ply_ref)))
         part_number = set(list(filter(None,part_number)))
         ply_ids = list(filter(None,ply_ids))
@@ -81,3 +82,7 @@ class MRPProduction(models.Model):
             'part_number': part_number,
             'ply_ids': ply_ids,
         }
+
+
+    def current_date(self):
+        return datetime.now().strftime("%d/%m/%Y")
