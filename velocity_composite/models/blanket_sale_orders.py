@@ -66,10 +66,13 @@ class BlanketSaleOrderLines(models.Model):
     sequence = fields.Integer("Sequence", default=1)
     company_id = fields.Many2one('res.company', related="blanket_sale_id.company_id", store=True)
     
-    @api.onchange('product_id')
+    @api.onchange('product_id', 'agreed_quantity')
     def _onchange_product_id(self):
         for record in self:
             record.product_uom_id = record.product_id and record.product_id.uom_id or False
+            if record.blanket_sale_id.pricelist_id and record.product_id:
+                record.agreed_unit_price = record.blanket_sale_id.pricelist_id._get_product_price(record.product_id, record.agreed_quantity)
+    
             
     def _compute_quantity_ordered(self):
         for record in self:
