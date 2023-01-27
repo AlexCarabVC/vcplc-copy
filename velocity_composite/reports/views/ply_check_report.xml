@@ -102,7 +102,7 @@
                                 <div class="col-4">
                                     <!--<h4>-->
                                     <!--    <strong>-->
-                                            <span style="border:1px solid black;font-size:18px;" t-field="doc.product_id.description_purchase"/>
+                                        <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.description_purchase'))" />
                                     <!--    </strong>-->
                                     <!--</h4>-->
                                 </div>
@@ -123,7 +123,8 @@
                                      <!--<h4>-->
                                      <!--   <strong>-->
                                             <!-- Ply Designator. -->
-                                            <span style="border:1px solid black;font-size:18px;" t-field="doc.product_id.description_purchase"/>
+                                             <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))" />
+                                            <!-- <span style="border:1px solid black;font-size:18px;" t-field="doc.product_id.vc_customer_part_no"/> -->
                                             <!-- <span style="border:1px solid black;font-size:18px;" t-if="part_number" t-esc="','.join(part_number)"/> -->
                                     <!--    </strong>-->
                                     <!--</h4>-->

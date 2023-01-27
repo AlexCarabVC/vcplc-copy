@@ -5,6 +5,7 @@
         <t t-call="web.html_container">
             <t t-call="web.basic_layout">
                 <div class="page">
+                    <t t-set="components" t-value="doc.move_raw_ids"/>
                     <t t-set="current_date" t-value="o.current_date()"/>
                     <div class="row">
                         <div class="col-4 text-start">
@@ -33,10 +34,9 @@
                             <div class="text-start" style="font-size:18px;margin-bottom:5px;"><strong>Kit ref.</strong></div>
                             <!-- <br/> -->
                             <div class="text-start" style="font-size:18px;margin-bottom:5px;"><strong>Part No.</strong></div>
-                            <!-- <br/> -->
-                            <div class="text-start" style="font-size:18px;margin-bottom:5px;"><strong>Description</strong></div>
                             <br/>
                             <div class="text-start" style="font-size:18px;"><strong>Material</strong></div>
+                            <div class="text-start" style="font-size:18px;margin-bottom:5px;"><strong>Description</strong></div>
                         </div>
                         <div class="col-6">
                             <div style="width:95%;height:90px;border:1px solid black;margin-bottom:2px">
@@ -53,11 +53,12 @@
                             <div style="width:95%;height:30px;border:1px solid black;font-size:15px;margin-bottom:2px;">
                                 <span style="margin-left:5px;" t-field="o.product_id.vc_customer_part_no"/>
                             </div>
-                            <div style="width:95%;height:40px;border:1px solid black;font-size:15px;margin-bottom:2px;">
-                                <span style="margin-left:5px;" t-field="o.product_id.description_purchase"/>
-                            </div>
                             <div style="width:95%;height:70px;border:1px solid black;font-size:15px">
                                 <span style="margin-left:5px;" t-field="o.bom_id.bom_line_ids[0].product_id.default_code"/>
+                            </div>
+                            <div style="width:95%;height:40px;border:1px solid black;font-size:15px;margin-bottom:2px;">
+                                <span style="margin-left:5px;" t-field="o.bom_id.bom_line_ids[0].product_id.description_purchase"/>
+                                <!-- <span style="margin-left:5px;" t-field="o.product_id.description_purchase"/> -->
                             </div>
                         </div>
                         <div class="col-4">
