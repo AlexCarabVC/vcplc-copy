@@ -9,7 +9,7 @@
                     </div>
                     <br/>
                     <div class="text-right" style="font-size:15px;"><strong>Deliver to:</strong></div>
-                    <div style="font-size:20px;"> 
+                    <div style="font-size:17px;"> 
                         <address class="mb-0" t-field="docs.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}"/>
                     </div>                    
                 </div>
