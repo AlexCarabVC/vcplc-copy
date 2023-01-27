@@ -5,7 +5,7 @@
         <t t-call="web.html_container">
             <t t-call="web.basic_layout">
                 <div class="page">
-                    <t t-set="components" t-value="doc.move_raw_ids"/>
+                    <!--<t t-set="components" t-value="doc.move_raw_ids"/>-->
                     <t t-set="current_date" t-value="o.current_date()"/>
                     <div class="row">
                         <div class="col-4 text-start">
@@ -35,7 +35,7 @@
                             <!-- <br/> -->
                             <div class="text-start" style="font-size:18px;margin-bottom:5px;"><strong>Part No.</strong></div>
                             <br/>
-                            <div class="text-start" style="font-size:18px;"><strong>Material</strong></div>
+                            <div class="text-start" style="font-size:18px;"><strong>Material</strong></div><br/>
                             <div class="text-start" style="font-size:18px;margin-bottom:5px;"><strong>Description</strong></div>
                         </div>
                         <div class="col-6">
@@ -53,10 +53,10 @@
                             <div style="width:95%;height:30px;border:1px solid black;font-size:15px;margin-bottom:2px;">
                                 <span style="margin-left:5px;" t-field="o.product_id.vc_customer_part_no"/>
                             </div>
-                            <div style="width:95%;height:70px;border:1px solid black;font-size:15px">
+                            <div style="width:95%;height:55px;border:1px solid black;font-size:15px">
                                 <span style="margin-left:5px;" t-field="o.bom_id.bom_line_ids[0].product_id.default_code"/>
                             </div>
-                            <div style="width:95%;height:40px;border:1px solid black;font-size:15px;margin-bottom:2px;">
+                            <div style="width:95%;height:55px;border:1px solid black;font-size:15px;margin-bottom:2px;">
                                 <span style="margin-left:5px;" t-field="o.bom_id.bom_line_ids[0].product_id.description_purchase"/>
                                 <!-- <span style="margin-left:5px;" t-field="o.product_id.description_purchase"/> -->
                             </div>
@@ -191,15 +191,15 @@
                     </div>
                     <div class="row">
                         <div class="col-6">
-                          <div class="row">
+                          <div class="row" style="padding-left:30px;padding-right:20px;padding-top:15px;">
                                 <div class="col-9">
                                     <div>
                                       <strong>MO Ref.</strong>
                                       <div t-field="o.name" t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}"/><span t-field="o.name"/>
                                     </div><br/>
-                                    <strong>Date:</strong>&amp;nbsp;&amp;nbsp;<span t-esc="current_date"/><br/><br/>
-                                    <strong>Part no:</strong>&amp;nbsp;&amp;nbsp;<span t-field="o.product_id.vc_customer_part_no"/><br/><br/>
-                                    <strong>Project:</strong>&amp;nbsp;&amp;nbsp;<span t-field="o.product_id.vc_projectcode"/><br/><br/>
+                                    <strong>Date:</strong>&amp;nbsp;&amp;nbsp;<span t-esc="current_date"/><br/>
+                                    <strong>Part no:</strong>&amp;nbsp;&amp;nbsp;<span t-field="o.product_id.vc_customer_part_no"/><br/>
+                                    <strong>Project:</strong>&amp;nbsp;&amp;nbsp;<span t-field="o.product_id.vc_projectcode"/><br/>
                                     <div>
                                       <strong>Cust Master Kit Ref</strong>
                                       <div t-field="o.product_id.description_sale" t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}"/><span t-field="o.product_id.description_sale"/>
@@ -210,23 +210,7 @@
                                     <div style="height: 70px;width: 70px; border: 1px solid black"/>
                                 </div>
                             </div>
-                            <!--<div style="display: flex;flex-direction:column;">-->
-                            <!--    <strong>MO Ref.</strong>-->
-                            <!--    <div>-->
-                            <!--      <div t-field="o.name" t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}"/>-->
-                            <!--      <div style="display: flex;flex-direction:column;">-->
-                            <!--          <label>Kitted by</label>-->
-                            <!--          <div style="height: 50px; border: 1px solid black"/>-->
-                            <!--      </div>-->
-                            <!--    </div>-->
-                            <!--    <strong style="margin-bottom:10px"><span t-field="o.name"/></strong><br/>-->
-                            <!--    <strong style="margin-bottom:10px">Date:<span t-esc="current_date"/></strong><br/>-->
-                            <!--    <strong style="margin-bottom:10px">Part no: <span t-field="o.product_id.vc_customer_part_no"/></strong><br/>-->
-                            <!--    <strong style="margin-bottom:10px">Project:<span t-field="o.product_id.vc_projectcode"/></strong><br/>-->
-                            <!--    <strong style="margin-bottom:10px">Cust kit ref</strong><br/>-->
-                            <!--    <div t-field="o.product_id.description_sale" t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}"/>-->
-                            <!--    <div t-field="o.product_id.description_sale"/>-->
-                            <!--</div>-->
+
                         </div>
                         <div class="col-6">
                             <div class="row">
@@ -266,7 +250,7 @@
                                 </tr>
                             </table>
                         </div>
-                    </div>  
+                    </div> 
                 </div>
             </t>
         </t>

@@ -39,7 +39,7 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="row">
-                                <div class="col-3">
+                                <div class="col-2">
                                     <!--<h3>-->
                                         <strong style="font-size:18px;">
                                             Kit Ref.
@@ -48,69 +48,83 @@
                                     <!--</h3>-->
                                 </div>
 
-                                <div class="col-6">
+                                <div class="col-4" style="border:1px solid black;margin-bottom:5px;padding:3px;">
                                     <!--<h3>-->
                                         <!--<strong>-->
                                             <!-- Kit Ref. -->
-                                            <span style="border:1px solid black;font-size:18px;" t-field="doc.product_id.default_code"/>
+                                            <span style="font-size:16px;" t-field="doc.product_id.default_code"/>
                                         <!--</strong>-->
                                     <!--</h3>-->
                                 </div>
 
-                                
-                                <div class="col-2 text-right" style="margin:0px;">
+                                <div class="col-3">
+                                </div>
+                                <div class="col-2 text-right" style="margin-bottom:5px;">
                                             <!--<h4>-->
                                                 <span style="font-size:18px;">Cutter/Kitter</span>
                                             <!--</h4>-->
                                 </div>
-                                <div class="col-1 text-left" style="width:40px;height40px;border:1px solid black;margin-left:-20px;"/>                                    
+                                <div class="col-1 text-left" style="width:50px;height:50px;border:1px solid black;margin-left:-20px;"/>                                    
                                 
                             </div>
 
-                            <div class="row">
-                                <div class="col-3">
+                              <div class="row">
+                                <div class="col-2">
                                      <!--<h4>-->
                                         <strong style="font-size:18px;">
-                                            Material
-                                            <!-- <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.default_code'))" /> -->
+                                            Part No.
+                                            <!-- <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))" /> -->
                                         </strong>
                                     <!--</h4>-->
                                 </div>
 
-                                 <div class="col-4">
+                                 <div class="col-4" style="border:1px solid black; margin-bottom:5px;padding:3px;">
                                      <!--<h4>-->
                                      <!--   <strong>-->
-                                            <!-- Material -->
-                                                    <span style="border:1px solid black;max-width:50px;font-size:18px;" t-if="components" t-esc="','.join(components.mapped('product_id.default_code'))"/>
-                                            
-                                            <!-- <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.default_code'))" /> -->
-                                            
+                                            <!-- Ply Designator. -->
+                                            <!--<span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))"/>-->
+                                            <span style="font-size:16px;" t-field="doc.product_id.vc_customer_part_no"/>
+                                            <!-- <span style="border:1px solid black;font-size:18px;" t-if="part_number" t-esc="','.join(part_number)"/> -->
                                     <!--    </strong>-->
                                     <!--</h4>-->
                                 </div>
-                            </div>
+                                <div class="col-1">
+                                </div>
+
+                                
+                              </div>
                             
+
+                    <div class="row">
+                      <div class="col-12">
+                        <div class="row">
+                          <div class="col-2">
+                            <strong style="font-size:18px;">
+                                Material
+                                <!-- <span style="border:1px solid black;" t-field="doc.product_id.default_code" /> -->
+                            </strong>
+                          </div>
+                          <div class="col-4" style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                            <span style="font-size:16px;" t-if="doc.get_default_code()" t-esc="doc.get_default_code()"/>
+                            <!-- <span style="font-size:16px;" t-if="components" t-esc="','.join(components.mapped('product_id.default_code'))"/> -->
+                          </div>
+                          <div class="col-2" style="margin-left:5px;padding:3px;">
+                            <strong style="font-size:18px;">
+                                Description
+                                <!-- <span style="border:1px solid black;" t-field="doc.product_id.default_code" /> -->
+                            </strong>
+                          </div>
+                          <div class="col-4" style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                            <span style="font-size:16px;" t-if="doc.get_purchase_description()" t-esc="doc.get_purchase_description()"/>
+                            <!-- <span style="font-size:16px;" t-if="components" t-esc="','.join(components.mapped('product_id.description_purchase'))"/> -->
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+
                             <div class="row">
-                              <div class="col-3">
-                                     <!--<h4>-->
-                                        <strong style="font-size:18px;">
-                                            Purchase Description
-                                        </strong>
-                                    <!--</h4>-->
-                                </div>
-
-                                <div class="col-4">
-                                    <!--<h4>-->
-                                    <!--    <strong>-->
-                                        <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.description_purchase'))" />
-                                    <!--    </strong>-->
-                                    <!--</h4>-->
-                                </div>
-                            </div>
-
-
-                            <div class="row">
-                                <div class="col-3">
+                                <div class="col-2">
                                      <!--<h4>-->
                                         <strong style="font-size:18px;">
                                             Ply Designator.
@@ -119,15 +133,17 @@
                                     <!--</h4>-->
                                 </div>
 
-                                 <div class="col-4">
+                                 <div class="col-4" style="border:1px solid black;margin-bottom:5px;padding:3px;">
                                      <!--<h4>-->
                                      <!--   <strong>-->
                                             <!-- Ply Designator. -->
-                                             <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))" />
-                                            <!-- <span style="border:1px solid black;font-size:18px;" t-field="doc.product_id.vc_customer_part_no"/> -->
-                                            <!-- <span style="border:1px solid black;font-size:18px;" t-if="part_number" t-esc="','.join(part_number)"/> -->
+                                            <!--<span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))"/>-->
+                                            <!--<span style="border:1px solid black;font-size:18px;" t-field="doc.product_id.vc_customer_part_no"/>-->
+                                            <span style="font-size:16px;" t-if="part_number" t-esc="','.join(part_number)"/>
                                     <!--    </strong>-->
                                     <!--</h4>-->
+                                </div>
+                                <div class="col-1">
                                 </div>
 
                                 
