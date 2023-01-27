@@ -1,5 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="paperformat_report_order_sheet" model="report.paperformat">
+        <field name="name">Manufacturing Order Sheet Paperformat</field>
+        <field name="default" eval="True" />
+        <field name="format">custom</field>
+        <field name="page_height">279</field>
+        <field name="page_width">216</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+
+    </record>
+
+
+    <record id="manufaturing_order_sheet_report" model="ir.actions.report">
+        <field name="name">Order Sheet</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.report_manufacture_order_sheet</field>
+        <field name="report_file">velocity_composite.report_manufacture_order_sheet</field>        
+        <field name="print_report_name">'Order Sheet - %s' % object.name</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_report_order_sheet" />
+        <field name="multi">True</field>
+    </record>
 
     <record id="paperformat_report_kit_passport" model="report.paperformat">
         <field name="name">kit password Paperformat</field>
@@ -27,37 +57,6 @@
         <field name="binding_model_id" ref="velocity_composite.model_stock_lot"/>
         <field name="binding_type">report</field>
         <field name="paperformat_id" ref="velocity_composite.paperformat_report_kit_passport" />
-        <field name="multi">True</field>
-    </record>
-
-    <record id="paperformat_manufacturing_report_order_sheet" model="report.paperformat">
-        <field name="name">Manufacturings Order Sheet Paperformat</field>
-        <field name="default" eval="True" />
-        <field name="format">custom</field>
-        <field name="page_height">279</field>
-        <field name="page_width">216</field>
-        <field name="orientation">Portrait</field>
-        <field name="margin_top">5</field>
-        <field name="margin_bottom">5</field>
-        <field name="margin_left">5</field>
-        <field name="margin_right">5</field>
-        <field name="header_line" eval="False" />
-        <field name="header_spacing">35</field>
-        <field name="dpi">90</field>
-
-    </record>
-
-
-    <record id="manufaturings_orders_sheet_report" model="ir.actions.report">
-        <field name="name">MO Order Sheet</field>
-        <field name="model">mrp.production</field>
-        <field name="report_type">qweb-pdf</field>
-        <field name="report_name">velocity_composite.report_manufacture_order_sheet</field>
-        <field name="report_file">velocity_composite.report_manufacture_order_sheet</field>
-        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
-        <field name="print_report_name">'Mo Order Sheet - %s' % object.name</field>
-        <field name="binding_type">report</field>
-        <field name="paperformat_id" ref="velocity_composite.paperformat_manufacturing_report_order_sheet" />
         <field name="multi">True</field>
     </record>
     
