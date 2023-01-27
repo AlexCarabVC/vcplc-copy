@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>   
+    <template id="delivery_note_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="velocity_composite.delivery_note_external">
+                    <div class="page">
+                        <div class="row" >
+                            <div class="col-2 " style="border:1px solid black;font-size:15px">
+                                <div class="row">
+                                    <div class="pl-2" style="font-size:15px;">&amp;nbsp;&amp;nbsp;<strong>Note </strong>&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;<span>966103</span></div>
+                                </div>
+                            </div>
+                            <div class="col-1" style="border:0px solid black;width:10px;">
+                            </div>
+                            <div class="col-2 pl-2" style="border:1px solid black;font-size:15px">
+                                <div class="row">
+                                    <div style="font-size:15px;">&amp;nbsp;&amp;nbsp;<strong>Date</strong>&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;<span t-esc="o.scheduled_date.date()"/></div>
+                                </div>
+                            </div>
+                            <div class="col-1" style="border:0px solid black;width:10px;">
+                            </div>
+                            <div class="col-4 pl-2" style="border:1px solid black;font-size:15px">
+                                <div class="row">
+                                    <div style="font-size:15px;">&amp;nbsp;&amp;nbsp;<strong>Customer Order No.</strong>&amp;nbsp;&amp;nbsp;&amp;nbsp;<span t-field="o.origin"/></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <table class="table table-borderless">
+                                <thead>
+                                    <tr>
+                                        <th class="col-4 text-start">Kit</th>
+                                        <th class="col-4 text-start">Description</th>
+                                        <th class="col-2 text-start">Part No.</th>
+                                        <th class="col-2 text-start">Batch</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="border-bottom: 1px solid black;">
+                                    <t t-foreach="docs.product_id" t-as="line">
+                                        <tr>
+                                            <td><t t-esc="line.default_code"/></td>
+                                            <td><t t-esc="line.name"/></td>
+                                            <td><t t-esc="line.vc_customer_part_no"/></td>
+                                            <td>2059351</td>
+                                        </tr>
+                                    </t>
+                                    <!-- <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MKT-GTK-350-0072-04</td>
+                                        <td>A350 -900 UPPER 14 RH</td>
+                                        <td>6476-RH-1K</td>
+                                        <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr>
+                                    <tr>
+                                    <td>MKT-GTK-350-0072-04</td>
+                                    <td>A350 -900 UPPER 14 RH</td>
+                                    <td>6476-RH-1K</td>
+                                    <td>2059351</td>
+                                    </tr> -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
