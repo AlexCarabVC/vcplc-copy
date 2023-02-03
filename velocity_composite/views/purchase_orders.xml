@@ -16,6 +16,9 @@
                 <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom']" position="replace">
                     <field name="product_uom" invisible="1" options="{'no_create': True}"/>
                 </xpath>
+                <xpath expr="//field[@name='currency_id']" position="after">
+                    <field name="vc_revision" />
+                </xpath>
             </field>
         </record>
 
