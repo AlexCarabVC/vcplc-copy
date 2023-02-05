@@ -86,3 +86,25 @@ class MRPProduction(models.Model):
 
     def current_date(self):
         return datetime.now().strftime("%d/%m/%Y")
+
+    def get_purchase_description(self):
+        self.ensure_one()
+        records = self.move_raw_ids.mapped('product_id')
+        value = []
+        if records:
+            for record in records:
+                if record.description_purchase:
+                    value.append(record.description_purchase)
+        out_value = ','.join(value)
+        return out_value or False
+
+    def get_default_code(self):
+        self.ensure_one()
+        records = self.move_raw_ids.mapped('product_id')
+        value = []
+        if records:
+            for record in records:
+                if record.default_code:
+                    value.append(record.default_code)
+        out_value = ','.join(value)
+        return out_value or False

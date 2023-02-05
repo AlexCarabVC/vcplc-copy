@@ -26,3 +26,9 @@ class PurchaseOrderLines(models.Model):
         for record in self:
             if record.price_subtotal and record.vc_po_qty:
                 record.vc_unit_price = record.price_subtotal/record.vc_po_qty
+                
+class PurchaseOrder(models.Model):
+    _inherit = 'purchase.order'
+    
+    vc_revision = fields.Char('Revision')
+    

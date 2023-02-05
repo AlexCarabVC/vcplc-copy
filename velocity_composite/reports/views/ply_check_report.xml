@@ -5,19 +5,19 @@
         <t t-call="web.basic_layout">
 
             <div class="page">
-                <t t-set="ply_ref" t-value="doc.get_ply_ref()['ply_ref']" />
-                <t t-set="part_number" t-value="doc.get_ply_ref()['part_number']" />
-                <t t-set="ply_ids" t-value="list(doc.get_ply_ref()['ply_ids'])" />
-                <t t-set="ply_ids_count" t-value="len(ply_ids)" />
-                <t t-set="components" t-value="doc.move_raw_ids" />
+                <t t-set="ply_ref" t-value="doc.get_ply_ref()['ply_ref']"/>
+                <t t-set="part_number" t-value="doc.get_ply_ref()['part_number']"/>
+                <t t-set="ply_ids" t-value="list(doc.get_ply_ref()['ply_ids'])"/>
+                <t t-set="ply_ids_count" t-value="len(ply_ids)"/>
+                <t t-set="components" t-value="doc.move_raw_ids"/>
 
                 <div class="row">
                     <div class="col-3 text-center">
                         <t t-if="doc.name">
-                            <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('EAN13', doc.name or '', 270, 35)" />
+                            <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('EAN13', doc.name or '', 270, 35)"/>
                         </t>
 
-                        <span t-field="doc.name" />
+                        <span t-field="doc.name"/>
 
                     </div>
                     <div class="col-5 text-center">
@@ -27,49 +27,134 @@
                     </div>
                     <div class="col-4" style="text-align: right;">
                         <h3>
-                            <t t-if="ply_ref" t-esc="','.join(ply_ref) " />
+                            <t t-if="ply_ref" t-esc="','.join(ply_ref) "/>
                         </h3>
                     </div>
                 </div>
 
-                <br />
-                <br />
+                <br/>
+                <br/>
 
                 <div>
                     <div class="row">
-                        <div class="col-9 text-left">
-                            <h3>
-                                <strong>
-                                    Kit Ref.
-                                    <span style="border:1px solid black;" t-field="doc.product_id.default_code" />
-                                </strong>
-                            </h3>
-                            <h4>
-                                <strong>
-                                    Part No .
-                                    <span style="border:1px solid black;" t-if="part_number" t-esc="','.join(part_number)" />
-                                </strong>
-                            </h4>
-                            <h4>
-                                <strong>
-                                    Material
-                                    <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.default_code'))" />
-                                </strong>
-                            </h4>
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-2">
+                                    <!--<h3>-->
+                                        <strong style="font-size:18px;">
+                                            Kit Ref.
+                                            <!-- <span style="border:1px solid black;" t-field="doc.product_id.default_code" /> -->
+                                        </strong>
+                                    <!--</h3>-->
+                                </div>
+
+                                <div class="col-4" style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                                    <!--<h3>-->
+                                        <!--<strong>-->
+                                            <!-- Kit Ref. -->
+                                            <span style="font-size:16px;" t-field="doc.product_id.default_code"/>
+                                        <!--</strong>-->
+                                    <!--</h3>-->
+                                </div>
+
+                                <div class="col-3">
+                                </div>
+                                <div class="col-2 text-right" style="margin-bottom:5px;">
+                                            <!--<h4>-->
+                                                <span style="font-size:18px;">Cutter/Kitter</span>
+                                            <!--</h4>-->
+                                </div>
+                                <div class="col-1 text-left" style="width:50px;height:50px;border:1px solid black;margin-left:-20px;"/>                                    
+                                
+                            </div>
+
+                              <div class="row">
+                                <div class="col-2">
+                                     <!--<h4>-->
+                                        <strong style="font-size:18px;">
+                                            Part No.
+                                            <!-- <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))" /> -->
+                                        </strong>
+                                    <!--</h4>-->
+                                </div>
+
+                                 <div class="col-4" style="border:1px solid black; margin-bottom:5px;padding:3px;">
+                                     <!--<h4>-->
+                                     <!--   <strong>-->
+                                            <!-- Ply Designator. -->
+                                            <!--<span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))"/>-->
+                                            <span style="font-size:16px;" t-field="doc.product_id.vc_customer_part_no"/>
+                                            <!-- <span style="border:1px solid black;font-size:18px;" t-if="part_number" t-esc="','.join(part_number)"/> -->
+                                    <!--    </strong>-->
+                                    <!--</h4>-->
+                                </div>
+                                <div class="col-1">
+                                </div>
+
+                                
+                              </div>
+                            
+
+                    <div class="row">
+                      <div class="col-12">
+                        <div class="row">
+                          <div class="col-2">
+                            <strong style="font-size:18px;">
+                                Material
+                                <!-- <span style="border:1px solid black;" t-field="doc.product_id.default_code" /> -->
+                            </strong>
+                          </div>
+                          <div class="col-4" style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                            <span style="font-size:16px;" t-if="doc.get_default_code()" t-esc="doc.get_default_code()"/>
+                            <!-- <span style="font-size:16px;" t-if="components" t-esc="','.join(components.mapped('product_id.default_code'))"/> -->
+                          </div>
+                          <div class="col-2" style="margin-left:5px;padding:3px;">
+                            <strong style="font-size:18px;">
+                                Description
+                                <!-- <span style="border:1px solid black;" t-field="doc.product_id.default_code" /> -->
+                            </strong>
+                          </div>
+                          <div class="col-4" style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                            <span style="font-size:16px;" t-if="doc.get_purchase_description()" t-esc="doc.get_purchase_description()"/>
+                            <!-- <span style="font-size:16px;" t-if="components" t-esc="','.join(components.mapped('product_id.description_purchase'))"/> -->
+                          </div>
                         </div>
-                        <div class="col-2 text-right" style="margin:0px;">
-                            <h4>
-                                <span>Cutter/Kitter</span>
-                            </h4>
-                        </div>
-                        <div class="col-1 text-left" style="width:50px;height:50px;border:1px solid black;margin:0px;" />
+                      </div>
+                    </div>
 
 
+                            <div class="row">
+                                <div class="col-2">
+                                     <!--<h4>-->
+                                        <strong style="font-size:18px;">
+                                            Ply Designator.
+                                            <!-- <span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))" /> -->
+                                        </strong>
+                                    <!--</h4>-->
+                                </div>
+
+                                 <div class="col-4" style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                                     <!--<h4>-->
+                                     <!--   <strong>-->
+                                            <!-- Ply Designator. -->
+                                            <!--<span style="border:1px solid black;" t-if="components" t-esc="','.join(components.mapped('product_id.vc_customer_part_no'))"/>-->
+                                            <!--<span style="border:1px solid black;font-size:18px;" t-field="doc.product_id.vc_customer_part_no"/>-->
+                                            <span style="font-size:16px;" t-if="part_number" t-esc="','.join(part_number)"/>
+                                    <!--    </strong>-->
+                                    <!--</h4>-->
+                                </div>
+                                <div class="col-1">
+                                </div>
+
+                                
+                            </div>
+
+                        </div>
                     </div>
 
                 </div>
 
-                <hr />
+                <hr/>
                 <t t-foreach="range(0,-(-ply_ids_count//100))" t-as="x">
                 	<span t-if="x &gt; 0 " t-field="doc.name"/>
                     <div class="row">                        
@@ -99,7 +184,7 @@
                                                 <span t-else=""/>
                                             </td>
                                             <td style="width:15%;height:24px;">
-                                                <span />
+                                                <span/>
                                             </td>
                                         </tr>
 
@@ -133,7 +218,7 @@
                                                 <span t-else=""/>
                                             </td>
                                             <td style="width:15%;height:24px;">
-                                                <span />
+                                                <span/>
                                             </td>
                                         </tr>
                                     </t>
@@ -166,7 +251,7 @@
                                                 <span t-else=""/>
                                             </td>
                                             <td style="width:15%;height:24px;">
-                                                <span />
+                                                <span/>
                                             </td>
                                         </tr>
                                     </t>
@@ -199,7 +284,7 @@
                                                 <span t-else=""/>
                                             </td>
                                             <td style="width:15%;height:24px;">
-                                                <span />
+                                                <span/>
                                             </td>
                                         </tr>
                                     </t>
