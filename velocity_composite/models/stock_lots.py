@@ -21,6 +21,7 @@ class Lots(models.Model):
     vc_actual_life = fields.Float("Actual Life(Mins)")
     vc_show_life = fields.Boolean("Show Life Parameters", compute="_compute_show_life", store=True)
     vc_components = fields.One2many("velocity_composite.lot_tracker", "lot_id", "Components")
+    vc_thaw_time = fields.Float("Thaw Time", tracking="1")
     
     @api.depends('vc_remaining_life')
     def _compute_remaining_life_hrs(self):
