@@ -9,15 +9,27 @@
                     </div>
                     <br/>
                     <div class="text-right" style="font-size:15px;"><strong>Deliver to:</strong></div>
-                    <div style="font-size:17px;"> 
-                        <address class="mb-0" t-field="docs.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}"/>
+                    <div style="font-size:17px;">
+                        <span t-field="docs.partner_id.name"/><br/>
+                        <span t-if="docs.partner_id.street" t-field="docs.partner_id.street"/><br/>
+                        <span t-if="docs.partner_id.street2" t-field="docs.partner_id.street2"/><br/>
+                        <span t-if="docs.partner_id.city" t-field="docs.partner_id.city"/>
+                        <span t-if="docs.partner_id.state_id" t-field="docs.partner_id.state_id.name"/>
+                        <span t-if="docs.partner_id.zip" t-field="docs.partner_id.zip"/><br/>
+                        <span t-if="docs.partner_id.country_id" t-field="docs.partner_id.country_id.name"/>
                     </div>                    
                 </div>
                 <div class="col-2">
-                    <img class="img img-responsive" src="/velocity_composite/static/description/icon.png"/>
+                    <img t-if="docs.company_id and docs.company_id.logo" t-att-src="image_data_uri(docs.company_id.logo)" alt="Logo"/>
                 </div>
                 <div class="col-2">
-                    <address t-field="docs.company_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}"/>
+                    <span t-field="docs.company_id.name"/><br/>
+                    <span t-if="docs.company_id.street" t-field="docs.company_id.street"/><br/>
+                    <span t-if="docs.company_id.street2" t-field="docs.company_id.street2"/><br/>
+                    <span t-if="docs.company_id.city" t-field="docs.company_id.city"/>
+                    <span t-if="docs.company_id.state_id" t-field="docs.company_id.state_id.name"/>
+                    <span t-if="docs.company_id.zip" t-field="docs.company_id.zip"/><br/>
+                    <span t-if="docs.company_id.country_id" t-field="docs.company_id.country_id.name"/>
                 </div>
             </div>
         </div>
