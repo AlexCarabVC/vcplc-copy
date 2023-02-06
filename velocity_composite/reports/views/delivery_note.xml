@@ -3,7 +3,7 @@
     <template id="delivery_note_external">
         <div class="header">
             <div class="row" style="report_header_style">
-                <div class="col-8 text-right" style="font-size:25px;"><h2>CERTIFICATE OF CONFORMITY / DELIVERY NOTE</h2>
+                <div class="col-7 text-right" style="font-size:23px;"><h3>CERTIFICATE OF CONFORMITY / DELIVERY NOTE</h3>
                     <div t-if="report_type == 'pdf'" style="font-size:15px;">
                       Page:  <span class="page"/>  of  <span class="topage"/>
                     </div>
@@ -11,25 +11,25 @@
                     <div class="text-right" style="font-size:15px;"><strong>Deliver to:</strong></div>
                     <div style="font-size:17px;">
                         <span t-field="docs.partner_id.name"/><br/>
-                        <span t-if="docs.partner_id.street" t-field="docs.partner_id.street"/><br/>
-                        <span t-if="docs.partner_id.street2" t-field="docs.partner_id.street2"/><br/>
-                        <span t-if="docs.partner_id.city" t-field="docs.partner_id.city"/>
-                        <span t-if="docs.partner_id.state_id" t-field="docs.partner_id.state_id.name"/>
-                        <span t-if="docs.partner_id.zip" t-field="docs.partner_id.zip"/><br/>
-                        <span t-if="docs.partner_id.country_id" t-field="docs.partner_id.country_id.name"/>
+                        <t t-if="docs.partner_id.street"><span t-field="docs.partner_id.street"/><br/></t>
+                        <t t-if="docs.partner_id.street2"><span t-field="docs.partner_id.street2"/><br/></t>
+                        <t t-if="docs.partner_id.city"><span t-field="docs.partner_id.city"/>&amp;nbsp;</t>
+                        <t t-if="docs.partner_id.state_id"><span t-field="docs.partner_id.state_id.name"/>&amp;nbsp;</t>
+                        <t t-if="docs.partner_id.zip"><span t-field="docs.partner_id.zip"/></t><br/>
+                        <t t-if="docs.partner_id.country_id"><span t-field="docs.partner_id.country_id.name"/></t>
                     </div>                    
                 </div>
                 <div class="col-2">
-                    <img t-if="docs.company_id and docs.company_id.logo" t-att-src="image_data_uri(docs.company_id.logo)" alt="Logo"/>
+                    <img t-if="docs.company_id and docs.company_id.logo" t-att-src="image_data_uri(docs.company_id.logo)" alt="Logo" style="max-height:220px; max-width:180px;"/>
                 </div>
-                <div class="col-2">
+                <div class="col-3">
                     <span t-field="docs.company_id.name"/><br/>
-                    <span t-if="docs.company_id.street" t-field="docs.company_id.street"/><br/>
-                    <span t-if="docs.company_id.street2" t-field="docs.company_id.street2"/><br/>
-                    <span t-if="docs.company_id.city" t-field="docs.company_id.city"/>
-                    <span t-if="docs.company_id.state_id" t-field="docs.company_id.state_id.name"/>
-                    <span t-if="docs.company_id.zip" t-field="docs.company_id.zip"/><br/>
-                    <span t-if="docs.company_id.country_id" t-field="docs.company_id.country_id.name"/>
+                    <t t-if="docs.company_id.street"><span t-field="docs.company_id.street"/><br/></t>
+                    <t t-if="docs.company_id.street2"><span t-field="docs.company_id.street2"/><br/></t>
+                    <t t-if="docs.company_id.city"><span t-field="docs.company_id.city"/>&amp;nbsp;</t>
+                    <t t-if="docs.company_id.state_id"><span t-field="docs.company_id.state_id.name"/>&amp;nbsp;</t>
+                    <t t-if="docs.company_id.zip"><span t-field="docs.company_id.zip"/></t><br/>
+                    <t t-if="docs.company_id.country_id"><span t-field="docs.company_id.country_id.name"/></t>
                 </div>
             </div>
         </div>
