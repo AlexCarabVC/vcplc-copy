@@ -62,7 +62,6 @@
         'views/purchase_orders.xml',
         'views/projects.xml',
         'views/crm.xml',
-        'views/product_supplier.xml',
         'views/sale_order.xml',
         'views/blanket_orders.xml',
         'views/stock_picking_type.xml',

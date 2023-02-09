@@ -89,7 +89,9 @@
                                 <td style="width:40%;">
                                     <span>Thaw Time (HH:MM)</span>
                                 </td>
-                                <td style="width:60%;"></td>
+                                <td style="width:60%;">
+                                    <span t-if="lot.vc_thaw_time" t-esc="str(datetime.timedelta(hours=lot.vc_thaw_time)).rsplit(':', 1)[0]"/>
+                                </td>
                             </tr>
                             <tr style="height:50px">
                                 <td style="width:40%;">
