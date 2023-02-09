@@ -16,13 +16,20 @@
         <template id="vc_external_layout_standard" inherit_id="web.external_layout_standard">
             <xpath expr="//div[@name='moto']" position="replace">
                 <t t-if="o and o._name == 'purchase.order'">
-                    <div class="col-9 text-end">
-                        <h3 t-if="o.state in ['draft', 'sent', 'to approve']">Request for Quotation Reference: <span t-field="o.name"/><t t-if="o.vc_revision"> (<span t-field="o.vc_revision"/>)</t></h3>
-                        <h3 t-if="o.state in ['purchase', 'done']">Purchase Order Reference: <span t-field="o.name"/><t t-if="o.vc_revision"> (<span t-field="o.vc_revision"/>)</t></h3>
-                        <h3 t-if="o.state == 'cancel'">Cancelled Purchase Order Reference: <span t-field="o.name"/><t t-if="o.vc_revision"> (<span t-field="o.vc_revision"/>)</t></h3>
+                    <div class="col-9" name="moto">
+                        <h3 t-if="o and o.state in ['draft', 'sent', 'to approve']">Request for Quotation Reference: <span t-field="o.name"/><t t-if="o.vc_revision"> (<span t-field="o.vc_revision"/>)</t></h3>
+                        <h3 t-if="o and o.state in ['purchase', 'done']">Purchase Order Reference: <span t-field="o.name"/><t t-if="o.vc_revision"> (<span t-field="o.vc_revision"/>)</t></h3>
+                        <h3 t-if="o and o.state == 'cancel'">Cancelled Purchase Order Reference: <span t-field="o.name"/><t t-if="o.vc_revision"> (<span t-field="o.vc_revision"/>)</t></h3>
                     </div>
                 </t>
+                <t t-else="" >
+                    <div class="col-9 text-end" style="margin-top:22px;" t-field="company.report_header" name="moto"/>
+                </t>
             </xpath>
+            <xpath expr="//div[@class='col-3 mb4']" position="before">
+                <xpath expr="//div[@name='moto']" position="move"/>
+            </xpath>
+            <xpath expr="//img[@t-if='company.logo']" position="replace"/>
             <xpath expr="//span[@t-field='company.company_details']" position="before">
                 <t t-if="o and o._name == 'purchase.order'">
                     <strong>Purchaser Address:</strong>
@@ -31,12 +38,16 @@
             <xpath expr="//div[@name='company_address']" position="after">
                 <div class="col-6">
                     <br/>
-                    <span t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["website", "mobile", "phone"], "no_marker": true, "phone_icons": True}'/>
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 100px;" alt="Logo"/>
+                    <span t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["website"], "no_marker": true}'/>
                 </div>
             </xpath>
             <xpath expr="//div[@t-field='company.report_footer']" position="replace">
                 <t t-if="o and o._name == 'purchase.order'">
                     <div t-field="company.vc_po_email"/>
+                </t>
+                <t t-else="">
+                    <div t-field="company.report_footer"/>
                 </t>
             </xpath>
         </template>

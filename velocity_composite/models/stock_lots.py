@@ -47,4 +47,3 @@ class Lots(models.Model):
                 rec.vc_remaining_life = vals.get('vc_remaining_life', rec.product_id.vc_product_type_id.default_life)
                 rec.expiration_date = vals.get('expiration_date', fields.datetime.now() + timedelta(minutes=rec.vc_actual_life))
         return rec
-                
