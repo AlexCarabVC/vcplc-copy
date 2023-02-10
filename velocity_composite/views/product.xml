@@ -108,6 +108,7 @@
             </xpath>
             <xpath expr="//field[@name='product_variant_id']" position="after">
                 <field name="vc_is_ply"/>
+                <field name="vc_work_instruction" />
                 <label for="vc_surface_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}"/>
                 <div name="vc_surface_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}">
                     <field name="vc_surface_area" class="oe_inline"/>

@@ -40,8 +40,16 @@
                         </div>
                         <div class="col-6">
                             <div style="width:95%;height:90px;border:1px solid black;margin-bottom:2px">
-                                <div class="col-6" style="font-size:20px;margin-left:2px;"><strong>Production Stamps</strong></div>
-                                <div class="col-6" style="font-size:30px;font-family:Times;color:#d2d2d2"><strong>1 2 3</strong></div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div style="font-size:20px;margin-left:2px;"><strong>Production Stamps</strong></div>
+                                        <div style="font-size:30px;font-family:Times;color:#d2d2d2"><strong>1 2 3</strong></div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div style="font-size:20px;"><strong>Work Instruction</strong></div>
+                                        <span t-field="o.product_id.vc_work_instruction"/>
+                                    </div>
+                                </div>
                             </div>
                             <div class="row">
                                 <div style="width:75%;height:30px;border:1px solid black;margin-bottom:2px;margin-left:1px;font-size:15px">

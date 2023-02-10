@@ -56,6 +56,7 @@ class ProductTemplate(models.Model):
     vc_ply_ids = fields.One2many('velocity_composite.ply', 'product_id', string='Ply')
 
     vc_customer_part_no = fields.Char('Customer Part Number')
+    vc_work_instruction = fields.Char('Work Instruction')
 
     @api.depends('vc_abs_length','vc_abs_width')
     def _compute_abs_area(self):
