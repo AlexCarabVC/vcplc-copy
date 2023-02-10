@@ -13,7 +13,8 @@
                 <strong>Purchaser Representative:</strong>
             </xpath>
             <xpath expr="//div[@id='informations']/div[3]/strong" position="replace">
-                <strong>Purchase Order Date Raised:</strong>
+                <strong>Purchase Order</strong><br/>
+                <strong>Date Raised:</strong>
             </xpath>
             <xpath expr="//p[@t-field='o.date_order']" position="replace">
                 <span t-esc="o.date_order.strftime('%B %d, %Y')" class="m-0"/>
