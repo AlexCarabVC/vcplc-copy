@@ -62,12 +62,13 @@
         'views/purchase_orders.xml',
         'views/projects.xml',
         'views/crm.xml',
-        'views/product_supplier.xml',
         'views/sale_order.xml',
         'views/blanket_orders.xml',
         'views/stock_picking_type.xml',
+        'views/res_company.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
+        'reports/views/report_layout.xml',
         'reports/views/manufacture_order_report.xml',
         'reports/views/manufature_order_sheet_template.xml',
         'reports/views/ply_report.xml',
@@ -77,6 +78,7 @@
         'reports/views/delivery_note.xml',
         'reports/views/delivery_note_template.xml',
         'reports/views/delivery_note_report.xml',
+        'reports/views/report_purchaseorder.xml',
         'views/menu_items.xml'
     ],
     'application': True

@@ -21,6 +21,7 @@ class Lots(models.Model):
     vc_actual_life = fields.Float("Actual Life(Mins)")
     vc_show_life = fields.Boolean("Show Life Parameters", compute="_compute_show_life", store=True)
     vc_components = fields.One2many("velocity_composite.lot_tracker", "lot_id", "Components")
+    vc_thaw_time = fields.Float("Thaw Time", tracking="1")
     
     @api.depends('vc_remaining_life')
     def _compute_remaining_life_hrs(self):
@@ -46,4 +47,3 @@ class Lots(models.Model):
                 rec.vc_remaining_life = vals.get('vc_remaining_life', rec.product_id.vc_product_type_id.default_life)
                 rec.expiration_date = vals.get('expiration_date', fields.datetime.now() + timedelta(minutes=rec.vc_actual_life))
         return rec
-                
