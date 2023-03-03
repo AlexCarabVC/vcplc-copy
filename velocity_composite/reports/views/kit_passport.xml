@@ -10,6 +10,9 @@
                             <strong>KIT PASSPORT</strong>
                         </div>
                     </div>
+                    <div class="col-3">
+                        <img class="img img-fluid" t-if="lot.company_id.logo" t-att-src="image_data_uri(lot.company_id.logo)" alt="Logo" />
+                    </div>
                     <div class="row">
                         <div class="col-4">
                             <span t-field="lot.name" t-options="{'widget': 'barcode', 'width': 250, 'height': 30}"/>
