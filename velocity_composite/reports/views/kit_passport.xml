@@ -5,7 +5,7 @@
         <t t-call="web.basic_layout">
             <div class="page">
                 <t t-foreach="docs" t-as="lot">
-                    <div class="row">
+                    <div class="row o_boxed_header">
                         <div class="col-9">
                             <div class="text-center" style="font-size:40px;margin-bottom:10px">
                                 <strong>KIT PASSPORT</strong>
