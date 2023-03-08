@@ -13,9 +13,9 @@
                             <div t-field="o.name" t-options="{'widget': 'barcode','width': 200,'height': 40 ,'quiet': 0}"/>
                             <span t-field="o.name"/>
                         </div>
-                        <div class="col-3 text-center" style="font-size:25px;"><b>Manufacturing Order Sheet</b>
+                        <div class="col-4 text-center" style="font-size:25px;"><b>Manufacturing Order Sheet</b>
                         </div>
-                        <div class="col-4 text-start">
+                        <div class="col-3 text-start">
                             <div><b>Serial Number</b></div>
                             <span t-field="o.lot_producing_id.name"/>
                         </div>
@@ -47,7 +47,7 @@
                                 <div class="row">
                                     <div class="col-6">
                                         <div style="font-size:20px;margin-left:2px;"><strong>Production Stamps</strong></div>
-                                        <div style="font-size:30px;font-family:Times;color:#d2d2d2"><strong>1   2   3</strong></div>
+                                        <div style="font-size:30px;font-family:Times;color:#d2d2d2"><strong>1 &amp;nbsp; 2 &amp;nbsp; 3</strong></div>
                                     </div>
                                     <div class="col-6">
                                         <div style="font-size:20px;"><strong>Work Instruction</strong></div>
