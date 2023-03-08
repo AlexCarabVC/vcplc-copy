@@ -5,9 +5,14 @@
         <t t-call="web.basic_layout">
             <div class="page">
                 <t t-foreach="docs" t-as="lot">
-                    <div>
-                        <div class="text-center" style="font-size:40px;margin-bottom:10px">
-                            <strong>KIT PASSPORT</strong>
+                    <div class="row o_boxed_header">
+                        <div class="col-9">
+                            <div class="text-center" style="font-size:40px;margin-bottom:10px">
+                                <strong>KIT PASSPORT</strong>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <img class="img img-fluid" t-if="lot.company_id.logo" t-att-src="image_data_uri(lot.company_id.logo)" alt="Logo" />
                         </div>
                     </div>
                     <div class="row">
@@ -18,7 +23,11 @@
                             <div class="row" style="display: flex;margin-bottom:10px">
                                 <div class="col-2">Kit Ref.</div>
                                 <div class="col-7" style="border: 1px solid black;px;height: 30px;">
-                                    <div><strong style="padding-left:5px;"><span t-field="lot.product_id.default_code"/></strong></div>
+                                    <div>
+                                        <strong style="padding-left:5px;">
+                                            <span t-field="lot.product_id.default_code"/>
+                                        </strong>
+                                    </div>
                                 </div>
                                 <div class="col-2" style="height: 30px;border: 1px black;margin-left:2px">
                                     <div style="height: 30px;width : 150px; border: 1px solid black"/>
@@ -27,27 +36,37 @@
                             <div class="row" style="display: flex;margin-bottom:10px">
                                 <div class="col-2">Material</div>
                                 <div class="col-10" style="border: 1px solid black;px;height: 30px;">
-                                    <strong style="padding-left:5px;"><span t-if="lot.vc_components" t-esc="', '.join(lot.vc_components.mapped('component_lot_id.product_id.default_code'))"/></strong>
+                                    <strong style="padding-left:5px;">
+                                        <span t-if="lot.vc_components" t-esc="', '.join(lot.vc_components.mapped('component_lot_id.product_id.default_code'))"/>
+                                    </strong>
                                 </div>
                             </div>
                             <div class="row" style="display: flex;margin-bottom:10px">
                                 <div class="col-2">Product Description</div>
                                 <div class="col-10" style="border: 1px solid black;px;height: 80px;margin-top:5px">
-                                    <strong style="padding-left:5px;"><span t-if="lot.vc_components" t-esc="', '.join(lot.vc_components.mapped('component_lot_id.product_id.description_purchase'))"/></strong>
+                                    <strong style="padding-left:5px;">
+                                        <span t-if="lot.vc_components" t-esc="', '.join(lot.vc_components.mapped('component_lot_id.product_id.description_purchase'))"/>
+                                    </strong>
                                     <!-- <strong style="padding-left:5px;"><span t-esc="lot.product_id.description_purchase"/></strong> -->
                                 </div>
                             </div>
                             <div class="row" style="display: flex;margin-bottom:10px">
                                 <div class="col-2">Cust Master Kit Ref:</div>
                                 <div class="col-10" style="border: 1px solid black;px;height: 50px;margin-top:5px">
-                                    <strong style="padding-left:5px;"><span t-esc="lot.product_id.description_sale"/></strong>
+                                    <strong style="padding-left:5px;">
+                                        <span t-esc="lot.product_id.description_sale"/>
+                                    </strong>
                                 </div>
                             </div>
-                            
+
                         </div>
                     </div>
                     <div>
-                    <div style="font-size:60px"><strong><span t-field="lot.name"/></strong></div>
+                        <div style="font-size:60px">
+                            <strong>
+                                <span t-field="lot.name"/>
+                            </strong>
+                        </div>
                     </div>
 
                     <table class="table table-bordered" style="border: 1px solid black;">
@@ -73,7 +92,7 @@
                         </tr>
                         <t>
                             <tr>
-                                <td class="text-center"> 
+                                <td class="text-center">
                                     <span t-field="lot.vc_remaining_life_hrs" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 0}"/>
                                 </td>
                                 <td class="text-center">
@@ -113,10 +132,10 @@
                         </t>
                     </table>
                 </t>
-                
-            
+
+
             </div>
-        </t>     
+        </t>
     </template>
 
 </odoo>

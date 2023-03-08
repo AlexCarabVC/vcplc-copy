@@ -45,7 +45,7 @@
                                 <td style="width:40%;">
                                     <span>
                                     Material
-                                </span>
+                                    </span>
                                 </td>
                                 <td style="width:60%;">
                                     <span t-field="lot.product_id.default_code" />
@@ -162,7 +162,7 @@
             </div>
         </t>
     </template>
-    
+
     <template id="report_stocklot">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="lot">
