@@ -15,8 +15,12 @@
                         </div>
                         <div class="col-3 text-center" style="font-size:25px;"><b>Manufacturing Order Sheet</b>
                         </div>
+                        <div class="col-4 text-start">
+                            <div><b>Serial Number</b></div>
+                            <span t-field="o.lot_producing_id.name"/>
+                        </div>
                         <t t-set="prod_default_code" t-value="o.product_id.default_code[4:7]"/>
-                        <div class="col-5 text-end">
+                        <div class="col-1 text-end">
                             <b><t t-esc="prod_default_code"/></b>
                         </div>
                     </div>
@@ -43,7 +47,7 @@
                                 <div class="row">
                                     <div class="col-6">
                                         <div style="font-size:20px;margin-left:2px;"><strong>Production Stamps</strong></div>
-                                        <div style="font-size:30px;font-family:Times;color:#d2d2d2"><strong>1 2 3</strong></div>
+                                        <div style="font-size:30px;font-family:Times;color:#d2d2d2"><strong>1   2   3</strong></div>
                                     </div>
                                     <div class="col-6">
                                         <div style="font-size:20px;"><strong>Work Instruction</strong></div>
