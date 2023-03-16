@@ -19,11 +19,11 @@ class StockMoves(models.Model):
         for record in self:
             record.vc_total_time = (record.vc_total_hours * 60)
     
-    def _compute_ambient_time(self):
+    def _compute_ambient_time(self, recompute = False):
         for record in self:
             tracking_enabled = record.lot_id.product_id.vc_product_type_id.product_tracking
             is_freezer = record.location_dest_id.vc_is_freezer 
-            if record.lot_id and tracking_enabled and is_freezer:
+            if record.lot_id and tracking_enabled and is_freezer and (recompute or not record.vc_total_hours):
                 last_move = record.env['stock.move.line'].sudo().search([
                                                              ('lot_id','=',record.lot_id.id),
                                                              ('state','=', 'done'),
@@ -43,7 +43,7 @@ class StockMoves(models.Model):
         
     @api.onchange('lot_id','location_id','location_dest_id')
     def _onchange_lot_id(self):
-        self._compute_ambient_time()
+        self._compute_ambient_time(recompute=True)
     
     def _action_done(self):
         lot_data = {}
