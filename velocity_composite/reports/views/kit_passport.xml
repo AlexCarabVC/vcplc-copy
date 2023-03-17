@@ -96,7 +96,9 @@
                                     <span t-field="lot.vc_remaining_life_hrs" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 0}"/>
                                 </td>
                                 <td class="text-center">
-                                    <span t-field="lot.removal_date"/>
+                                    <t t-foreach="request.env['stock.move.line'].search([('vc_required_process_time','=',True),('lot_id','=',lot.id),('location_id.vc_is_freezer','!=',False)],order='id desc', limit=1)" t-as="obj">
+                                      <t t-esc="obj.date"/>
+                                    </t>
                                 </td>
                             </tr>
                         </t>
