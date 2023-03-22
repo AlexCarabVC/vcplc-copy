@@ -7,7 +7,8 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='ref']" position="after">
                 <field name="vc_remaining_life_hrs" attrs="{'invisible':[('vc_show_life','=',False)]}" />
-                <field name="vc_actual_life_hrs" attrs="{'invisible':[('vc_show_life','=',False)]}" />
+                <field name="vc_actual_life_hrs" readonly="1" attrs="{'invisible':[('vc_show_life','=',False)]}" />
+                <field name="vc_current_remaining_life_hrs" attrs="{'invisible':[('vc_show_life','=',False)]}" />
                 <field name="vc_remaining_life" invisible="1"/>
                 <field name="vc_show_life" invisible="1"/>
                 <field name="vc_actual_life" invisible="1"/>
@@ -41,6 +42,7 @@
                 <field name="name" decoration-bf="1"/>
                 <field name="ref" optional="show"/>
                 <field name="product_id" readonly="1"/>
+                <field name="vc_current_remaining_life_hrs" readonly="1"/>
                 <field name="vc_remaining_life_hrs"/>
                 <field name="vc_actual_life_hrs"/>
                 <field name="vc_remaining_life" invisible="1"/>
