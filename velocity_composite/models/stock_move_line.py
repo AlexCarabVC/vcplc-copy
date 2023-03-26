@@ -22,18 +22,25 @@ class StockMoves(models.Model):
     def _compute_ambient_time(self, recompute = False):
         for record in self:
             tracking_enabled = record.lot_id.product_id.vc_product_type_id.product_tracking
-            is_freezer = record.location_dest_id.vc_is_freezer 
-            if record.lot_id and tracking_enabled and is_freezer and (recompute or not record.vc_total_hours):
-                last_move = record.env['stock.move.line'].sudo().search([
+            does_reduce = record.location_dest_id.vc_is_freezer or (
+                not record.location_id.vc_is_freezer and
+                bool(record.location_dest_id.usage == 'customer'))
+            if record.lot_id and tracking_enabled and does_reduce and (recompute or not record.vc_total_hours):
+                last_move = record.env['stock.move.line'].sudo().search(['&','&',
                                                              ('lot_id','=',record.lot_id.id),
                                                              ('state','=', 'done'),
-                                                             ('picking_id','!=',False),
-                                                             ('location_id.vc_is_freezer','=',True)
+                                                             '|',
+                                                             ('location_id.vc_is_freezer','=',True),
+                                                             ('location_id.usage','=','production')
                                                              ], limit = 1, order='id desc')
-                if last_move.location_id.vc_is_freezer:
-                    start_date = record.picking_id.date_done or record.picking_id.scheduled_date
+                if last_move:
+                    end_date = last_move.date
+                    start_date = record.date
+                    if last_move.picking_id:
+                        start_date = record.picking_id.date_done or record.picking_id.scheduled_date
+                        end_date = last_move.picking_id.date_done 
                     if start_date:
-                        delta = start_date - last_move.picking_id.date_done 
+                        delta = start_date - end_date 
                         sec = delta.total_seconds()
                         record.vc_total_hours = sec / (60 * 60)
                     

@@ -40,6 +40,7 @@
         'data/mail_template.xml',
         'data/ir_sequence.xml',
         'data/base_automation.xml',
+        'data/server_actions.xml',
         
         'security/security_groups.xml',
         'security/ir.model.access.csv',
