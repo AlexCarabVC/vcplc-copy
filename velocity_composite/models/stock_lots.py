@@ -42,6 +42,7 @@ class Lots(models.Model):
     def action_refresh_remaining_life(self):
         lot_data = bool(self) and self or self.env['stock.lot'].sudo().search([])
         quants = self.env['stock.quant'].sudo().search([('lot_id','in', lot_data.ids),
+                                                        ('quantity', '>', 0),
                                                         ('lot_id.product_id.vc_product_type_id.product_tracking','=',True)])
         lots = {}
         for record in lot_data:

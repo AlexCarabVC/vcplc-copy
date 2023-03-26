@@ -3,7 +3,7 @@ from odoo import models, fields, api
 class Products(models.Model):
     _inherit = 'product.product'
     
-    vc_product_type_id = fields.Many2one('velocity_composite.product_types', 'VC Refrigeration Type')
+    vc_product_type_id = fields.Many2one('velocity_composite.product_types', 'VC Refrigeration Type', tracking=True)
 
     def action_ply(self):
         self.ensure_one()
