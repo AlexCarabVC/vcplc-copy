@@ -227,7 +227,7 @@
                         <div class="col-6">
                             <div class="row">
                                 <div class="col-5">
-                                    <div><strong>Serial Number</strong>&amp;nbsp;<span t-field="o.lot_producing_id.name"/></div>
+                                    <div><strong>S/N:</strong>&amp;nbsp;<span t-field="o.lot_producing_id.name"/></div>
                                     <div><strong>Date:</strong>&amp;nbsp;<span t-esc="current_date"/></div>
                                 </div>
                                 <div class="col-7">
