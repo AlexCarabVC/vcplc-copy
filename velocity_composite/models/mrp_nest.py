@@ -206,7 +206,15 @@ class MRPNest(models.Model):
         for record in self.mapped('component_ids'):
             for move in record.stock_move.filtered(lambda x: x.state not in ['done','cancel']):
                 move._do_unreserve()
+                done_qty = move.product_qty * record.qty_ratio
                 move.quantity_done = move.product_qty * record.qty_ratio
+                reserve_again = (not move.move_line_ids) or any(move.move_line_ids.filtered(lambda x: x.product_id.tracking != 'none' and not (x.lot_id or x.lot_name)))
+                if reserve_again:
+                    if move.move_line_ids:
+                        move.move_line_ids.unlink()
+                    move._action_assign(force_qty=done_qty)
+                    move.quantity_done = move.product_qty * record.qty_ratio
+                    
         
         #Mark MO as Closed.
         for mo in self.manufacturing_ids:
