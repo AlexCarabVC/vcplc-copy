@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_roll_passport_document">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
+                <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
+                <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0]"/>
+                <div class="page">
+                    <div class="row">
+                        <div class="col-9">
+                            <h1>Roll Passport</h1>
+                        </div>
+                        <div class="col-3 text-center">
+                            <img t-if="lot.company_id.logo" t-att-src="image_data_uri(lot.company_id.logo)" style="max-height: 60px;" alt="Logo"/>
+                        </div>
+                    </div>
+                    <br/>
+                    <table class="table table-bordered border-dark">
+                        <tr style="height:150px">
+                            <td style="width:80%;padding:20px">
+                                <h1 t-field="lot.name"/>
+                                <div t-field="lot.name" t-options="{'widget': 'barcode','width': 200,'height': 60 ,'quiet': 0}"/>
+                            </td>
+                            <td style="width:20%;padding:20px" class="text-center">
+                                <span>Material Issue</span>
+                                <br/>
+                                <br/>
+                                <span>Operation</span>
+                                <br/>
+                                <span>Stamp</span>
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered border-dark">
+                        <tr style="height:45px;">
+                            <td style="width:25%;">
+                                <strong>Material</strong>
+                            </td>
+                            <td style="width:45%;">
+                                <span t-field="lot.product_id.default_code"/>
+                            </td>
+                            <td style="width:30%;" rowspan="6">
+                                <strong>
+                                    <u>MATERIAL ISSUE VERIFICATION</u>
+                                    <br/><br/>
+                                    PASSPORT AND BOX VS REF MATCH?
+                                    <br/><br/>
+                                    BATCH MATCHES SUPPLIER BOX?
+                                    <br/><br/>
+                                    EXPIRY DATES IN LIFE?
+                                </strong>
+                            </td>
+                        </tr>
+                        <tr style="height:45px">
+                            <td style="width:25%;">
+                                <strong>Batch</strong>
+                            </td>
+                            <td style="width:45%;">
+                                <span t-field="lot.name"/>
+                            </td>
+                        </tr>
+                        <tr style="height:45px">
+                            <td style="width:25%;">
+                                <strong>-18°C Expiry</strong>
+                            </td>
+                            <td style="width:45%;">
+                                <span t-field="lot.expiration_date"/>
+                            </td>
+                        </tr>
+                        <tr style="height:45px">
+                            <td style="width:25%;">
+                                <strong>Ambient Expiry</strong>
+                            </td>
+                            <td style="width:45%;">
+                                <span t-if="last_freezer_out_move_line" t-esc="(last_freezer_out_move_line.date + datetime.timedelta(hours=lot.vc_remaining_life_hrs)).strftime('%m/%d/%Y %H:%M:%S')"/>
+                            </td>
+                        </tr>
+                        <tr style="height:45px">
+                            <td style="width:25%;">
+                                <strong>Last OUT</strong>
+                            </td>
+                            <td style="width:45%;">
+                                <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
+                            </td>
+                        </tr>
+                        <tr style="height:45px">
+                            <td style="width:25%;">
+                                <strong>Thaw Time (HH:MM)</strong>
+                            </td>
+                            <td style="width:45%;">
+                                <span t-if="lot.vc_thaw_time" t-esc="str(datetime.timedelta(hours=lot.vc_thaw_time)).rsplit(':', 1)[0]"/>
+                            </td>
+                        </tr>
+                        <tr style="height:45px">
+                            <td style="width:25%;">
+                                <strong>Available to Use From</strong>
+                            </td>
+                            <td style="width:45%;"/>
+                            <td style="width:30%;" rowspan="2"/>
+                        </tr>
+                        <tr style="height:45px">
+                            <td style="width:25%;">
+                                <strong>Concession</strong>
+                            </td>
+                            <td style="width:45%;"/>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered border-dark text-center">
+                        <thead>
+                            <tr>
+                                <th style="width:10%;">In/Out</th>
+                                <th style="width:30%;">Date + Time</th>
+                                <th style="width:30%;">Location</th>
+                                <th style="width:30%;">Deductions (HH:MM:SS)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="move_lines" t-as="line">
+                                <tr>
+                                    <td>
+                                        <span t-if="line.location_dest_id.vc_is_freezer">In</span>
+                                        <span t-elif="line.location_id.vc_is_freezer">Out</span>
+                                        <span t-else="">-</span>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.date"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.location_dest_id.name"/>
+                                    </td>
+                                    <td/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+    
+    <template id="report_roll_passport">
+        <t t-foreach="docs" t-as="lot">
+            <t t-call="velocity_composite.report_roll_passport_document"/>
+        </t>
+    </template>
+
+    <record id="paperformat_roll_passport" model="report.paperformat">
+        <field name="name">Roll Passport</field>
+        <field name="default" eval="True" />
+        <field name="format">Letter</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">9</field>
+        <field name="margin_bottom">9</field>
+        <field name="margin_left">9</field>
+        <field name="margin_right">9</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_roll_passport" model="ir.actions.report">
+        <field name="name">Roll Passport</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.report_roll_passport</field>
+        <field name="report_file">velocity_composite.report_roll_passport</field>
+        <field name="print_report_name">'Roll Passport - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_stock_lot" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_roll_passport" />
+    </record>
+</odoo>
