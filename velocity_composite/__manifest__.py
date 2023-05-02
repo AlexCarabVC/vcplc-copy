@@ -80,6 +80,7 @@
         'reports/views/delivery_note_template.xml',
         'reports/views/delivery_note_report.xml',
         'reports/views/report_purchaseorder.xml',
+        'reports/views/invoice_report.xml',
         'views/menu_items.xml'
     ],
     'application': True
