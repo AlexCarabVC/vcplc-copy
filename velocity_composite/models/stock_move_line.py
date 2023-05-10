@@ -13,7 +13,7 @@ class StockMoves(models.Model):
     @api.constrains("vc_total_lot_quantity", "reserved_uom_qty")
     def _check_reserved_quantity(self):
         for record in self:
-            if not (record.vc_total_lot_quantity > 0 or record.reserved_uom_qty > 0):
+            if record.location_id.usage == 'internal' and not (record.vc_total_lot_quantity > 0 or record.reserved_uom_qty > 0):
                 raise ValidationError(_(f"Location '{record.location_id.name}' doesn't have sufficient stock for product '{record.product_id.display_name}'"))
 
     @api.depends('product_id','product_id.vc_product_type_id')
