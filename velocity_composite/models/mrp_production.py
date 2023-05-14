@@ -10,6 +10,7 @@ class MRPProduction(models.Model):
     
     def _post_inventory(self, cancel_backorder=False):
         res = super()._post_inventory()
+        total_hours = False
         for mo in self:
             if mo.lot_producing_id and mo.product_id.vc_product_type_id.product_life:
                 lots = mo.move_raw_ids.mapped('lot_ids')
@@ -23,7 +24,7 @@ class MRPProduction(models.Model):
                                                                 ('location_id.vc_is_freezer','=',True)
                                                                 ], limit = 1, order='id desc')
                     if last_move.location_id.vc_is_freezer:
-                        if not mo.vc_total_production_time:
+                        if not mo.vc_total_production_time and not total_hours:
                             start_date = last_move.picking_id.date_done
                             end_date = fields.Datetime.now()
                             delta = end_date - start_date

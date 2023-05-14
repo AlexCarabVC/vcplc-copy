@@ -5,8 +5,8 @@ class MRPAllocation(models.Model):
     _name = 'velocity_composite.nest_serial_allocation'
     _description = 'MRP Serial Allocation'
     
-    nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest")
-    production_id = fields.Many2one("mrp.production","Manufacturing Order")
+    nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest", ondelete="cascade")
+    production_id = fields.Many2one("mrp.production","Manufacturing Order", ondelete="cascade")
     product_id = fields.Many2one("product.product", "Product")
     stock_move_id = fields.Many2one("stock.move", "Move")
     lot_ids = fields.Many2many("stock.lot", string="Lot(s)")
@@ -59,7 +59,8 @@ class NestComponents(models.Model):
             #'picking_type_id': new_picking.picking_type_id.id,
             #'warehouse_id': self.picking_id.picking_type_id.warehouse_id.id,
             #'origin_returned_move_id': nest_line.move_id.id,
-            'move_dest_ids': [(6,0,self.stock_move.ids)]
+            'move_dest_ids': [(6,0,self.stock_move.ids)],
+            'propagate_cancel': False
         }
         if stock_move:
             vals['move_dest_ids'] = [(6,0, self.stock_move.mapped('move_orig_ids').ids)]
@@ -135,7 +136,7 @@ class MRPNest(models.Model):
             'location_id': picking_type_id.default_location_src_id.id,
             'location_dest_id': picking_type_id.default_location_dest_id.id,
             'vc_nest_id': self.id,
-            'company_id': self.company_id.id,
+            'company_id': self.company_id.id
         }
 
     def _compute_transfer_count(self):
@@ -158,11 +159,11 @@ class MRPNest(models.Model):
         }
     
     def button_reset(self):
-        self.manufacturing_ids.write({'vc_nest_id': False})
-        self.component_ids = False
-        self.mrp_allocations.unlink()
         picking = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id)])
         picking.unlink()
+        self.mrp_allocations.unlink()
+        self.manufacturing_ids.write({'vc_nest_id': False})
+        self.component_ids = False
         self.state = 'Draft'
             
     def button_confirm(self):
@@ -207,13 +208,14 @@ class MRPNest(models.Model):
             for move in record.stock_move.filtered(lambda x: x.state not in ['done','cancel']):
                 move._do_unreserve()
                 done_qty = move.product_qty * record.qty_ratio
-                move.quantity_done = move.product_qty * record.qty_ratio
+                done_qty = record.product_uom._compute_quantity(done_qty, move.product_uom)
+                move.quantity_done = done_qty
                 reserve_again = (not move.move_line_ids) or any(move.move_line_ids.filtered(lambda x: x.product_id.tracking != 'none' and not (x.lot_id or x.lot_name)))
                 if reserve_again:
                     if move.move_line_ids:
                         move.move_line_ids.unlink()
                     move._action_assign(force_qty=done_qty)
-                    move.quantity_done = move.product_qty * record.qty_ratio
+                    move.quantity_done = done_qty
                     
         
         #Mark MO as Closed.
