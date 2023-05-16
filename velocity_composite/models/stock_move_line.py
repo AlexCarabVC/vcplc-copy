@@ -10,14 +10,6 @@ class StockMoves(models.Model):
                                             compute="_compute_required_process_time", store=True)
     vc_total_lot_quantity = fields.Float("Total Lot Quantity", compute="_compute_available_quantity", store=True)
     
-    @api.constrains("vc_total_lot_quantity", "reserved_uom_qty")
-    def _check_reserved_quantity(self):
-        for record in self:
-            if (record.location_usage == 'internal' and 
-                record.location_dest_usage == 'internal' and 
-                not (record.vc_total_lot_quantity > 0 or record.reserved_uom_qty > 0)):
-                raise ValidationError(_(f"Location '{record.location_id.name}' doesn't have sufficient stock for product '{record.product_id.display_name}'"))
-
     @api.depends('product_id','product_id.vc_product_type_id')
     def _compute_required_process_time(self):
         for record in self:
@@ -65,6 +57,11 @@ class StockMoves(models.Model):
     def _action_done(self):
         lot_data = {}
         for record in self:
+            if (record.location_usage == 'internal' and 
+                record.location_dest_usage == 'internal' and 
+                not ((record.vc_total_lot_quantity > 0) or (record.reserved_uom_qty > 0))):
+                raise ValidationError(_(f"Location '{record.location_id.name}' doesn't have sufficient stock for product '{record.product_id.display_name}'"))
+
             if (record.location_id.vc_is_freezer or record.location_dest_id.vc_is_freezer) and \
                 (record.vc_required_process_time):
                 if record.lot_id:
