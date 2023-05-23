@@ -1,4 +1,5 @@
-from odoo import models, fields, api
+from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 
 class StockMoves(models.Model):
     _inherit = 'stock.move.line'
@@ -13,6 +14,7 @@ class StockMoves(models.Model):
     def _compute_required_process_time(self):
         for record in self:
             record.vc_required_process_time = record.product_id.vc_product_type_id.product_tracking
+
 
     @api.depends('vc_total_hours')
     def _compute_total_time(self):
@@ -55,6 +57,11 @@ class StockMoves(models.Model):
     def _action_done(self):
         lot_data = {}
         for record in self:
+            if (record.location_usage == 'internal' and 
+                record.location_dest_usage == 'internal' and 
+                (record.qty_done > (record.vc_total_lot_quantity + record.reserved_uom_qty))):
+                raise ValidationError(_(f"Location '{record.location_id.name}' doesn't have sufficient stock for product '{record.product_id.display_name}'"))
+
             if (record.location_id.vc_is_freezer or record.location_dest_id.vc_is_freezer) and \
                 (record.vc_required_process_time):
                 if record.lot_id:
