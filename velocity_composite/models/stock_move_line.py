@@ -24,9 +24,10 @@ class StockMoves(models.Model):
     def _compute_ambient_time(self, recompute = False):
         for record in self:
             tracking_enabled = record.lot_id.product_id.vc_product_type_id.product_tracking
-            does_reduce = record.location_dest_id.vc_is_freezer or (
+            does_reduce = record.location_id.usage != 'inventory' and (
+                record.location_dest_id.vc_is_freezer or (
                 not record.location_id.vc_is_freezer and
-                bool(record.location_dest_id.usage == 'customer'))
+                bool(record.location_dest_id.usage == 'customer')))
             if record.lot_id and tracking_enabled and does_reduce and (recompute or not record.vc_total_hours):
                 last_move = record.env['stock.move.line'].sudo().search(['&','&',
                                                              ('lot_id','=',record.lot_id.id),
