@@ -26,6 +26,7 @@ class Products(models.Model):
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
     
+    vc_cut_side_up = fields.Char('Cut Side Up')
     vc_product_type_id = fields.Many2one('velocity_composite.product_types', 
                                          'VC Refrigeration Type', 
                                          compute="_compute_product_type",

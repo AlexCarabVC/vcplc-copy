@@ -71,15 +71,15 @@
         
         'wizards/views/mrp_order_selection_view.xml',
         'reports/views/report_layout.xml',
-        'reports/views/manufacture_order_report.xml',
-        'reports/views/manufature_order_sheet_template.xml',
+        'reports/views/order_sheet_ply_check_report.xml',
         'reports/views/ply_report.xml',
-        'reports/views/ply_check_report.xml',
         'reports/views/report_roll_passport.xml',
         'reports/views/report_kit_passport.xml',
         'reports/views/delivery_note.xml',
         'reports/views/delivery_note_template.xml',
         'reports/views/delivery_note_report.xml',
+        'reports/views/delivery_summary_template.xml',
+        'reports/views/delivery_summary_report.xml',
         'reports/views/report_purchaseorder.xml',
         'reports/views/invoice_report.xml',
         'views/menu_items.xml'
