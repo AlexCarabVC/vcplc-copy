@@ -22,9 +22,6 @@
             <xpath expr="//p[@t-field='o.date_approve']" position="replace">
                 <span t-esc="o.date_approve.strftime('%B %d, %Y')" class="m-0"/>
             </xpath>
-            <xpath expr="//t[@t-as='line']" position="before">
-                <t t-set="line_item" t-value="1"/>
-            </xpath>
             <xpath expr="//th[@name='th_description']" position="before">
                 <th name="th_description"><strong>Line Item</strong></th>
             </xpath>
@@ -39,8 +36,7 @@
             </xpath>
             <xpath expr="//td[@id='product']" position="before">
                 <td name="td_line_item" class="text-center">
-                    <span t-esc="line_item"/>
-                    <t t-set="line_item" t-value="line_item + 1"/>
+                    <span t-field="line.vc_line_item"/>
                 </td>
             </xpath>
             <xpath expr="//span[@t-field='line.product_uom.name']" position="replace"/>
