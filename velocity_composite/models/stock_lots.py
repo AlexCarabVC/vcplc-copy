@@ -1,5 +1,6 @@
 from datetime import timedelta
-from odoo import models, fields, api
+from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 
 class LotTracker(models.Model):
     _name = 'velocity_composite.lot_tracker'
@@ -81,4 +82,16 @@ class Lots(models.Model):
                 rec.expiration_date = vals.get('expiration_date', fields.datetime.now() + timedelta(minutes=rec.vc_actual_life))
         return rec
 
-    
+    @api.constrains('name', 'company_id')
+    def _check_unique_lot(self):
+        domain = [('company_id', 'in', self.company_id.ids),
+                  ('name', 'in', self.mapped('name'))]
+        fields = ['company_id', 'name']
+        groupby = ['company_id', 'name']
+        records = self._read_group(domain, fields, groupby, lazy=False)
+        error_message_lines = []
+        for rec in records:
+            if rec['__count'] != 1:
+                error_message_lines.append(_("Serial Number: %s", rec['name']))
+        if error_message_lines:
+            raise ValidationError(_('The serial number must be unique across a company.\nFollowing are duplicates:\n') + '\n'.join(error_message_lines))
