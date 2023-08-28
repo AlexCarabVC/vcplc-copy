@@ -3,7 +3,7 @@ from odoo import fields, models, api
 class SaleOrders(models.Model):
     _inherit = 'sale.order'
     
-    blanket_sale_id = fields.Many2one("velocity_composite.blanket_sale", "Blanket Sale")
+    blanket_sale_id = fields.Many2one("velocity_composite.blanket_sale", "Blanket Sale", copy=False)
     
     @api.onchange('blanket_sale_id')
     def _onchange_blanket_sale(self):
