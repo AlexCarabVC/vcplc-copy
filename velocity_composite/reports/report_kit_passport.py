@@ -10,7 +10,7 @@ class KitPassportReport(models.AbstractModel):
     def _get_report_values(self, docids, data=None):
         docs = self.env['stock.lot'].browse(docids)
         for doc in docs:
-            if doc.vc_actual_life < 120:
+            if doc.vc_remaining_life_hrs < 120:
                 raise UserError(_('Life of product is less than 120 hours !'))
         return {
             'doc_ids': docs.ids,
