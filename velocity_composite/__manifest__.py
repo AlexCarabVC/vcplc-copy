@@ -70,6 +70,7 @@
         'views/res_company.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
+        'wizards/views/nest_closure.xml',
         'reports/views/report_layout.xml',
         'reports/views/manufacture_order_report.xml',
         'reports/views/manufature_order_sheet_template.xml',

@@ -108,7 +108,6 @@ class MRPNest(models.Model):
         if self.warehouse_id:
             self.operation_type_id = self.env['stock.picking.type'].search([('warehouse_id','=',self.warehouse_id.id),('vc_is_picking','=',True)], limit = 1)
             
-            
     def return_picking(self, picking):
         _logger.info(f"Processing Return for Picking: {picking.display_name}")
         picking_type_id = self.operation_type_id
@@ -267,3 +266,5 @@ class MRPNest(models.Model):
     def create(self, vals):
         vals['name'] = self.env['ir.sequence'].next_by_code('velocity_composite.mrp_nest')
         return super(MRPNest,self).create(vals)
+
+    

@@ -1,0 +1,36 @@
+<odoo>
+    <record model="ir.ui.view" id="velocity_nest_closure_form">
+      <field name="name">velocity.nest.closure</field>
+      <field name="model">velocity_composite.nest_closure</field>
+      <field name="arch" type="xml">
+        <form string="Nest Closure">
+          <sheet>
+            <group>
+              <group colspan="4" cols="2">
+                <field name="production_ids" invisible="1"/>
+                <field name="nest_id" invisible="1"/>
+              </group>
+            </group>
+            <notebook>
+                <page string="Items">
+                    <field name="line_ids">
+                        <tree editable="top">
+                            <field name="product_id" required="1"/>
+                            <field name="location_id" required="1"/>
+                            <field name="lot_id" required="1"/>
+                            <field name="quantity" required="1"/>
+                            <field name="per_unit_quantity" invisible="1"/>
+                            <field name="nest_closure_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </notebook>
+            <footer>
+              <button name="button_confirm" class="btn-primary" type="object" string="Confirm"/>
+              <button special="cancel" data-hotkey="z" string="Cancel" class="btn-secondary"/>
+            </footer>
+          </sheet>
+        </form>
+      </field>
+    </record>
+</odoo>

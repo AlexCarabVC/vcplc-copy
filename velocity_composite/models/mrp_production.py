@@ -1,6 +1,6 @@
 from odoo import api, fields, models, _
-from datetime import date, datetime, timedelta
-
+from datetime import datetime
+from odoo.exceptions import ValidationError
 
 class MRPProduction(models.Model):
     _inherit = 'mrp.production'
@@ -80,7 +80,6 @@ class MRPProduction(models.Model):
             'ply_ids': ply_ids,
         }
 
-
     def current_date(self):
         return datetime.now().strftime("%d/%m/%Y")
 
@@ -105,3 +104,20 @@ class MRPProduction(models.Model):
                     value.append(record.default_code)
         out_value = ','.join(value)
         return out_value or False
+
+    def action_close_nests(self):
+        nest = set(self.mapped('vc_nest_id.id'))
+        if len(nest) != 1:
+            raise ValidationError("Please work only on a single Nest at a time!")
+        result = {
+            "type": "ir.actions.act_window",
+            "res_model": "velocity_composite.nest_closure",
+            "context": {
+                        "default_nest_id": list(nest)[0],
+                        "default_production_ids": self.ids
+                        },
+            "name": _("Nest Closure"),
+            'view_mode': 'form',
+            'target': 'new'
+        }
+        return result
