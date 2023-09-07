@@ -435,7 +435,7 @@
                         </div>
                     </div>
                     <hr />
-                    <t t-foreach="range(0,-(-ply_ids_count//100))" t-as="x">
+                    <t t-foreach="range(0,-(-ply_ids_count//80))" t-as="x">
                         <span t-if="x &gt; 0 " t-field="o.name" />
                         <div class="row">
                             <div class="col-3" style="padding:5px;">
@@ -453,7 +453,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <t t-foreach="range((100*x + 0),(100*x + 25))" t-as="i">
+                                        <t t-foreach="range((80*x + 0),(80*x + 20))" t-as="i">
                                             <tr>
                                                 <td style="width:70%;height:24px;">
                                                     <span t-if="i &lt; ply_ids_count "
@@ -489,7 +489,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <t t-foreach="range((100*x + 25),(100*x + 50))" t-as="i">
+                                        <t t-foreach="range((80*x + 20),(80*x + 40))" t-as="i">
                                             <tr>
                                                 <td style="width:70%;height:24px;">
                                                     <span t-if="i &lt; ply_ids_count "
@@ -525,7 +525,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <t t-foreach="range((100*x + 50),(100*x + 75))" t-as="i">
+                                        <t t-foreach="range((80*x + 40),(80*x + 60))" t-as="i">
                                             <tr>
                                                 <td style="width:70%;height:24px;">
                                                     <span t-if="i &lt; ply_ids_count "
@@ -561,7 +561,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <t t-foreach="range((100*x + 75),(100*x + 100))" t-as="i">
+                                        <t t-foreach="range((80*x + 60),(80*x + 80))" t-as="i">
                                             <tr>
                                                 <td style="width:70%;height:24px;">
                                                     <span t-if="i &lt; ply_ids_count "
