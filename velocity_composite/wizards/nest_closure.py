@@ -1,5 +1,4 @@
 import logging
-import math
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
@@ -47,6 +46,8 @@ class NestClosureLines(models.TransientModel):
         self.line_ids = lines
     
     def button_confirm(self):
+        if self.nest_id.state != 'Confirmed':
+            raise ValidationError("Nest is not in Confirmed stage! Please move the nest before starting with Manufacturing Orders")
         for mo in self.production_ids:
             if mo.state != 'done':
                 _logger.info(f"Closing MO: {mo.name}. Assigning Serial Number to MO.")
@@ -77,7 +78,7 @@ class NestClosureLines(models.TransientModel):
                     mo.action_generate_serial()
                     _logger.info(f"Closing MO: {mo.name}. Serial Number: {mo.lot_producing_id.display_name} generated!")
 
-                res = mo.button_mark_done()
+                res = mo.with_context({'skip_immediate':True, 'skip_consumption': True, 'skip_backorder': True}).button_mark_done()
                 _logger.info(f"Closing MO: {mo.name}. Marked as done.")
                 if res is not True:
                     _logger.error(f"Closing MO: {mo.display_name}. Error: {res}")
