@@ -83,4 +83,7 @@ class NestClosureLines(models.TransientModel):
                 if res is not True:
                     _logger.error(f"Closing MO: {mo.display_name}. Error: {res}")
                     return res
-    
+        if all(list(map(lambda x: x == 'done', self.nest_id.manufacturing_ids.mapped('state')))):
+            self.nest_id.state = 'To Close'
+            
+        

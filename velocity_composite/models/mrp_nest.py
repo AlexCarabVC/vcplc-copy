@@ -76,7 +76,7 @@ class MRPNest(models.Model):
     product_id = fields.Many2one("product.product","Product", required=True)
     manufacturing_ids = fields.One2many("mrp.production","vc_nest_id","Manfacturing Orders")
     component_ids = fields.One2many("velocity_composite.mrp_nest_lines","nest_id","Components")
-    state = fields.Selection([('Draft', 'Draft'), ('Confirmed','Confirmed'),('Close','Close')], default="Draft")
+    state = fields.Selection([('Draft', 'Draft'), ('Confirmed','Confirmed'),('To Close','To Close'),('Close','Closed')], default="Draft")
     manufacturing_order_count = fields.Integer("Manfacturing Order Count", compute="_compute_manufacturing_count")
     transfer_count = fields.Integer("Tranfer Count", compute="_compute_transfer_count")
     total_production_time = fields.Float("Over-Write Total Production time(Hrs)")
@@ -159,6 +159,8 @@ class MRPNest(models.Model):
     
     def button_reset(self):
         _logger.info(f"Reseting Nest: {self.name}")
+        if any(list(map(lambda x: x == 'done', self.manufacturing_ids.mapped('state')))):
+            raise ValidationError("Nest is partially closed! You cannot reset this Nest anymore.")
         picking = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id)])
         picking.unlink()
         self.manufacturing_ids.write({'vc_nest_id': False})
