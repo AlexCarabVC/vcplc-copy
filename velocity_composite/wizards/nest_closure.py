@@ -21,7 +21,7 @@ class NestClosureLines(models.TransientModel):
         for record in self:
             record.vc_total_lot_quantity = 0
             if record.lot_id and record.location_id:
-                record.vc_total_lot_quantity = self.env['stock.quant']._get_available_quantity(product_id=record.product_id, location_id=record.location_id, lot_id=record.lot_id, strict=True)
+                record.vc_total_lot_quantity = self.env['stock.quant']._get_available_quantity(product_id=record.product_id, location_id=record.location_id, lot_id=record.lot_id, strict=True,allow_negative=True)
     
     
     
@@ -85,5 +85,3 @@ class NestClosureLines(models.TransientModel):
                     return res
         if all(list(map(lambda x: x == 'done', self.nest_id.manufacturing_ids.mapped('state')))):
             self.nest_id.state = 'To Close'
-            
-        
