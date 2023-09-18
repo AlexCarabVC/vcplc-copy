@@ -34,7 +34,7 @@
                                         <th class="col-3 text-start">Cust Ref</th>
                                         <th class="col-3 text-start">Description</th>
                                         <th class="col-2 text-start">Part No.</th>
-                                        <th class="col-2 text-start">Qty</th>
+                                        <th class="col-1 text-end">Qty</th>
                                     </tr>
                                 </thead>
                                 <tbody style="border-bottom: 1px solid black;">
@@ -44,7 +44,7 @@
                                         <td><t t-if="line.product_id.description_sale" t-esc="line.product_id.description_sale"/></td>
                                         <td><t t-esc="line.product_id.name"/></td>
                                         <td><t t-if="line.product_id.vc_customer_part_no" t-esc="line.product_id.vc_customer_part_no"/></td>
-                                        <td><span t-if="o.state != 'done'" t-field="line.product_uom_qty"/>
+                                        <td class="text-end"><span t-if="o.state != 'done'" t-field="line.product_uom_qty"/>
                                             <span t-if="o.state == 'done'" t-field="line.quantity_done"/>
                                             <span t-field="line.product_uom" groups="uom.group_uom"/>
                                         </td>
