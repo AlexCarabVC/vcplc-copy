@@ -48,6 +48,8 @@ class NestClosureLines(models.TransientModel):
     def button_confirm(self):
         if self.nest_id.state != 'Confirmed':
             raise ValidationError("Nest is not in Confirmed stage! Please move the nest before starting with Manufacturing Orders")
+        if any(filter(lambda x: x.vc_total_lot_quantity == 0, self.line_ids)):
+            raise ValidationError("Cannot close Manufacturing Order, please first move the stock to correct location!")
         for mo in self.production_ids:
             if mo.state != 'done':
                 _logger.info(f"Closing MO: {mo.name}. Assigning Serial Number to MO.")
