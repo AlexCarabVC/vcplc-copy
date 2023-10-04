@@ -34,7 +34,7 @@
                                         <th class="col-3 text-start">Cust Ref</th>
                                         <th class="col-3 text-start">Description</th>
                                         <th class="col-2 text-start">Part No.</th>
-                                        <th class="col-1 text-end">Qty</th>
+                                        <th class="col-2 text-end">Qty</th>
                                     </tr>
                                 </thead>
                                 <tbody style="border-bottom: 1px solid black;">
