@@ -13,7 +13,6 @@
                 <field name="vc_show_life" invisible="1"/>
                 <field name="vc_actual_life" invisible="1"/>
                 <field name="vc_thaw_time" attrs="{'invisible':[('vc_show_life','=',False)]}"/>
-                <field name="vc_bypass_condition" groups="velocity_composite.group_kit_passport_user"/>
             </xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="components" string="Components" attrs="{'invisible':[('vc_components','=',False)]}">
