@@ -21,9 +21,8 @@
             <header>
                 <button class="oe_higlight" states="Draft" name="button_add_manufacturing_orders" type="object" string="Add Manufacturing Orders"/>
                 <button class="oe_higlight" states="Draft" name="button_confirm" type="object" string="Confirm"/>
-                <button class="oe_higlight" states="Confirmed" name="%(action_mrp_allocation)d" type="action" string="Allocation"/>
                 <button class="oe_higlight" states="Confirmed" name="button_reset" type="object" string="Reset to Draft"/>
-                <button class="oe_higlight" states="Confirmed" name="button_close" type="object" string="Close"/>
+                <button class="oe_higlight" states="To Close" name="button_close" type="object" string="Close"/>
                 <field name="state" widget="statusbar"/>
             </header>
             <sheet>
@@ -45,8 +44,9 @@
                     </div>
                   </button>
                 </div>
-                <widget name="web_ribbon" title="Closed" bg_color="bg-success" attrs="{'invisible': [('state', 'in', ['Draft','Confirmed'])]}"/>
-                <widget name="web_ribbon" title="Confirmed" bg_color="bg-info" attrs="{'invisible': [('state', 'in', ['Draft','Close'])]}"/>
+                <widget name="web_ribbon" title="Closed" bg_color="bg-success" attrs="{'invisible': [('state', 'in', ['Draft','Confirmed','To Close'])]}"/>
+                <widget name="web_ribbon" title="To Close" bg_color="bg-success" attrs="{'invisible': [('state', 'in', ['Draft','Confirmed','Close'])]}"/>
+                <widget name="web_ribbon" title="Confirmed" bg_color="bg-info" attrs="{'invisible': [('state', 'in', ['Draft','Close','To Close'])]}"/>
                 <h1>
                     <field name="name" />
                 </h1>

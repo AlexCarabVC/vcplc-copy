@@ -5,16 +5,6 @@ from itertools import groupby
 
 _logger = logging.getLogger(__name__)
 
-class MRPAllocation(models.Model):
-    _name = 'velocity_composite.nest_serial_allocation'
-    _description = 'MRP Serial Allocation'
-    
-    nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest", ondelete="cascade")
-    production_id = fields.Many2one("mrp.production","Manufacturing Order", ondelete="cascade")
-    product_id = fields.Many2one("product.product", "Product")
-    stock_move_id = fields.Many2one("stock.move", "Move")
-    lot_ids = fields.Many2many("stock.lot", string="Lot(s)")
-    
 class NestComponents(models.Model):
     _name = 'velocity_composite.mrp_nest_lines'
     _description = 'Nest Components'
@@ -86,12 +76,11 @@ class MRPNest(models.Model):
     product_id = fields.Many2one("product.product","Product", required=True)
     manufacturing_ids = fields.One2many("mrp.production","vc_nest_id","Manfacturing Orders")
     component_ids = fields.One2many("velocity_composite.mrp_nest_lines","nest_id","Components")
-    state = fields.Selection([('Draft', 'Draft'), ('Confirmed','Confirmed'),('Close','Close')], default="Draft")
+    state = fields.Selection([('Draft', 'Draft'), ('Confirmed','Confirmed'),('To Close','To Close'),('Close','Closed')], default="Draft")
     manufacturing_order_count = fields.Integer("Manfacturing Order Count", compute="_compute_manufacturing_count")
     transfer_count = fields.Integer("Tranfer Count", compute="_compute_transfer_count")
     total_production_time = fields.Float("Over-Write Total Production time(Hrs)")
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
-    mrp_allocations = fields.One2many("velocity_composite.nest_serial_allocation", "nest_id", "Allocations")
     warehouse_id = fields.Many2one("stock.warehouse", required=True, ondelete='restrict', check_company=True)
     operation_type_id = fields.Many2one("stock.picking.type", required=True, ondelete='restrict', check_company=True)
     
@@ -107,7 +96,6 @@ class MRPNest(models.Model):
     def _onchange_warehouse_id(self):
         if self.warehouse_id:
             self.operation_type_id = self.env['stock.picking.type'].search([('warehouse_id','=',self.warehouse_id.id),('vc_is_picking','=',True)], limit = 1)
-            
             
     def return_picking(self, picking):
         _logger.info(f"Processing Return for Picking: {picking.display_name}")
@@ -171,9 +159,10 @@ class MRPNest(models.Model):
     
     def button_reset(self):
         _logger.info(f"Reseting Nest: {self.name}")
+        if any(list(map(lambda x: x == 'done', self.manufacturing_ids.mapped('state')))):
+            raise ValidationError("Nest is partially closed! You cannot reset this Nest anymore.")
         picking = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id)])
         picking.unlink()
-        self.mrp_allocations.unlink()
         self.manufacturing_ids.write({'vc_nest_id': False})
         self.component_ids = False
         self.state = 'Draft'
@@ -196,63 +185,13 @@ class MRPNest(models.Model):
         _logger.info(f"Creating Picking {picking} for Nest Transfer: {self.name}")
         #picking['move_ids_without_package'] = moves
         self.env['stock.picking'].sudo().create(picking)
-        
-        #Generate Allocation Records
-        for record in self.manufacturing_ids.mapped('move_raw_ids'):
-            if record.product_id.tracking != 'none':
-                self.env['velocity_composite.nest_serial_allocation'].sudo().create({
-                    'nest_id': self.id,
-                    'production_id': record.raw_material_production_id.id,
-                    'product_id': record.product_id.id,
-                    'stock_move_id': record.id
-                })
-        _logger.info(f"Allocation Records Created Nest: {self.name}")
         self.state = 'Confirmed'
         
     def button_close(self):
         _logger.info(f"Closing Nest: {self.name}")
-        if not all(map(lambda x: bool(x.lot_ids), self.mrp_allocations)):
-            raise ValidationError("Please allocate Lots before closing the Manufacturing Orders!")
+        if not all(map(lambda x: bool(x.state == 'done'), self.manufacturing_ids)):
+            raise ValidationError("Please close all Manufacturing Orders, Before closing nest!")
         # Assign Serial Number
-        for mo in self.manufacturing_ids:
-            _logger.info(f"Closing Nest: {self.name}. Assigning Serial Number to MO.")
-            if mo.state != 'done':
-                mo.vc_total_production_time = self.total_production_time
-                mo.qty_producing = mo.product_qty
-                _logger.info(f"Closing Nest: {self.name}. Quantity {mo.qty_producing} set on MO.")
-                if mo.product_tracking not in ["none",False] and not mo.lot_producing_id:    
-                    mo.action_generate_serial()
-                    _logger.info(f"Closing Nest: {self.name}. Serial Number: {mo.lot_producing_id.display_name} generated!")
-        
-        _logger.info(f"Closing Nest: {self.name}. Closing MO Stock moves")
-        for record in self.mapped('component_ids'):
-            for move in record.stock_move.filtered(lambda x: x.state not in ['done','cancel']):
-                _logger.info(f"Closing Nest: {self.name}. Processing Move: {move.display_name}")
-                move._do_unreserve()
-                _logger.info(f"Closing Nest: {self.name}. Unreserved Move: {move.display_name}")
-                done_qty = move.product_qty * record.qty_ratio
-                done_qty = record.product_uom._compute_quantity(done_qty, move.product_uom)
-                _logger.info(f"Closing Nest: {self.name}. Done Quatity {done_qty} for Move: {move.display_name}")
-                move.quantity_done = done_qty
-                reserve_again = (not move.move_line_ids) or any(move.move_line_ids.filtered(lambda x: x.product_id.tracking != 'none' and not (x.lot_id or x.lot_name)))
-                if reserve_again:
-                    _logger.info(f"Closing Nest: {self.name}. Reservation Required for move {move.display_name}")
-                    if move.move_line_ids:
-                        move.move_line_ids.unlink()
-                    move._action_assign(force_qty=done_qty)
-                    move.quantity_done = done_qty
-                    
-        
-        #Mark MO as Closed.
-        _logger.info(f"Closing Nest: {self.name}. Closing MOs")
-        for mo in self.manufacturing_ids:
-            if mo.state != 'done':
-                _logger.info(f"Closing Nest: {self.name}. Processing MO: {mo.display_name}")
-                res = mo.button_mark_done()
-                _logger.info(f"Closing Nest: {self.name}. MO: {mo.display_name} marked as done.")
-                if res is not True:
-                    _logger.error(f"Closing Nest: {self.name}. Processing MO: {mo.display_name}. Error: {res}")
-                    return res
         picking = self.env['stock.picking'].sudo().search([('vc_nest_id','=',self.id), ('state','=','done')], order='id desc', limit=1)
         self.return_picking(picking)
         self.state = 'Close'
@@ -267,3 +206,5 @@ class MRPNest(models.Model):
     def create(self, vals):
         vals['name'] = self.env['ir.sequence'].next_by_code('velocity_composite.mrp_nest')
         return super(MRPNest,self).create(vals)
+
+    

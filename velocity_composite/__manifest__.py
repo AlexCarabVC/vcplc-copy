@@ -59,7 +59,6 @@
         'views/stock_lots.xml',
         'views/mrp_production.xml',
         'views/stock_picking.xml',
-        'views/mrp_allocations.xml',
         'views/mrp_nest.xml',
         'views/purchase_orders.xml',
         'views/projects.xml',
@@ -70,6 +69,7 @@
         'views/res_company.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
+        'wizards/views/nest_closure.xml',
         'reports/views/report_layout.xml',
         'reports/views/order_sheet_ply_check_report.xml',
         'reports/views/ply_report.xml',
