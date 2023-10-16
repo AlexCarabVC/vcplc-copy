@@ -18,7 +18,7 @@ class StockBatchPicking(models.Model):
 
     def _pre_action_done_hook(self):
         pickings_with_expired_lots = self._check_expired_lots()
-        if pickings_with_expired_lots:
+        if pickings_with_expired_lots and self.picking_type_code == 'outgoing':
             raise ValidationError("Transfer contains expired Lot.")
         pickings_with_exceeded_qty = self._check_exceeded_qty()
         if pickings_with_exceeded_qty:
