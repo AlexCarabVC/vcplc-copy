@@ -84,15 +84,20 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td> 
+                                <td t-if="lot.vc_remaining_life_hrs &lt; 1000"> 
                                     <span t-field="lot.vc_remaining_life_hrs" t-options="{'widget':'float','precision':0}"/>
                                 </td>
-                                <td>
+                                <td t-if="lot.vc_remaining_life_hrs &lt; 1000">
                                     <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
+                    <div class="row">
+                        <div class="col">
+                            <span t-if="lot.vc_remaining_life_hrs &gt; 720">Lifeless</span>
+                        </div>
+                    </div>
                     <br/>
                     <div class="d-flex" style="height:40px;">
                         <span>Inspected by:</span>
