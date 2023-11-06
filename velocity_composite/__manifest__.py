@@ -82,6 +82,7 @@
         'reports/views/delivery_summary_report.xml',
         'reports/views/report_purchaseorder.xml',
         'reports/views/invoice_report.xml',
+        'reports/views/report_saleorder.xml',
         'views/menu_items.xml'
     ],
     'application': True
