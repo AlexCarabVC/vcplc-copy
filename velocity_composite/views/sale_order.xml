@@ -7,6 +7,9 @@
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="blanket_sale_id"/>
             </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='sequence']" position="after">
+                <field name="vc_line_item" />
+            </xpath>
         </field>
     </record>
 
