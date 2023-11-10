@@ -66,6 +66,7 @@
         'views/sale_order.xml',
         'views/blanket_orders.xml',
         'views/stock_picking_type.xml',
+        'views/account_move.xml',
         'views/res_company.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
