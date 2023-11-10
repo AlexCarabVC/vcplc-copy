@@ -105,26 +105,26 @@
                                 <div class="text-center" style="font-size:25px;">
                                     <strong>Cutting Information</strong>
                                 </div>
-                                <div class="row">
+                                <div class="row" style="margin-right:5px">
                                     <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
                                         <strong>Date</strong>
                                     </div>
-                                    <div class="col-7" style="width:160px;height:40px;border:1px solid black;margin-top:5px">
+                                    <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
                                     </div>
                                 </div>
-                                <div class="row">
+                                <div class="row" style="margin-right:5px">
                                     <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
                                         <strong>Time</strong>
                                     </div>
-                                    <div class="col-7" style="width:160px;height:40px;border:1px solid black;margin-top:5px">
+                                    <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
                                     </div>
                                 </div>
-                                <div class="row">
+                                <div class="row" style="margin-right:5px">
                                     <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
                                         <strong>Cut Side Up</strong>
                                     </div>
-                                    <div class="col-7" style="width:160px;height:40px;border:1px solid black;margin-top:5px">
-                                        <span t-field="o.product_id.product_tmpl_id.vc_cut_side_up" />
+                                    <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
+                                        <span t-field="o.product_id.product_tmpl_id.vc_cut_side_up"/>
                                     </div>
                                 </div>
                             </div>
