@@ -65,6 +65,7 @@ class BlanketSaleOrderLines(models.Model):
     percentage_done = fields.Float("Percentage Achieved", compute="_compute_percentage_done")
     sequence = fields.Integer("Sequence", default=1)
     company_id = fields.Many2one('res.company', related="blanket_sale_id.company_id", store=True)
+    line_item = fields.Integer('Line Item', compute='_compute_line_item')
     
     @api.onchange('product_id', 'agreed_quantity')
     def _onchange_product_id(self):
@@ -104,6 +105,14 @@ class BlanketSaleOrderLines(models.Model):
             if record.blanket_sale_id.start_date and record.blanket_sale_id.end_date:
                 record.quantity_clip_rate = record._clip_rate(record.agreed_quantity)
                 record.price_clip_rate = record._clip_rate(record.agreed_unit_price)
+    
+    @api.depends('sequence', 'blanket_sale_id')
+    def _compute_line_item(self):
+        for order in self.mapped('blanket_sale_id'):
+            sequence_number = 1
+            for line in order.order_line_ids:
+                line.line_item = sequence_number
+                sequence_number += 1
     
 class BlanketSaleOrderSchedule(models.Model):
     _name = 'velocity_composite.order_schedule'

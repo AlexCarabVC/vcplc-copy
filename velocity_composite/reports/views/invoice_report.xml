@@ -3,9 +3,9 @@
     <data>
         <template id="report_velocity_invoice" inherit_id="account.report_invoice_document">
             <xpath expr="//div[@id='informations']" position="inside">
-                <div class="col-auto col-3 mw-100 mb-2" t-if="o.get_packages()" name="do_reference">
+                <div class="col-auto col-3 mw-100 mb-2" t-if="o.vc_picking_ids" name="do_reference">
                     <strong>Delivery Order Reference:</strong>
-                    <p class="m-0" t-esc="o.get_packages()"/>
+                    <p class="m-0" t-esc="', '.join(map(lambda x: x.name, o.vc_picking_ids))"/>
                 </div>
             </xpath>
         </template>

@@ -66,6 +66,7 @@
         'views/sale_order.xml',
         'views/blanket_orders.xml',
         'views/stock_picking_type.xml',
+        'views/account_move.xml',
         'views/res_company.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
@@ -82,6 +83,7 @@
         'reports/views/delivery_summary_report.xml',
         'reports/views/report_purchaseorder.xml',
         'reports/views/invoice_report.xml',
+        'reports/views/report_saleorder.xml',
         'views/menu_items.xml'
     ],
     'application': True

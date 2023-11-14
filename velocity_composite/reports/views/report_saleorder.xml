@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="vc_sale_order" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//th[@name='th_description']" position="before">
+                <th name="th_line_item"><strong>Line Item</strong></th>
+            </xpath>
+            <xpath expr="//td[@name='td_name']" position="before">
+                <td name="td_line_item" class="text-center">
+                    <span t-field="line.vc_line_item"/>
+                </td>
+            </xpath>
+        </template>
+    </data>
+</odoo>

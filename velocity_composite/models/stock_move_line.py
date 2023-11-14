@@ -29,23 +29,26 @@ class StockMoves(models.Model):
                 not record.location_id.vc_is_freezer and
                 bool(record.location_dest_id.usage == 'customer')))
             if record.lot_id and tracking_enabled and does_reduce and (recompute or not record.vc_total_hours):
-                last_move = record.env['stock.move.line'].sudo().search(['&','&',
-                                                             ('lot_id','=',record.lot_id.id),
-                                                             ('state','=', 'done'),
-                                                             '|',
-                                                             ('location_id.vc_is_freezer','=',True),
-                                                             ('location_id.usage','=','production')
-                                                             ], limit = 1, order='id desc')
-                if last_move:
-                    end_date = last_move.date
-                    start_date = record.date
-                    if last_move.picking_id:
-                        start_date = record.picking_id.date_done or record.picking_id.scheduled_date
-                        end_date = last_move.picking_id.date_done 
-                    if start_date:
-                        delta = start_date - end_date 
-                        sec = delta.total_seconds()
-                        record.vc_total_hours = sec / (60 * 60)
+                if record.location_dest_id.vc_is_freezer and record.location_id.vc_is_freezer:
+                    record.vc_total_hours = 1
+                else:
+                    last_move = record.env['stock.move.line'].sudo().search(['&','&',
+                                                                ('lot_id','=',record.lot_id.id),
+                                                                ('state','=', 'done'),
+                                                                '|',
+                                                                ('location_id.vc_is_freezer','=',True),
+                                                                ('location_id.usage','=','production')
+                                                                ], limit = 1, order='id desc')
+                    if last_move:
+                        end_date = last_move.date
+                        start_date = record.date
+                        if last_move.picking_id:
+                            start_date = record.picking_id.date_done or record.picking_id.scheduled_date
+                            end_date = last_move.picking_id.date_done 
+                        if start_date:
+                            delta = start_date - end_date 
+                            sec = delta.total_seconds()
+                            record.vc_total_hours = sec / (60 * 60)
                     
     @api.depends('lot_id','location_id','location_dest_id')
     def _compute_total_deduction(self):
