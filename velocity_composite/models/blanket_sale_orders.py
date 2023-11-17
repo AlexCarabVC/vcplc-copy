@@ -7,7 +7,7 @@ class BlanketSaleOrder(models.Model):
     _check_company_auto = True
     _rec_names_search = ['name', 'partner_id', 'phone', 'email']
     
-    name = fields.Char("Name", required=True, readonly=True, default=lambda self: self.env['ir.sequence'].next_by_code('velocity_composite.blanket_order'))
+    name = fields.Char("Name", required=True, readonly=True, default='New')
     state = fields.Selection([('draft','New'),('in_progress','In Progress'),('done','Done')], "state", default="draft", required=True)
     currency_id = fields.Many2one("res.currency", "Currency", default=lambda self: self.env.company.currency_id)
     partner_id = fields.Many2one("res.partner", "Contact", required=True)
@@ -23,6 +23,12 @@ class BlanketSaleOrder(models.Model):
     sale_order_lines_count = fields.Integer("Sale Order Count", compute="_compute_sale_lines_orders")
     pricelist_id = fields.Many2one("product.pricelist","Price List", required=True)
     customer_po = fields.Char("Customer PO")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals['name'] = self.env['ir.sequence'].next_by_code('velocity_composite.blanket_order')
+        return super().create(vals_list)
     
     def _compute_sale_orders(self):
         for record in self:
