@@ -10,7 +10,6 @@ class MRPProduction(models.Model):
     
     def _post_inventory(self, cancel_backorder=False):
         res = super()._post_inventory()
-        total_hours = False
         for mo in self:
             if mo.lot_producing_id and mo.product_id.vc_product_type_id.product_life:
                 lots = mo.move_raw_ids.mapped('lot_ids')
@@ -23,6 +22,7 @@ class MRPProduction(models.Model):
                                                                 ('picking_id','!=',False),
                                                                 ('location_id.vc_is_freezer','=',True)
                                                                 ], limit = 1, order='id desc')
+                    total_hours = 0
                     if last_move.location_id.vc_is_freezer:
                         if not mo.vc_total_production_time and not total_hours:
                             start_date = last_move.picking_id.date_done
@@ -33,20 +33,20 @@ class MRPProduction(models.Model):
                         else:
                             total_hours = mo.vc_total_production_time   
                         
-                        self.env['velocity_composite.lot_tracker'].sudo().create({
-                                                            'actual_life': lot.vc_actual_life_hrs,
-                                                            'production_id': mo.id,
-                                                            'expiration_date': lot.expiration_date,
-                                                            'component_lot_id': lot.id,
-                                                            'remaining_life': lot.vc_remaining_life_hrs - total_hours,
-                                                            'lot_id': mo.lot_producing_id.id
-                                                        })
-                        if ('expiration_date' not in data_to_update.keys()) or (lot.expiration_date < data_to_update.get('expiration_date')):
-                            data_to_update['expiration_date'] = lot.expiration_date
-                        if ('remaining_life' not in data_to_update.keys()) or ((lot.vc_remaining_life - (total_hours * 60)) < data_to_update.get('remaining_life')):
-                            data_to_update['remaining_life'] = (lot.vc_remaining_life - (total_hours * 60))
-                        if ('actual_life' not in data_to_update.keys()) or ((lot.vc_actual_life) < data_to_update.get('actual_life')):
-                            data_to_update['actual_life'] = lot.vc_actual_life
+                    self.env['velocity_composite.lot_tracker'].sudo().create({
+                                                        'actual_life': lot.vc_actual_life_hrs,
+                                                        'production_id': mo.id,
+                                                        'expiration_date': lot.expiration_date,
+                                                        'component_lot_id': lot.id,
+                                                        'remaining_life': lot.vc_remaining_life_hrs - total_hours,
+                                                        'lot_id': mo.lot_producing_id.id
+                                                    })
+                    if ('expiration_date' not in data_to_update.keys()) or (lot.expiration_date < data_to_update.get('expiration_date')):
+                        data_to_update['expiration_date'] = lot.expiration_date
+                    if ('remaining_life' not in data_to_update.keys()) or ((lot.vc_remaining_life - (total_hours * 60)) < data_to_update.get('remaining_life')):
+                        data_to_update['remaining_life'] = (lot.vc_remaining_life - (total_hours * 60))
+                    if ('actual_life' not in data_to_update.keys()) or ((lot.vc_actual_life) < data_to_update.get('actual_life')):
+                        data_to_update['actual_life'] = lot.vc_actual_life
                 
                 # Update Final Serial
                 mo.lot_producing_id.vc_actual_life = data_to_update.get('actual_life')
