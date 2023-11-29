@@ -63,6 +63,7 @@ class StockMoves(models.Model):
         for record in self:
             if (record.location_usage == 'internal' and 
                 record.location_dest_usage == 'internal' and 
+                record.tracking == 'lot' and 
                 (record.qty_done > (record.vc_total_lot_quantity + record.reserved_uom_qty))):
                 raise ValidationError(_(f"Location '{record.location_id.name}' doesn't have sufficient stock for product '{record.product_id.display_name}'"))
 
