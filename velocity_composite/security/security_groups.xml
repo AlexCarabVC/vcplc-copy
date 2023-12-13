@@ -16,6 +16,10 @@
         <record id="group_kit_passport_user" model="res.groups">
             <field name="name">Kit Passport Manager</field>
         </record>
+
+        <record id="group_quarantine_release_user" model="res.groups">
+            <field name="name">Quarantine Release</field>
+        </record>
     </data>
     <data noupdate="1">
         <record model="ir.rule" id="blanket_sale_order_multi_company">
