@@ -16,6 +16,10 @@ class StockBatchPicking(models.Model):
         exceeded_qty_pickings = self.move_ids.filtered(lambda m: m.product_uom_qty < m.quantity_done).picking_id
         return exceeded_qty_pickings
 
+    def _check_quarantine_moves(self):
+        quarantine_moves = self.move_line_ids.filtered(lambda m: m.location_id.vc_is_quarantine_location)
+        return quarantine_moves
+
     def _pre_action_done_hook(self):
         pickings_with_expired_lots = self._check_expired_lots()
         if pickings_with_expired_lots and self.picking_type_code == 'outgoing':
@@ -23,4 +27,7 @@ class StockBatchPicking(models.Model):
         pickings_with_exceeded_qty = self._check_exceeded_qty()
         if pickings_with_exceeded_qty:
             raise ValidationError("Booking quantity is more than ordered quantity.")
+        pickings_with_quarantine_moves = self._check_quarantine_moves()
+        if pickings_with_quarantine_moves and not self.env.user.has_group('velocity_composite.group_quarantine_release_user'):
+            raise ValidationError("You are not allowed to do this transaction.")                      
         return super()._pre_action_done_hook()

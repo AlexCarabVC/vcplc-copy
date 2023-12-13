@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='usage']" position="after">
                 <field name="vc_is_ambient_location"/>
+                <field name="vc_is_quarantine_location" />
             </xpath>
             <xpath expr="//field[@name='return_location']" position="after">
                 <field name="vc_is_freezer"/>
