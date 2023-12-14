@@ -24,6 +24,7 @@ class Lots(models.Model):
     vc_components = fields.One2many("velocity_composite.lot_tracker", "lot_id", "Components")
     vc_thaw_time = fields.Float("Thaw Time", tracking="1")
     vc_current_remaining_life_hrs = fields.Float("Current Ambient Expiry(Hrs)")
+    vc_quality_alert_id = fields.Many2one("quality.alert", string="QA Reference")
     
     @api.depends('vc_remaining_life')
     def _compute_remaining_life_hrs(self):
