@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_mrp_kit_passport">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="production">
+                    <t t-set="lot" t-value="production.lot_producing_id"/>
+                    <t t-call="velocity_composite.report_kit_passport_document"/>
+                    <t t-foreach="production.mapped('move_raw_ids.move_line_ids').filtered(lambda x: x.lot_id)" t-as="line">
+                        <t t-set="lot" t-value="line.lot_id"/>
+                        <t t-call="velocity_composite.report_kit_passport_document"/>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_mrp_kit_passport" model="ir.actions.report">
+        <field name="name">Kit Passport</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.report_mrp_kit_passport</field>
+        <field name="report_file">velocity_composite.report_mrp_kit_passport</field>
+        <field name="print_report_name">'MKT_%s_Kit Passport' % object.lot_producing_id.name</field>
+        <field name="binding_model_id" ref="model_mrp_production" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_kit_passport" />
+    </record>
+</odoo>
