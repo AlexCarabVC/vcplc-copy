@@ -1,13 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <template id="report_master_kit_summary">
+        <div class="page" style="page-break-after: always;">
+            <t t-set="move_lines" t-value="component_lots.mapped('product_id.stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id in component_lots and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
+            <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
+            <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
+            <div class="row text-center" style="min-height:40px;">
+                <div class="col-9">
+                    <h3>MASTER KIT SUMMARY SHEET</h3>
+                </div>
+                <div class="col-3">
+                    <img t-if="production.company_id.logo" t-att-src="image_data_uri(production.company_id.logo)" style="max-height: 60px;" alt="Logo"/>
+                </div>
+            </div>
+            <br/>
+            <table class="table table-bordered border-dark text-center">
+                <thead>
+                    <tr>
+                        <th>MASTER KIT</th>
+                        <th>MASTER KIT REFERENCE</th>
+                        <th>CUSTOMER MASTER KIT REFERENCE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span t-field="lot.name" t-options="{'widget':'barcode','width':200,'height':40,'quiet':0}"/>
+                        </td>
+                        <td>
+                            <span t-field="lot.product_id.default_code"/>
+                        </td>
+                        <td>
+                            <span t-field="lot.product_id.description_sale"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <br/>
+            <div>
+                <h1 t-field="lot.name"/>
+            </div>
+            <br/>
+            <table class="table table-bordered border-dark text-center">
+                <thead>
+                    <tr>
+                        <th>SHORTEST AMBIENT HRS OF ALL MATERIALS ASSIGNED</th>
+                        <th>SOONEST SHELF LIFE EXPIRY OF ALL MATERIAL ASSIGNED</th>
+                        <th>EARLIEST DATE &amp; TIME OF REMOVAL OF SUB KIT FROM FREEZER</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span t-if="component_lots" t-esc="min(component_lots.mapped('vc_remaining_life_hrs'))" t-options="{'widget':'float','precision':0}"/>
+                        </td>
+                        <td>
+                            <span t-if="component_lots" t-esc="min(date for date in component_lots.mapped('expiration_date') if date)" t-options="{'widget':'date'}"/>
+                        </td>
+                        <td>
+                            <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <br/>
+            <div style="border-bottom: 1px solid black;"/>
+            <br/>
+            <table class="table table-bordered table-striped text-center">
+                <thead>
+                    <tr>
+                        <th>SUBKIT SERIAL NUMBER</th>
+                        <th>VC SUBKIT REFERENCE</th>
+                        <th>MATERIAL REFERENCE</th>
+                        <th>MATERIAL SERIAL/LOT NUMBER</th>
+                        <th>Date &amp; Time of Removal of Kit from Freezer</th>
+                        <th>Shelf Life Expiry</th>
+                        <th>Material Ambient Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="component_lots" t-as="lot">
+                        <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
+                        <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
+                        <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
+                        <td>
+                            <span t-field="lot.name"/>
+                        </td>
+                        <td>
+                            <span t-field="lot.product_id.default_code"/>
+                        </td>
+                        <td>
+                            <span t-if="lot.vc_components" t-esc="', '.join(x.description_purchase if x.description_purchase else x.description_sale if x.description_sale else x.name for x in lot.vc_components.mapped('component_lot_id.product_id'))"/>
+                        </td>
+                        <td>
+                            <span t-if="lot.vc_components" t-esc="', '.join(lot.vc_components.mapped('component_lot_id.product_id.default_code'))"/>
+                        </td>
+                        <td>
+                            <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
+                        </td>
+                        <td>
+                            <span t-field="lot.expiration_date" t-options="{'widget':'date'}"/>
+                        </td>
+                        <td>
+                            <span t-field="lot.vc_remaining_life_hrs" t-options="{'widget':'float','precision':0}"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
     <template id="report_mrp_kit_passport">
         <t t-call="web.html_container">
             <t t-call="web.basic_layout">
                 <t t-foreach="docs" t-as="production">
                     <t t-set="lot" t-value="production.lot_producing_id"/>
+                    <t t-set="component_lots" t-value="lot.mapped('vc_components.component_lot_id')"/>
+                    <t t-call="velocity_composite.report_master_kit_summary"/>
                     <t t-call="velocity_composite.report_kit_passport_document"/>
-                    <t t-foreach="production.mapped('move_raw_ids.move_line_ids').filtered(lambda x: x.lot_id)" t-as="line">
-                        <t t-set="lot" t-value="line.lot_id"/>
+                    <t t-foreach="component_lots" t-as="lot">
                         <t t-call="velocity_composite.report_kit_passport_document"/>
                     </t>
                 </t>

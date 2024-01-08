@@ -37,7 +37,7 @@
                     <div class="row" style="min-height:40px;">
                         <div class="col-2" style="padding:5px;">Product Description</div>
                         <div class="col-10 border border-dark" style="padding:5px;">
-                            <strong t-if="lot.vc_components" t-esc="', '.join(lot.vc_components.mapped('component_lot_id.product_id.description_purchase'))"/>
+                            <strong t-if="lot.vc_components" t-esc="', '.join(x.description_purchase if x.description_purchase else x.description_sale if x.description_sale else x.name for x in lot.vc_components.mapped('component_lot_id.product_id'))"/>
                         </div>
                     </div>
                     <br/>
@@ -67,7 +67,7 @@
                                 <span t-field="component.component_lot_id.name"/>
                             </td>
                             <td>
-                                <span t-esc="component.expiration_date.strftime('%m/%d/%Y')"/>
+                                <span t-field="component.expiration_date" t-options="{'widget':'date'}"/>
                             </td>
                         </tr>
                     </t>
