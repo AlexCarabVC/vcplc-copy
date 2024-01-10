@@ -115,7 +115,7 @@
             <t t-call="web.basic_layout">
                 <t t-foreach="docs" t-as="production">
                     <t t-set="lot" t-value="production.lot_producing_id"/>
-                    <t t-set="component_lots" t-value="lot.mapped('vc_components.component_lot_id')"/>
+                    <t t-set="component_lots" t-value="production.mapped('move_raw_ids.lot_ids')"/>
                     <t t-call="velocity_composite.report_master_kit_summary"/>
                     <t t-call="velocity_composite.report_kit_passport_document"/>
                     <t t-foreach="component_lots" t-as="lot">
