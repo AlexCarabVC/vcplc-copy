@@ -6,15 +6,9 @@
             <field name="sequence">2</field>
         </record>
 
-        <record id="group_velocity_user" model="res.groups">
-            <field name="name">User</field>
-            <field name="category_id" ref="module_category_velocity"/>
-        </record>
-
         <record id="group_velocity_admin" model="res.groups">
             <field name="name">Admin</field>
             <field name="category_id" ref="module_category_velocity"/>
-            <field name="implied_ids" eval="[(4, ref('velocity_composite.group_velocity_user'))]"/>
         </record>
 
         <record id="module_category_nest" model="ir.module.category">
