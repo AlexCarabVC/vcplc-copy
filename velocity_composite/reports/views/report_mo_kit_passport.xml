@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="report_master_kit_summary">
+    <template id="report_master_kit_summary_document">
         <div class="page" style="page-break-after: always;">
             <t t-set="move_lines" t-value="component_lots.mapped('product_id.stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id in component_lots and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
             <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
             <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
             <div class="row text-center" style="min-height:40px;">
                 <div class="col-9">
-                    <h3>MASTER KIT SUMMARY SHEET</h3>
+                    <h1>MASTER KIT SUMMARY SHEET</h1>
                 </div>
                 <div class="col-3">
                     <img t-if="production.company_id.logo" t-att-src="image_data_uri(production.company_id.logo)" style="max-height: 60px;" alt="Logo"/>
@@ -110,14 +110,23 @@
         </div>
     </template>
 
-    <template id="report_mrp_kit_passport">
+    <template id="report_master_kit_summary">
         <t t-call="web.html_container">
             <t t-call="web.basic_layout">
                 <t t-foreach="docs" t-as="production">
                     <t t-set="lot" t-value="production.lot_producing_id"/>
                     <t t-set="component_lots" t-value="production.mapped('move_raw_ids.lot_ids')"/>
-                    <t t-call="velocity_composite.report_master_kit_summary"/>
-                    <t t-call="velocity_composite.report_kit_passport_document"/>
+                    <t t-call="velocity_composite.report_master_kit_summary_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_mrp_kit_passport">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="production">
+                    <t t-set="component_lots" t-value="production.mapped('move_raw_ids.lot_ids')"/>
                     <t t-foreach="component_lots" t-as="lot">
                         <t t-call="velocity_composite.report_kit_passport_document"/>
                     </t>
@@ -126,8 +135,36 @@
         </t>
     </template>
 
+    <record id="paperformat_master_kit_summary" model="report.paperformat">
+        <field name="name">Master Kit Summary</field>
+        <field name="default" eval="True" />
+        <field name="format">Letter</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">9</field>
+        <field name="margin_bottom">9</field>
+        <field name="margin_left">9</field>
+        <field name="margin_right">9</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_master_kit_summary" model="ir.actions.report">
+        <field name="name">Master Kit Summary</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.report_master_kit_summary</field>
+        <field name="report_file">velocity_composite.report_master_kit_summary</field>
+        <field name="print_report_name">'MKT_%s_Kit Summary' % object.lot_producing_id.name</field>
+        <field name="binding_model_id" ref="model_mrp_production" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_master_kit_summary" />
+    </record>
+
     <record id="action_report_mrp_kit_passport" model="ir.actions.report">
-        <field name="name">Kit Passport</field>
+        <field name="name">All Sub Kits Passports</field>
         <field name="model">mrp.production</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">velocity_composite.report_mrp_kit_passport</field>
