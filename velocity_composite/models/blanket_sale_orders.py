@@ -6,6 +6,7 @@ class BlanketSaleOrder(models.Model):
     _description = 'Blanket Sale Order'
     _check_company_auto = True
     _rec_names_search = ['name', 'partner_id', 'phone', 'email']
+    _order = 'name desc, id desc'
     
     name = fields.Char("Name", required=True, readonly=True, default='New')
     state = fields.Selection([('draft','New'),('in_progress','In Progress'),('done','Done')], "state", default="draft", required=True)

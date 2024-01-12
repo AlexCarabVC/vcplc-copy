@@ -71,6 +71,7 @@ class MRPNest(models.Model):
     _name = 'velocity_composite.mrp_nest'
     _description = 'Nest'
     _check_company_auto = True
+    _order = 'name desc, id desc'
     
     name = fields.Char("Name", required=True, readonly=True, default=_("New"))
     product_id = fields.Many2one("product.product","Product", required=True)
