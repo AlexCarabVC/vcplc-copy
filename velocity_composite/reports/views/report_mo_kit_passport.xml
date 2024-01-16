@@ -67,7 +67,7 @@
             <div style="border-bottom: 1px solid black;"/>
             <br/>
             <table class="table table-bordered table-striped text-center">
-                <thead>
+                <thead style="font-size:14px;">
                     <tr>
                         <th>SUBKIT SERIAL NUMBER</th>
                         <th>VC SUBKIT REFERENCE</th>
@@ -78,7 +78,7 @@
                         <th>Material Ambient Hours</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody style="font-size:12px;">
                     <tr t-foreach="component_lots" t-as="lot">
                         <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
                         <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
