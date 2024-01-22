@@ -21,7 +21,7 @@
               action="action_production_lot_vc"/>
     <menuitem name="Specifications" id="menu_velocity_specifications" parent="menu_velocity_configuration"
               action="action_specification"/>
-    <menuitem name="Product Types" id="menu_velocity_product_types" parent="menu_velocity_configuration"
+    <menuitem name="Refrigeration Types" id="menu_velocity_product_types" parent="menu_velocity_configuration"
               action="action_product_types"/>
     <menuitem name="Nests" id="menu_velocity_nests" parent="menu_velocity_operations"
               action="action_mrp_nest"/>

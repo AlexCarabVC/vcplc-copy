@@ -19,7 +19,7 @@
       <field name="name">Refrigeration Types</field>
       <field name="model">velocity_composite.product_types</field>
       <field name="arch" type="xml">
-        <form string="Product Types">
+        <form string="Refrigeration Types">
           <sheet>
             <h1>
               <field name="name" />
