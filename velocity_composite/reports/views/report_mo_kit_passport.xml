@@ -45,8 +45,9 @@
                 <thead>
                     <tr>
                         <th>SHORTEST AMBIENT HRS OF ALL MATERIALS ASSIGNED</th>
-                        <th>SOONEST SHELF LIFE EXPIRY OF ALL MATERIAL ASSIGNED</th>
                         <th>EARLIEST DATE &amp; TIME OF REMOVAL OF SUB KIT FROM FREEZER</th>
+                        <th>ROOM EXPIRE</th>
+                        <th>SHELF EXPIRY</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -55,10 +56,13 @@
                             <span t-if="component_lots" t-esc="min(component_lots.mapped('vc_remaining_life_hrs'))" t-options="{'widget':'float','precision':0}"/>
                         </td>
                         <td>
-                            <span t-if="component_lots" t-esc="min(date for date in component_lots.mapped('expiration_date') if date)" t-options="{'widget':'date'}"/>
+                            <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
                         </td>
                         <td>
-                            <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
+                            <span t-if="component_lots and last_freezer_out_move_line" t-esc="last_freezer_out_move_line.date + datetime.timedelta(hours=min(component_lots.mapped('vc_remaining_life_hrs')))" t-options="{'widget':'datetime'}"/>
+                        </td>
+                        <td>
+                            <span t-if="component_lots" t-esc="min(date for date in component_lots.mapped('expiration_date') if date)" t-options="{'widget':'datetime'}"/>
                         </td>
                     </tr>
                 </tbody>
@@ -72,39 +76,42 @@
                         <th>SUBKIT SERIAL NUMBER</th>
                         <th>VC SUBKIT REFERENCE</th>
                         <th>MATERIAL REFERENCE</th>
-                        <th>MATERIAL SERIAL/LOT NUMBER</th>
                         <th>Date &amp; Time of Removal of Kit from Freezer</th>
+                        <th>MATERIAL SERIAL/LOT NUMBER</th>
                         <th>Shelf Life Expiry</th>
                         <th>Material Ambient Hours</th>
                     </tr>
                 </thead>
                 <tbody style="font-size:12px;">
-                    <tr t-foreach="component_lots" t-as="lot">
-                        <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
-                        <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
-                        <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
-                        <td>
-                            <span t-field="lot.name"/>
-                        </td>
-                        <td>
-                            <span t-field="lot.product_id.default_code"/>
-                        </td>
-                        <td>
-                            <span t-if="lot.vc_components" t-esc="', '.join(x.description_purchase if x.description_purchase else x.description_sale if x.description_sale else x.name for x in lot.vc_components.mapped('component_lot_id.product_id'))"/>
-                        </td>
-                        <td>
-                            <span t-if="lot.vc_components" t-esc="', '.join(lot.vc_components.mapped('component_lot_id.product_id.default_code'))"/>
-                        </td>
-                        <td>
-                            <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
-                        </td>
-                        <td>
-                            <span t-field="lot.expiration_date" t-options="{'widget':'date'}"/>
-                        </td>
-                        <td>
-                            <span t-field="lot.vc_remaining_life_hrs" t-options="{'widget':'float','precision':0}"/>
-                        </td>
-                    </tr>
+                    <t t-foreach="component_lots" t-as="lot">
+                        <tr t-foreach="lot.vc_components" t-as="component">
+                            <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
+                            <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
+                            <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
+                            <td>
+                                <span t-field="lot.name"/>
+                            </td>
+                            <td>
+                                <span t-field="lot.product_id.default_code"/>
+                            </td>
+                            <td>
+                                <span t-field="component.component_lot_id.product_id.default_code"/><br/>
+                                <span t-field="component.component_lot_id.product_id.description_purchase"/>
+                            </td>
+                            <td>
+                                <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
+                            </td>
+                            <td>
+                                <span t-field="component.component_lot_id.name"/>
+                            </td>
+                            <td>
+                                <span t-field="component.expiration_date"/>
+                            </td>
+                            <td>
+                                <span t-field="component.remaining_life" t-options="{'widget':'float','precision':0}"/>
+                            </td>
+                        </tr>
+                    </t>
                 </tbody>
             </table>
         </div>
