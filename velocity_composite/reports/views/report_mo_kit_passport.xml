@@ -22,7 +22,7 @@
                         <th>CUSTOMER MASTER KIT REFERENCE</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody style="white-space:nowrap">
                     <tr>
                         <td>
                             <span t-field="lot.name" t-options="{'widget':'barcode','width':200,'height':40,'quiet':0}"/>
@@ -50,16 +50,16 @@
                         <th>SHELF EXPIRY</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody style="white-space:nowrap">
                     <tr>
                         <td>
-                            <span t-if="component_lots" t-esc="min(component_lots.mapped('vc_remaining_life_hrs'))" t-options="{'widget':'float','precision':0}"/>
+                            <span t-if="component_lots" t-esc="min(component_lots.mapped('vc_components.remaining_life'))" t-options="{'widget':'float','precision':0}"/>
                         </td>
                         <td>
                             <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
                         </td>
                         <td>
-                            <span t-if="component_lots and last_freezer_out_move_line" t-esc="last_freezer_out_move_line.date + datetime.timedelta(hours=min(component_lots.mapped('vc_remaining_life_hrs')))" t-options="{'widget':'datetime'}"/>
+                            <span t-if="component_lots and last_freezer_out_move_line" t-esc="last_freezer_out_move_line.date + datetime.timedelta(hours=min(component_lots.mapped('vc_components.remaining_life')))" t-options="{'widget':'datetime'}"/>
                         </td>
                         <td>
                             <span t-if="component_lots" t-esc="min(date for date in component_lots.mapped('expiration_date') if date)" t-options="{'widget':'datetime'}"/>
@@ -82,7 +82,7 @@
                         <th>Material Ambient Hours</th>
                     </tr>
                 </thead>
-                <tbody style="font-size:12px;">
+                <tbody style="font-size:12px; white-space:nowrap">
                     <t t-foreach="component_lots" t-as="lot">
                         <tr t-foreach="lot.vc_components" t-as="component">
                             <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
