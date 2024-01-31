@@ -4,6 +4,7 @@
         <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
         <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
         <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
+        <t t-set="minimum_ambient_life" t-value="min(lot.mapped('vc_components.remaining_life')) or lot.vc_remaining_life_hrs"/>
         <div class="page" style="page-break-after: always;">
             <div class="row text-center">
                 <div class="col-9">
@@ -82,10 +83,10 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td t-if="lot.vc_remaining_life_hrs &lt; 1000"> 
-                            <span t-field="lot.vc_remaining_life_hrs" t-options="{'widget':'float','precision':0}"/>
+                        <td t-if="minimum_ambient_life &lt; 1000">
+                            <span t-esc="minimum_ambient_life" t-options="{'widget':'float','precision':0}"/>
                         </td>
-                        <td t-if="lot.vc_remaining_life_hrs &lt; 1000">
+                        <td t-if="minimum_ambient_life &lt; 1000">
                             <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
                         </td>
                     </tr>
@@ -93,7 +94,7 @@
             </table>
             <div class="row">
                 <div class="col">
-                    <span t-if="lot.vc_remaining_life_hrs &gt; 720">Lifeless</span>
+                    <span t-if="minimum_ambient_life &gt; 720">Lifeless</span>
                 </div>
             </div>
             <br/>

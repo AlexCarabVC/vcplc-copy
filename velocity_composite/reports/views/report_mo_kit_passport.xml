@@ -115,6 +115,18 @@
                 </tbody>
             </table>
         </div>
+        <div class="footer o_standard_footer">
+            <div class="row">
+                <div class="col-6">
+                    <span t-field="lot.name"/>
+                </div>
+                <div class="col-6">
+                    <div t-if="report_type == 'pdf'" class="float-end text-center">
+                        Page <span class="page"/> of <span class="topage"/>
+                    </div>
+                </div>
+            </div>
+        </div>
     </template>
 
     <template id="report_master_kit_summary">
@@ -150,7 +162,7 @@
         <field name="page_width">0</field>
         <field name="orientation">Landscape</field>
         <field name="margin_top">9</field>
-        <field name="margin_bottom">9</field>
+        <field name="margin_bottom">12</field>
         <field name="margin_left">9</field>
         <field name="margin_right">9</field>
         <field name="header_line" eval="False" />

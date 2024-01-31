@@ -27,7 +27,7 @@
                 </t>
             </xpath>
             <xpath expr="//div[@class='col-3 mb4']" position="replace"/>
-            <xpath expr="//span[@t-field='company.company_details']" position="before">
+            <xpath expr="//div[@name='company_address']/*" position="before">
                 <t t-if="o and o._name == 'purchase.order'">
                     <strong>Purchaser Address:</strong>
                 </t>
