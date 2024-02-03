@@ -5,6 +5,7 @@
             <t t-set="move_lines" t-value="component_lots.mapped('product_id.stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id in component_lots and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
             <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
             <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
+            <t t-set="minimum_ambient_life" t-value="component_lots and component_lots.vc_components and min(component_lots.mapped('vc_components.remaining_life')) or min(component_lots.mapped('vc_remaining_life_hrs'))"/>
             <div class="row text-center" style="min-height:40px;">
                 <div class="col-9">
                     <h1>MASTER KIT SUMMARY SHEET</h1>
@@ -53,13 +54,13 @@
                 <tbody style="white-space:nowrap">
                     <tr>
                         <td>
-                            <span t-if="component_lots" t-esc="min(component_lots.mapped('vc_components.remaining_life'))" t-options="{'widget':'float','precision':0}"/>
+                            <span t-esc="minimum_ambient_life" t-options="{'widget':'float','precision':0}"/>
                         </td>
                         <td>
                             <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
                         </td>
                         <td>
-                            <span t-if="component_lots and last_freezer_out_move_line" t-esc="last_freezer_out_move_line.date + datetime.timedelta(hours=min(component_lots.mapped('vc_components.remaining_life')))" t-options="{'widget':'datetime'}"/>
+                            <span t-if="last_freezer_out_move_line" t-esc="last_freezer_out_move_line.date + datetime.timedelta(hours=minimum_ambient_life)" t-options="{'widget':'datetime'}"/>
                         </td>
                         <td>
                             <span t-if="component_lots" t-esc="min(date for date in component_lots.mapped('expiration_date') if date)" t-options="{'widget':'datetime'}"/>
