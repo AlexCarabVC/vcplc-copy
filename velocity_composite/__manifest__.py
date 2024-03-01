@@ -76,6 +76,7 @@
         'reports/views/ply_report.xml',
         'reports/views/report_roll_passport.xml',
         'reports/views/report_kit_passport.xml',
+        'reports/views/report_mo_kit_passport.xml',
         'reports/views/delivery_note.xml',
         'reports/views/delivery_note_template.xml',
         'reports/views/delivery_note_report.xml',
