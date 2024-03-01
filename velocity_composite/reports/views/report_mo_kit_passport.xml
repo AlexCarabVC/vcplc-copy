@@ -84,16 +84,16 @@
                     </tr>
                 </thead>
                 <tbody style="font-size:12px; white-space:nowrap">
-                    <t t-foreach="component_lots" t-as="lot">
-                        <tr t-foreach="lot.vc_components" t-as="component">
-                            <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
+                    <t t-foreach="component_lots" t-as="component_lot">
+                        <tr t-foreach="component_lot.vc_components" t-as="component">
+                            <t t-set="move_lines" t-value="component_lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == component_lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
                             <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
                             <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
                             <td>
-                                <span t-field="lot.name"/>
+                                <span t-field="component_lot.name"/>
                             </td>
                             <td>
-                                <span t-field="lot.product_id.default_code"/>
+                                <span t-field="component_lot.product_id.default_code"/>
                             </td>
                             <td>
                                 <span t-field="component.component_lot_id.product_id.default_code"/><br/>
@@ -130,6 +130,36 @@
         </div>
     </template>
 
+    <template id="report_master_kit_summary_freezer_document">
+        <div class="page" style="page-break-before: always;">
+            <table class="table table-bordered border-dark">
+                <thead>
+                    <tr>
+                        <th style="text-align:center;">Kit Movements at Customer</th>
+                        <th style="text-align:center;">Date and Time</th>
+                        <th style="text-align:center;">Deduction to be applied</th>
+                        <th style="text-align:center;">Remaining Hrs</th>
+                        <th style="text-align:center;">Action performed by:</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="range(0,12)" t-as="line">
+                        <tr>
+                            <td class="text-center">
+                                <span t-if="line % 2 == 0">In</span>
+                                <span t-else="">Out</span>
+                            </td>
+                            <td/>
+                            <td/>
+                            <td/>
+                            <td/>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
     <template id="report_master_kit_summary">
         <t t-call="web.html_container">
             <t t-call="web.basic_layout">
@@ -137,6 +167,19 @@
                     <t t-set="lot" t-value="production.lot_producing_id"/>
                     <t t-set="component_lots" t-value="production.mapped('move_raw_ids.lot_ids')"/>
                     <t t-call="velocity_composite.report_master_kit_summary_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_master_kit_summary_freezer">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="production">
+                    <t t-set="lot" t-value="production.lot_producing_id"/>
+                    <t t-set="component_lots" t-value="production.mapped('move_raw_ids.lot_ids')"/>
+                    <t t-call="velocity_composite.report_master_kit_summary_document"/>
+                    <t t-call="velocity_composite.report_master_kit_summary_freezer_document"/>
                 </t>
             </t>
         </t>
@@ -178,6 +221,18 @@
         <field name="report_name">velocity_composite.report_master_kit_summary</field>
         <field name="report_file">velocity_composite.report_master_kit_summary</field>
         <field name="print_report_name">'MKT_%s_Kit Summary' % object.lot_producing_id.name</field>
+        <field name="binding_model_id" ref="model_mrp_production" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_master_kit_summary" />
+    </record>
+
+    <record id="action_report_master_kit_summary_freezer" model="ir.actions.report">
+        <field name="name">Master Kit Summary - Freezer</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.report_master_kit_summary_freezer</field>
+        <field name="report_file">velocity_composite.report_master_kit_summary_freezer</field>
+        <field name="print_report_name">'MKT_%s_Kit Summary - Freezer' % object.lot_producing_id.name</field>
         <field name="binding_model_id" ref="model_mrp_production" />
         <field name="binding_type">report</field>
         <field name="paperformat_id" ref="velocity_composite.paperformat_master_kit_summary" />
