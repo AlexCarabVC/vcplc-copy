@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_master_kit_summary_document">
+        <div class="page" style="page-break-after: always;">
+            <t t-set="move_lines" t-value="component_lots.mapped('product_id.stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id in component_lots and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
+            <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
+            <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
+            <t t-set="minimum_ambient_life" t-value="component_lots and component_lots.vc_components and min(component_lots.mapped('vc_components.remaining_life')) or min(component_lots.mapped('vc_remaining_life_hrs'))"/>
+            <div class="row text-center" style="min-height:40px;">
+                <div class="col-9">
+                    <h1>MASTER KIT SUMMARY SHEET</h1>
+                </div>
+                <div class="col-3">
+                    <img t-if="production.company_id.logo" t-att-src="image_data_uri(production.company_id.logo)" style="max-height: 60px;" alt="Logo"/>
+                </div>
+            </div>
+            <br/>
+            <table class="table table-bordered border-dark text-center">
+                <thead>
+                    <tr>
+                        <th>MASTER KIT</th>
+                        <th>MASTER KIT REFERENCE</th>
+                        <th>CUSTOMER MASTER KIT REFERENCE</th>
+                    </tr>
+                </thead>
+                <tbody style="white-space:nowrap">
+                    <tr>
+                        <td>
+                            <span t-field="lot.name" t-options="{'widget':'barcode','width':200,'height':40,'quiet':0}"/>
+                        </td>
+                        <td>
+                            <span t-field="lot.product_id.default_code"/>
+                        </td>
+                        <td>
+                            <span t-field="lot.product_id.description_sale"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <br/>
+            <div>
+                <h1 t-field="lot.name"/>
+            </div>
+            <br/>
+            <table class="table table-bordered border-dark text-center">
+                <thead>
+                    <tr>
+                        <th>SHORTEST AMBIENT HRS OF ALL MATERIALS ASSIGNED</th>
+                        <th>EARLIEST DATE &amp; TIME OF REMOVAL OF SUB KIT FROM FREEZER</th>
+                        <th>ROOM EXPIRE</th>
+                        <th>SHELF EXPIRY</th>
+                    </tr>
+                </thead>
+                <tbody style="white-space:nowrap">
+                    <tr>
+                        <td>
+                            <span t-esc="minimum_ambient_life" t-options="{'widget':'float','precision':0}"/>
+                        </td>
+                        <td>
+                            <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
+                        </td>
+                        <td>
+                            <span t-if="last_freezer_out_move_line" t-esc="last_freezer_out_move_line.date + datetime.timedelta(hours=minimum_ambient_life)" t-options="{'widget':'datetime'}"/>
+                        </td>
+                        <td>
+                            <span t-if="component_lots" t-esc="min(date for date in component_lots.mapped('expiration_date') if date)" t-options="{'widget':'datetime'}"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <br/>
+            <div style="border-bottom: 1px solid black;"/>
+            <br/>
+            <table class="table table-bordered table-striped text-center">
+                <thead style="font-size:14px;">
+                    <tr>
+                        <th>SUBKIT SERIAL NUMBER</th>
+                        <th>VC SUBKIT REFERENCE</th>
+                        <th>MATERIAL REFERENCE</th>
+                        <th>Date &amp; Time of Removal of Kit from Freezer</th>
+                        <th>Material Lot Serial/Roll Number</th>
+                        <th>Shelf Life Expiry</th>
+                        <th>Material Ambient Hours</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size:12px; white-space:nowrap">
+                    <t t-foreach="component_lots" t-as="lot">
+                        <tr t-foreach="lot.vc_components" t-as="component">
+                            <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
+                            <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
+                            <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0] or move_lines and move_lines[-1]"/>
+                            <td>
+                                <span t-field="lot.name"/>
+                            </td>
+                            <td>
+                                <span t-field="lot.product_id.default_code"/>
+                            </td>
+                            <td>
+                                <span t-field="component.component_lot_id.product_id.default_code"/><br/>
+                                <span t-field="component.component_lot_id.product_id.description_purchase"/>
+                            </td>
+                            <td>
+                                <span t-if="last_freezer_out_move_line" t-field="last_freezer_out_move_line.date"/>
+                            </td>
+                            <td>
+                                <span t-field="component.component_lot_id.name"/>
+                            </td>
+                            <td>
+                                <span t-field="component.expiration_date"/>
+                            </td>
+                            <td>
+                                <span t-field="component.remaining_life" t-options="{'widget':'float','precision':0}"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer o_standard_footer">
+            <div class="row">
+                <div class="col-6">
+                    <span t-field="lot.name"/>
+                </div>
+                <div class="col-6">
+                    <div t-if="report_type == 'pdf'" class="float-end text-center">
+                        Page <span class="page"/> of <span class="topage"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_master_kit_summary">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="production">
+                    <t t-set="lot" t-value="production.lot_producing_id"/>
+                    <t t-set="component_lots" t-value="production.mapped('move_raw_ids.lot_ids')"/>
+                    <t t-call="velocity_composite.report_master_kit_summary_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_mrp_kit_passport">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="production">
+                    <t t-set="component_lots" t-value="production.mapped('move_raw_ids.lot_ids')"/>
+                    <t t-foreach="component_lots" t-as="lot">
+                        <t t-call="velocity_composite.report_kit_passport_document"/>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_master_kit_summary" model="report.paperformat">
+        <field name="name">Master Kit Summary</field>
+        <field name="default" eval="True" />
+        <field name="format">Letter</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">9</field>
+        <field name="margin_bottom">12</field>
+        <field name="margin_left">9</field>
+        <field name="margin_right">9</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_master_kit_summary" model="ir.actions.report">
+        <field name="name">Master Kit Summary</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.report_master_kit_summary</field>
+        <field name="report_file">velocity_composite.report_master_kit_summary</field>
+        <field name="print_report_name">'MKT_%s_Kit Summary' % object.lot_producing_id.name</field>
+        <field name="binding_model_id" ref="model_mrp_production" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_master_kit_summary" />
+    </record>
+
+    <record id="action_report_mrp_kit_passport" model="ir.actions.report">
+        <field name="name">All Sub Kits Passports</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.report_mrp_kit_passport</field>
+        <field name="report_file">velocity_composite.report_mrp_kit_passport</field>
+        <field name="print_report_name">'MKT_%s_Kit Passport' % object.lot_producing_id.name</field>
+        <field name="binding_model_id" ref="model_mrp_production" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_kit_passport" />
+    </record>
+</odoo>

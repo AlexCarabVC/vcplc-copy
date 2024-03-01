@@ -1,3 +1,5 @@
 # -*- coding: utf-8 -*-
 
 from . import report_kit_passport
+from . import report_mo_kit_passport
+from . import report_master_kit_summary
