@@ -9,6 +9,7 @@
         <tree >
           <field name="name"/>
           <field name="product_id"/>
+          <field name="active" invisible="1"/>
         </tree>
       </field>
     </record>
@@ -54,6 +55,7 @@
                 <group>
                     <field name="product_id" />
                     <field name="total_production_time" />
+                    <field name="active" invisible="1"/>
                 </group>
                 <group>
                     <field name="manufacturing_ids" invisible="1"/>

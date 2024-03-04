@@ -8,6 +8,7 @@
       <field name="arch" type="xml">
         <tree >
           <field name="name"/>
+          <field name="active" invisible="1"/>
           <field name="partner_id" />
           <field name="value" />
           <field name="start_date" />
@@ -54,6 +55,7 @@
                     <field name="customer_po" />
                     <field name="phone" />
                     <field name="email" />
+                    <field name="active" invisible="1"/>
                 </group>
                 <group>
                     <field name="value"/>

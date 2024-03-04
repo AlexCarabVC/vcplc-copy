@@ -8,6 +8,7 @@
       <field name="arch" type="xml">
         <tree>
           <field name="name"/>
+          <field name="active" invisible="1"/>
           <field name="default_life"/>
           <field name="product_tracking"/>
           <field name="product_life"/>
@@ -32,6 +33,7 @@
               <group>
                 <field name="product_tracking" />
                 <field name="product_life" />
+                <field name="active" invisible="1"/>
               </group>
             </group>
           </sheet>

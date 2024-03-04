@@ -9,6 +9,7 @@
         <tree editable="top">
           <field name="name"/>
           <field name="max_temp"/>
+          <field name="active" invisible="1"/>
         </tree>
       </field>
     </record>

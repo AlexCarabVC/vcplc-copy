@@ -74,6 +74,7 @@ class MRPNest(models.Model):
     _order = 'name desc, id desc'
     
     name = fields.Char("Name", required=True, readonly=True, default=_("New"))
+    active = fields.Boolean(string='Active', default=True)
     product_id = fields.Many2one("product.product","Product", required=True)
     manufacturing_ids = fields.One2many("mrp.production","vc_nest_id","Manfacturing Orders")
     component_ids = fields.One2many("velocity_composite.mrp_nest_lines","nest_id","Components")

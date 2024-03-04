@@ -6,6 +6,7 @@ class Ply(models.Model):
     _order = 'sequence asc'
 
     name = fields.Many2one('product.template','Ply Name')
+    active = fields.Boolean(string='Active', default=True)
     product_id = fields.Many2one('product.template','Product')
     sequence = fields.Integer('Sequence')
     vc_surface_area = fields.Float('Surface Area',digits=(15, 5))

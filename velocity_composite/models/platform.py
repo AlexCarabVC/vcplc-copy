@@ -6,3 +6,4 @@ class Platform(models.Model):
     _description = 'Platform'
 
     name = fields.Char(required=True, translate=True)
+    active = fields.Boolean(string='Active', default=True)

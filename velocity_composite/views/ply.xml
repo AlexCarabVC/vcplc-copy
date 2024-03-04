@@ -29,6 +29,7 @@
                 <field name="vc_abs_area"/>
                 <field name="vc_abs_area_uom"/>
                 <field name="vc_rolled_flag" />
+                <field name="active" invisible="1"/>
             </tree>
         </field>
     </record>

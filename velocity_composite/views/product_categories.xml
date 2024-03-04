@@ -18,6 +18,7 @@
         <field name="arch" type="xml">
             <tree string="VC Product Category" editable="bottom">
                 <field name="name"/>
+                <field name="active" invisible="1"/>
             </tree>
         </field>
     </record>

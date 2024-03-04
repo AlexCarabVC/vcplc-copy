@@ -5,3 +5,4 @@ class Industry(models.Model):
     _description = 'Industry'
 
     name = fields.Char(required=True, translate=True)
+    active = fields.Boolean(string='Active', default=True)
