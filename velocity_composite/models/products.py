@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 class Products(models.Model):
     _inherit = 'product.product'
@@ -22,6 +23,10 @@ class Products(models.Model):
             if record.vc_projectcode:
                 record.vc_customer = record.vc_projectcode.partner_id and record.vc_projectcode.partner_id.id or False
                 record.vc_platform = record.vc_projectcode.vc_platform and record.vc_projectcode.vc_platform.id or False
+
+    def _set_price_from_bom(self, boms_to_recompute=False):
+        raise UserError('Compute Price from BoM is disabled !')
+
 
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
