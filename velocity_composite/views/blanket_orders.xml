@@ -109,6 +109,16 @@
       </field>
     </record>
 
+    <record model="ir.ui.view" id="blanket_order_search_view">
+        <field name="name">Blanket Sales Order</field>
+        <field name="model">velocity_composite.blanket_sale</field>
+        <field name="arch" type="xml">
+            <search string="Blanket Sales Order">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
     <!-- actions opening views on models -->
 
     <record model="ir.actions.act_window" id="action_blanket_order">

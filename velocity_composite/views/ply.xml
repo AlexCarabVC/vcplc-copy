@@ -34,6 +34,16 @@
         </field>
     </record>
 
+    <record model="ir.ui.view" id="velocity_ply_search">
+        <field name="name">Ply</field>
+        <field name="model">velocity_composite.ply</field>
+        <field name="arch" type="xml">
+            <search string="Ply">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
     <record id="model_velocity_composite" model="ir.actions.server">
             <field name="name">Update Fields</field>
             <field name="model_id" ref="velocity_composite.model_velocity_composite_ply"/>

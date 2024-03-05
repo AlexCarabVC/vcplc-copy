@@ -22,4 +22,13 @@
             </tree>
         </field>
     </record>
+    <record model="ir.ui.view" id="velocity_product_categories_search">
+        <field name="name">VC Product Category</field>
+        <field name="model">velocity_composite.product_categories</field>
+        <field name="arch" type="xml">
+            <search string="VC Product Category">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
 </odoo>

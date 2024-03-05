@@ -87,6 +87,16 @@
       </field>
     </record>
 
+    <record model="ir.ui.view" id="mrp_nest_search_view">
+        <field name="name">Manufacturing Nest</field>
+        <field name="model">velocity_composite.mrp_nest</field>
+        <field name="arch" type="xml">
+            <search string="Manufacturing Nests">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
     <!-- actions opening views on models -->
 
     <record model="ir.actions.act_window" id="action_mrp_nest">

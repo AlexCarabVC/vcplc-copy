@@ -14,6 +14,15 @@
       </field>
     </record>
 
+    <record model="ir.ui.view" id="specifications_search_view">
+        <field name="name">Specifications</field>
+        <field name="model">velocity_composite.specifications</field>
+        <field name="arch" type="xml">
+            <search string="Specifications">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
 
     <!-- actions opening views on models -->
 

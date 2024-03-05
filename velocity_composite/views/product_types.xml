@@ -41,6 +41,16 @@
       </field>
     </record>
     
+    <record model="ir.ui.view" id="product_type_search_view">
+        <field name="name">Refrigeration Types</field>
+        <field name="model">velocity_composite.product_types</field>
+        <field name="arch" type="xml">
+            <search string="Refrigeration Types">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    
     <!-- actions opening views on models -->
 
     <record model="ir.actions.act_window" id="action_product_types">
