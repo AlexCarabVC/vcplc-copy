@@ -8,6 +8,7 @@
       <field name="arch" type="xml">
         <tree>
           <field name="name"/>
+          <field name="active" invisible="1"/>
           <field name="default_life"/>
           <field name="product_tracking"/>
           <field name="product_life"/>
@@ -32,11 +33,22 @@
               <group>
                 <field name="product_tracking" />
                 <field name="product_life" />
+                <field name="active" invisible="1"/>
               </group>
             </group>
           </sheet>
         </form>
       </field>
+    </record>
+    
+    <record model="ir.ui.view" id="product_type_search_view">
+        <field name="name">Refrigeration Types</field>
+        <field name="model">velocity_composite.product_types</field>
+        <field name="arch" type="xml">
+            <search string="Refrigeration Types">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
     </record>
     
     <!-- actions opening views on models -->

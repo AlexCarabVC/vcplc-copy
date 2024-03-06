@@ -7,6 +7,7 @@
       <field name="model">velocity_composite.freezer_logs</field>
       <field name="arch" type="xml">
         <tree>
+          <field name="active" invisible="1"/>
           <field name="log_date"/>
           <field name="specification_id"/>
           <field name="total_time"/>
@@ -26,6 +27,7 @@
                   <field name="stock_location_id" />
                   <field name="equipment_id" />
                   <field name="log_date" />
+                  <field name="active" invisible="1"/>
               </group>
               <group>
                 <field name="specification_id" />
@@ -36,6 +38,16 @@
           </sheet>
         </form>
       </field>
+    </record>
+    
+    <record model="ir.ui.view" id="freezer_logs_search_view">
+        <field name="name">Freezer Log</field>
+        <field name="model">velocity_composite.freezer_logs</field>
+        <field name="arch" type="xml">
+            <search string="Freezer Logs">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
     </record>
     
     <!-- actions opening views on models -->

@@ -18,7 +18,18 @@
         <field name="arch" type="xml">
             <tree string="Industry" editable="bottom">
                 <field name="name"/>
+                <field name="active" invisible="1"/>
             </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="velocity_industry_search">
+        <field name="name">Industry</field>
+        <field name="model">velocity_composite.industry</field>
+        <field name="arch" type="xml">
+            <search string="Industry">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
         </field>
     </record>
 </odoo>

@@ -9,6 +9,7 @@ class BlanketSaleOrder(models.Model):
     _order = 'name desc, id desc'
     
     name = fields.Char("Name", required=True, readonly=True, default='New')
+    active = fields.Boolean(string='Active', default=True)
     state = fields.Selection([('draft','New'),('in_progress','In Progress'),('done','Done')], "state", default="draft", required=True)
     currency_id = fields.Many2one("res.currency", "Currency", default=lambda self: self.env.company.currency_id)
     partner_id = fields.Many2one("res.partner", "Contact", required=True)

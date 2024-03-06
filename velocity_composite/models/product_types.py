@@ -5,6 +5,7 @@ class ProductTypes(models.Model):
     _description = 'Refrigeration Types'
     
     name = fields.Char("Name", required=True)
+    active = fields.Boolean(string='Active', default=True)
     default_life = fields.Float("Default Shelf Life(Mins)")
     product_tracking = fields.Boolean("Tracking Enabled", default=False)
     product_life = fields.Boolean("Show Product Life", default=True)

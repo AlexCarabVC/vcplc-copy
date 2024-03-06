@@ -29,7 +29,18 @@
                 <field name="vc_abs_area"/>
                 <field name="vc_abs_area_uom"/>
                 <field name="vc_rolled_flag" />
+                <field name="active" invisible="1"/>
             </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="velocity_ply_search">
+        <field name="name">Ply</field>
+        <field name="model">velocity_composite.ply</field>
+        <field name="arch" type="xml">
+            <search string="Ply">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
         </field>
     </record>
 

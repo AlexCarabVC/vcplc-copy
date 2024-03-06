@@ -9,6 +9,7 @@
         <tree >
           <field name="name"/>
           <field name="product_id"/>
+          <field name="active" invisible="1"/>
         </tree>
       </field>
     </record>
@@ -54,6 +55,7 @@
                 <group>
                     <field name="product_id" />
                     <field name="total_production_time" />
+                    <field name="active" invisible="1"/>
                 </group>
                 <group>
                     <field name="manufacturing_ids" invisible="1"/>
@@ -83,6 +85,16 @@
             </sheet>
         </form>
       </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_nest_search_view">
+        <field name="name">Manufacturing Nest</field>
+        <field name="model">velocity_composite.mrp_nest</field>
+        <field name="arch" type="xml">
+            <search string="Manufacturing Nests">
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
     </record>
 
     <!-- actions opening views on models -->
