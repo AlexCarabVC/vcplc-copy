@@ -5,3 +5,4 @@ class VcProductCategories(models.Model):
     _description = 'Vc Product Categories'
 
     name = fields.Char(required=True, translate=True)
+    active = fields.Boolean(string='Active', default=True)

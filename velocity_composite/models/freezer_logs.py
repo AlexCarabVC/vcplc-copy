@@ -6,6 +6,7 @@ class FreezerLogs(models.Model):
     _description = 'Freezer Logs'
     _rec_name = 'log_date'
     
+    active = fields.Boolean(string='Active', default=True)
     stock_location_id = fields.Many2one('stock.location', 'Location', domain=[('vc_is_freezer','=',True)])
     equipment_id = fields.Many2one("maintenance.equipment", "Equipment", required=True, domain=[('vc_is_freezer','=',True)])
     log_date = fields.Datetime("Date", required=True)
