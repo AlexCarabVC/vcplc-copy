@@ -5,6 +5,7 @@ class Products(models.Model):
     _inherit = 'product.product'
     
     vc_product_type_id = fields.Many2one('velocity_composite.product_types', 'VC Refrigeration Type', tracking=True)
+    vc_label_outputs = fields.Integer("Label Outputs", default=1)
 
     def action_ply(self):
         self.ensure_one()

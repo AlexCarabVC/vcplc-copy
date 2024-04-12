@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="finished_goods_document">
+        <div class="page">
+            <div class="row">
+                <div class="col">
+                    <span t-field="doc.lot_producing_id.name"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <span t-field="doc.lot_producing_id.ref"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <span t-field="doc.product_id.default_code"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <span t-field="doc.product_id.description_sale"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <!-- <span t-if="doc.lot_producing_id.name" t-field="doc.lot_producing_id.name" t-options-widget="barcode" t-options-width="300" t-options-height="35" style="margin-left:-60px;"/> -->
+                    <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('EAN13', doc.lot_producing_id.name or '', 320, 40)" style="margin-left:-50px;"/>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="finished_goods_template" name="Finished Goods DymoLabel">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="web.basic_layout">
+                <t t-set="counter" t-value="doc.vc_no_of_output or 1"/>
+                <t t-foreach="range(int(counter))" t-as="i">
+                    <t t-call="velocity_composite.finished_goods_document"/>
+                    <p style="page-break-after: always;"/>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

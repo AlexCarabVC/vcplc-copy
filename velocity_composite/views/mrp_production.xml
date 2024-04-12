@@ -7,6 +7,9 @@
             <xpath expr="//field[@name='product_qty']" position="after">
                 <field name="vc_nest_id" invisible="1" />
             </xpath>
+            <xpath expr="//group[@name='group_extra_info']//field[@name='company_id']" position="after">
+                <field name="vc_label_outputs" />
+            </xpath>
         </field>
     </record>
 
