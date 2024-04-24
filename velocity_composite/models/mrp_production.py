@@ -7,6 +7,12 @@ class MRPProduction(models.Model):
     
     vc_nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest", copy=False)
     vc_total_production_time = fields.Float("Total Production Time(Hrs)", copy=False)
+    vc_label_outputs = fields.Integer("Label Outputs", compute="_compute_label_outputs", store=True, readonly=False)
+
+    @api.depends('product_id')
+    def _compute_label_outputs(self):
+        for order in self:
+            order.vc_label_outputs = order.product_id.vc_label_outputs or 1
     
     def _post_inventory(self, cancel_backorder=False):
         res = super()._post_inventory()

@@ -89,6 +89,7 @@
                 <field name="vc_projectcode"/>
                 <field name="vc_customer" readonly="1" force_save="1"/>
                 <field name="vc_platform" readonly="1" force_save="1"/>
+                <field name="vc_label_outputs" />
             </xpath>
             <xpath expr="//field[@name='uom_po_id']" position="after">
                 <label for="vc_roll_width"/>

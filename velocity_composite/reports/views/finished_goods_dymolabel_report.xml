@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_custom_dymo_label_sheet" model="report.paperformat">
+        <field name="name">Dymo Label Sheet</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">57</field>
+        <field name="page_width">32</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="finished_goods_report" model="ir.actions.report">
+        <field name="name">Finished Goods DymoLabel</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.finished_goods_template</field>
+        <field name="report_file">velocity_composite.finished_goods_template</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="print_report_name">'Finished Goods DymoLabel'</field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_custom_dymo_label_sheet" />
+        <field name="multi">True</field>
+    </record>
+</odoo>
