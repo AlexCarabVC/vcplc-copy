@@ -12,8 +12,11 @@ class MrpKitPassportReport(models.AbstractModel):
         for doc in docs:
             if doc.state != 'done':
                 raise UserError(_('Manufacturing order is not done yet !'))
-            if not self.user_has_groups('velocity_composite.group_kit_passport_user') and doc.lot_producing_id and doc.lot_producing_id.vc_remaining_life_hrs < 120:
-                raise UserError(_('Life of product is less than 120 hours !'))
+            if not self.user_has_groups('velocity_composite.group_kit_passport_user'):
+                lots = doc.mapped('move_raw_ids.lot_ids')
+                for lot in lots:
+                    if lot.vc_remaining_life_hrs < 120:
+                        raise UserError(_('Life of product is less than 120 hours!'))
         return {
             'doc_ids': docs.ids,
             'doc_model': 'mrp.production',
