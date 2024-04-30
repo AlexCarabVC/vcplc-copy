@@ -132,6 +132,9 @@
                     <field name="vc_abs_area_uom" class="oe_inline"/>
                 </div>
             </xpath>
+            <xpath expr="//field[@name='uom_po_id']" position="after">
+                <field name="vc_delivery_hours"/>
+            </xpath>
 
             <div name="button_box" position="inside">
               <button class="oe_stat_button" type="object" name="action_ply" icon="fa-pencil-square-o" attrs="{'invisible': [('vc_is_ply', '!=', False)]}">

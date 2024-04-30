@@ -64,6 +64,7 @@ class ProductTemplate(models.Model):
     vc_customer_part_no = fields.Char('Customer Part Number')
     vc_work_instruction = fields.Char('Work Instruction')
     vc_label_outputs = fields.Integer("Label Outputs", default=1)
+    vc_delivery_hours = fields.Integer('Delivery Hours', default=120)
 
     @api.depends('vc_abs_length','vc_abs_width')
     def _compute_abs_area(self):
