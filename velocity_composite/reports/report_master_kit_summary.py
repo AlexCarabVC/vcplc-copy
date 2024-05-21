@@ -15,8 +15,10 @@ class MasterKitSummaryReport(models.AbstractModel):
             if not self.user_has_groups('velocity_composite.group_kit_passport_user'):
                 lots = doc.mapped('move_raw_ids.lot_ids')
                 for lot in lots:
-                    if lot.vc_remaining_life_hrs < 120:
-                        raise UserError(_('Life of product is less than 120 hours!'))
+                    product_delivery_hours = lot.product_id.vc_delivery_hours
+                    if lot.vc_remaining_life_hrs < product_delivery_hours:
+                        raise UserError(_(
+                                'Life of product is less than the required delivery hours!'))
         return {
             'doc_ids': docs.ids,
             'doc_model': 'mrp.production',
