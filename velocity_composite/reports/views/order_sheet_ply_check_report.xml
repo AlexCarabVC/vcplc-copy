@@ -56,7 +56,7 @@
                         </div>
                         <div class="col-6">
                             <div
-                                style="width:95%;height:90px;border:1px solid black;margin-bottom:2px">
+                                    style="width:95%;height:90px;border:1px solid black;margin-bottom:2px">
                                 <div class="row">
                                     <div class="col-6">
                                         <div style="font-size:20px;margin-left:2px;">
@@ -76,32 +76,32 @@
                             </div>
                             <div class="row">
                                 <div
-                                    style="width:75%;height:30px;border:1px solid black;margin-bottom:2px;margin-left:1px;font-size:15px">
+                                        style="width:75%;height:30px;border:1px solid black;margin-bottom:2px;margin-left:1px;font-size:15px">
                                     <span style="margin-left:5px;"
-                                        t-field="o.product_id.default_code" />
+                                          t-field="o.product_id.default_code" />
                                 </div>
                                 <div
-                                    style="width:20%;height:30px;border:1px solid black;margin-bottom:2px;margin-left:1px;font-size:15px">
+                                        style="width:20%;height:30px;border:1px solid black;margin-bottom:2px;margin-left:1px;font-size:15px">
                                 </div>
                             </div>
                             <div
-                                style="width:95%;height:30px;border:1px solid black;font-size:15px;margin-bottom:2px;">
+                                    style="width:95%;height:30px;border:1px solid black;font-size:15px;margin-bottom:2px;">
                                 <span style="margin-left:5px;"
-                                    t-field="o.product_id.vc_customer_part_no" />
+                                      t-field="o.product_id.vc_customer_part_no" />
                             </div>
                             <div t-if="o.bom_id and o.bom_id.bom_line_ids" style="width:95%;height:55px;border:1px solid black;font-size:15px">
                                 <span style="margin-left:5px;"
-                                    t-field="o.bom_id.bom_line_ids[0].product_id.default_code" />
+                                      t-field="o.bom_id.bom_line_ids[0].product_id.default_code" />
                             </div>
                             <div t-if="o.bom_id and o.bom_id.bom_line_ids"
-                                style="width:95%;height:55px;border:1px solid black;font-size:15px;margin-bottom:2px;">
+                                 style="width:95%;height:55px;border:1px solid black;font-size:15px;margin-bottom:2px;">
                                 <span style="margin-left:5px;"
-                                    t-field="o.bom_id.bom_line_ids[0].product_id.description_purchase" />
+                                      t-field="o.bom_id.bom_line_ids[0].product_id.description_purchase" />
                             </div>
                         </div>
                         <div class="col-4">
                             <div
-                                style="width:100%;height:245px;border:1px solid black;margin-top:5px">
+                                    style="width:100%;height:245px;border:1px solid black;margin-top:5px">
                                 <div class="text-center" style="font-size:25px;">
                                     <strong>Cutting Information</strong>
                                 </div>
@@ -131,7 +131,7 @@
                         </div>
                     </div>
                     <table class="table table-sm "
-                        style="width:100%;border:1px solid black;margin-top:5px;font-size:13px;margin-bottom:5px;">
+                           style="width:100%;border:1px solid black;margin-top:5px;font-size:13px;margin-bottom:5px;">
                         <thead>
                             <tr>
                                 <th class="col-2 text-start">Cell</th>
@@ -241,26 +241,26 @@
                     <div class="row">
                         <div class="col-6">
                             <div class="row"
-                                style="padding-left:30px;padding-right:20px;padding-top:15px;">
+                                 style="padding-left:30px;padding-right:20px;padding-top:15px;">
                                 <div class="col-9">
                                     <div>
                                         <strong>Serial Number</strong>
                                         <div t-field="o.lot_producing_id.name"
-                                            t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}" />
+                                             t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}" />
                                         <span t-field="o.lot_producing_id.name" />
                                     </div><br />
                                     <strong>
-                                    Date:</strong>&amp;nbsp;&amp;nbsp;<span t-esc="current_date" /><br />
+                                        Date:</strong>&amp;nbsp;&amp;nbsp;<span t-esc="current_date" /><br />
                                     <strong>Part
-                                    no:</strong>&amp;nbsp;&amp;nbsp;<span
+                                        no:</strong>&amp;nbsp;&amp;nbsp;<span
                                         t-field="o.product_id.vc_customer_part_no" /><br />
                                     <strong>
-                                    Project:</strong>&amp;nbsp;&amp;nbsp;<span
+                                        Project:</strong>&amp;nbsp;&amp;nbsp;<span
                                         t-field="o.product_id.vc_projectcode" /><br />
                                     <div>
                                         <strong>Cust Master Kit Ref</strong>
                                         <div t-field="o.product_id.description_sale"
-                                            t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}" />
+                                             t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}" />
                                         <span t-field="o.product_id.description_sale" />
                                     </div>
                                 </div>
@@ -283,7 +283,7 @@
                                 </div>
                             </div>
                             <table class="table table-bordered"
-                                style="width:100%;border:1px solid black;">
+                                   style="width:100%;border:1px solid black;">
                                 <tr style="height:95px;">
                                     <td style="width:192px;padding:40px;">
                                         <span>
@@ -329,7 +329,7 @@
                         <div class="col-3 text-center">
                             <t t-if="o.name">
                                 <img
-                                    t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('EAN13', o.name or '', 270, 35)" />
+                                        t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('EAN13', o.name or '', 270, 35)" />
                             </t>
                             <span t-field="o.name" />
                         </div>
@@ -356,9 +356,9 @@
                                         </strong>
                                     </div>
                                     <div class="col-4"
-                                        style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                                         style="border:1px solid black;margin-bottom:5px;padding:3px;">
                                         <span style="font-size:16px;"
-                                            t-field="o.product_id.default_code" />
+                                              t-field="o.product_id.default_code" />
                                     </div>
                                     <div class="col-3">
                                     </div>
@@ -366,7 +366,7 @@
                                         <span style="font-size:18px;">Cutter/Kitter</span>
                                     </div>
                                     <div class="col-1 text-left"
-                                        style="width:50px;height:50px;border:1px solid black;margin-left:-20px;" />
+                                         style="width:50px;height:50px;border:1px solid black;margin-left:-20px;" />
                                 </div>
                                 <div class="row">
                                     <div class="col-2">
@@ -375,9 +375,9 @@
                                         </strong>
                                     </div>
                                     <div class="col-4"
-                                        style="border:1px solid black; margin-bottom:5px;padding:3px;">
+                                         style="border:1px solid black; margin-bottom:5px;padding:3px;">
                                         <span style="font-size:16px;"
-                                            t-field="o.product_id.vc_customer_part_no" />
+                                              t-field="o.product_id.vc_customer_part_no" />
                                     </div>
                                     <div class="col-1">
                                     </div>
@@ -391,10 +391,10 @@
                                                 </strong>
                                             </div>
                                             <div class="col-4"
-                                                style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                                                 style="border:1px solid black;margin-bottom:5px;padding:3px;">
                                                 <span style="font-size:16px;"
-                                                    t-if="o.get_default_code()"
-                                                    t-esc="o.get_default_code()" />
+                                                      t-if="o.get_default_code()"
+                                                      t-esc="o.get_default_code()" />
                                             </div>
                                             <div class="col-2" style="margin-left:5px;padding:3px;">
                                                 <strong style="font-size:18px;">
@@ -402,10 +402,10 @@
                                                 </strong>
                                             </div>
                                             <div class="col-4"
-                                                style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                                                 style="border:1px solid black;margin-bottom:5px;padding:3px;">
                                                 <span style="font-size:16px;"
-                                                    t-if="o.get_purchase_description()"
-                                                    t-esc="o.get_purchase_description()" />
+                                                      t-if="o.get_purchase_description()"
+                                                      t-esc="o.get_purchase_description()" />
                                             </div>
                                         </div>
                                     </div>
@@ -417,9 +417,9 @@
                                         </strong>
                                     </div>
                                     <div class="col-4"
-                                        style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                                         style="border:1px solid black;margin-bottom:5px;padding:3px;">
                                         <span style="font-size:16px;" t-if="part_number"
-                                            t-esc="','.join(part_number)" />
+                                              t-esc="','.join(part_number)" />
                                     </div>
                                     <div class="col-1">
                                     </div>
@@ -432,15 +432,15 @@
                         <span t-if="x &gt; 0 " t-field="o.name" />
                         <div class="row">
                             <div class="col-3" style="padding:5px;">
-                                <table class="table table-sm table-bordered">
+                                <table class="table table-sm table-bordered" style="border:2px solid black;">
                                     <thead>
                                         <tr>
-                                            <th style="width:70%;height:24px;">
+                                            <th style="width:70%;height:24px;border:2px solid black;">
                                                 Ply ref
                                             </th>
-                                            <th class="text-center" style="width:15%;height:24px;">
+                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
                                                 F/R</th>
-                                            <th class="text-center" style="width:15%;height:24px;">
+                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
                                                 <span class="fa fa-check" />
                                             </th>
                                         </tr>
@@ -448,18 +448,18 @@
                                     <tbody>
                                         <t t-foreach="range((80*x + 0),(80*x + 20))" t-as="i">
                                             <tr>
-                                                <td style="width:70%;height:24px;">
+                                                <td style="width:70%;height:24px;border:2px solid black;">
                                                     <span t-if="i &lt; ply_ids_count "
-                                                        t-esc="ply_ids[i][1]" />
+                                                          t-esc="ply_ids[i][1]" />
                                                     <span t-else="" />
                                                 </td>
                                                 <td class="text-center"
-                                                    style="width:15%;height:24px;">
+                                                    style="width:15%;height:24px;border:2px solid black;">
                                                     <span t-if="i &lt; ply_ids_count "
-                                                        t-esc="ply_ids[i][0]" />
+                                                          t-esc="ply_ids[i][0]" />
                                                     <span t-else="" />
                                                 </td>
-                                                <td style="width:15%;height:24px;">
+                                                <td style="width:15%;height:24px;border:2px solid black;">
                                                     <span />
                                                 </td>
                                             </tr>
@@ -471,12 +471,12 @@
                                 <table class="table table-sm table-bordered">
                                     <thead>
                                         <tr>
-                                            <th style="width:70%;height:24px;">
+                                            <th style="width:70%;height:24px;border:2px solid black;">
                                                 Ply ref
                                             </th>
-                                            <th class="text-center" style="width:15%;height:24px;">
+                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
                                                 F/R</th>
-                                            <th class="text-center" style="width:15%;height:24px;">
+                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
                                                 <span class="fa fa-check" />
                                             </th>
                                         </tr>
@@ -484,18 +484,18 @@
                                     <tbody>
                                         <t t-foreach="range((80*x + 20),(80*x + 40))" t-as="i">
                                             <tr>
-                                                <td style="width:70%;height:24px;">
+                                                <td style="width:70%;height:24px;border:2px solid black;">
                                                     <span t-if="i &lt; ply_ids_count "
-                                                        t-esc="ply_ids[i][1]" />
+                                                          t-esc="ply_ids[i][1]" />
                                                     <span t-else="" />
                                                 </td>
                                                 <td class="text-center"
-                                                    style="width:15%;height:24px;">
+                                                    style="width:15%;height:24px;border:2px solid black;">
                                                     <span t-if="i &lt; ply_ids_count "
-                                                        t-esc="ply_ids[i][0]" />
+                                                          t-esc="ply_ids[i][0]" />
                                                     <span t-else="" />
                                                 </td>
-                                                <td style="width:15%;height:24px;">
+                                                <td style="width:15%;height:24px;border:2px solid black;">
                                                     <span />
                                                 </td>
                                             </tr>
@@ -504,15 +504,15 @@
                                 </table>
                             </div>
                             <div class="col-3" style="padding:5px;">
-                                <table class="table table-sm table-bordered">
+                                <table class="table table-sm table-bordered" style="border:2px solid black;">
                                     <thead>
                                         <tr>
-                                            <th style="width:70%;height:24px;">
+                                            <th style="width:70%;height:24px;border:2px solid black;">
                                                 Ply ref
                                             </th>
-                                            <th class="text-center" style="width:15%;height:24px;">
+                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
                                                 F/R</th>
-                                            <th class="text-center" style="width:15%;height:24px;">
+                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
                                                 <span class="fa fa-check" />
                                             </th>
                                         </tr>
@@ -520,18 +520,18 @@
                                     <tbody>
                                         <t t-foreach="range((80*x + 40),(80*x + 60))" t-as="i">
                                             <tr>
-                                                <td style="width:70%;height:24px;">
+                                                <td style="width:70%;height:24px;border:2px solid black;">
                                                     <span t-if="i &lt; ply_ids_count "
-                                                        t-esc="ply_ids[i][1]" />
+                                                          t-esc="ply_ids[i][1]" />
                                                     <span t-else="" />
                                                 </td>
                                                 <td class="text-center"
-                                                    style="width:15%;height:24px;">
+                                                    style="width:15%;height:24px;border:2px solid black;">
                                                     <span t-if="i &lt; ply_ids_count "
-                                                        t-esc="ply_ids[i][0]" />
+                                                          t-esc="ply_ids[i][0]" />
                                                     <span t-else="" />
                                                 </td>
-                                                <td style="width:15%;height:24px;">
+                                                <td style="width:15%;height:24px;border:2px solid black;">
                                                     <span />
                                                 </td>
                                             </tr>
@@ -540,15 +540,15 @@
                                 </table>
                             </div>
                             <div class="col-3" style="padding:5px;">
-                                <table class="table table-sm table-bordered">
+                                <table class="table table-sm table-bordered" style="border:2px solid black;">
                                     <thead>
                                         <tr>
-                                            <th style="width:70%;height:24px;">
+                                            <th style="width:70%;height:24px;border:2px solid black;">
                                                 Ply ref
                                             </th>
-                                            <th class="text-center" style="width:15%;height:24px;">
+                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
                                                 F/R</th>
-                                            <th class="text-center" style="width:15%;height:24px;">
+                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
                                                 <span class="fa fa-check" />
                                             </th>
                                         </tr>
@@ -556,18 +556,18 @@
                                     <tbody>
                                         <t t-foreach="range((80*x + 60),(80*x + 80))" t-as="i">
                                             <tr>
-                                                <td style="width:70%;height:24px;">
+                                                <td style="width:70%;height:24px;border:2px solid black;">
                                                     <span t-if="i &lt; ply_ids_count "
-                                                        t-esc="ply_ids[i][1]" />
+                                                          t-esc="ply_ids[i][1]" />
                                                     <span t-else="" />
                                                 </td>
                                                 <td class="text-center"
-                                                    style="width:15%;height:24px;">
+                                                    style="width:15%;height:24px;border:2px solid black;">
                                                     <span t-if="i &lt; ply_ids_count "
-                                                        t-esc="ply_ids[i][0]" />
+                                                          t-esc="ply_ids[i][0]" />
                                                     <span t-else="" />
                                                 </td>
-                                                <td style="width:15%;height:24px;">
+                                                <td style="width:15%;height:24px;border:2px solid black;">
                                                     <span />
                                                 </td>
                                             </tr>
