@@ -16,6 +16,8 @@ class AccountMove(models.Model):
 class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
+    vc_line_item = fields.Integer(string='Line Item')
+
     def _get_last_step_stock_moves(self):
         stock_moves = self.env['stock.move']
         for line in self.filtered(lambda x: x.move_type == 'out_invoice'):

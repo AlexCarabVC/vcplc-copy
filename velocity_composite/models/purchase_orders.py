@@ -22,3 +22,10 @@ class PurchaseOrderLine(models.Model):
                 else:
                     lines.vc_line_item = sequence_number
                     sequence_number += 1
+
+    def _prepare_account_move_line(self, move=False):
+        res = super(PurchaseOrderLine, self)._prepare_account_move_line(move=move)
+        res.update({
+            'vc_line_item': self.vc_line_item,
+        })
+        return res
