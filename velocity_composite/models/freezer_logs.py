@@ -22,6 +22,12 @@ class FreezerLogs(models.Model):
             elif record.specification_name and not record.specification_id:
                 if not self.env['velocity_composite.specifications'].sudo().search_count([('name','=',record.specification_name)]):
                     raise ValidationError(_("Specification not found against the value {}".format(record.specification_name)))
+                
+    @api.onchange('log_date')
+    def _onchange_log_date(self):
+        for record in self:
+            if record.log_date and record.log_date > fields.Datetime.now():
+                raise ValidationError(_("The log date cannot be in the future."))
             
     @api.onchange('specification_name')
     def _onchange_specification_name(self):
