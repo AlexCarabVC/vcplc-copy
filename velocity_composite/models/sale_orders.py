@@ -1,4 +1,5 @@
 from odoo import fields, models, api
+from odoo.exceptions import UserError
 
 class SaleOrders(models.Model):
     _inherit = 'sale.order'
@@ -13,6 +14,25 @@ class SaleOrders(models.Model):
                 record.pricelist_id = record.blanket_sale_id.pricelist_id
                 if record.blanket_sale_id:
                     record.company_id = record.blanket_sale_id.company_id
+
+    def action_confirm(self):
+        for order in self:
+            if order.blanket_sale_id:
+                for line in order.order_line:
+                    blanket_order_line = order.blanket_sale_id.get_product_line(line.product_id)
+                    
+                    if not blanket_order_line:
+                        raise UserError(
+                            "Product %s does not exist in the Blanket Sales Order. Please check and amend the order." % (line.product_id.name)
+                        )
+                    total_quantity_after_so = blanket_order_line.quantity_order_till_date + line.product_uom_qty
+                        
+                    if total_quantity_after_so > blanket_order_line.agreed_quantity:
+                        raise UserError(
+                            "The total quantity for product %s would exceed the agreed quantity in the Blanket Sales Order after confirming this order. Please amend the quantity." % (line.product_id.name)
+                        )
+                    
+        return super(SaleOrders, self).action_confirm()
 
 class SaleOrderLines(models.Model):
     _inherit = 'sale.order.line'
