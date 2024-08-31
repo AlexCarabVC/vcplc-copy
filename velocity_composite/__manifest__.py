@@ -42,6 +42,7 @@
         'data/ir_sequence.xml',
         'data/base_automation.xml',
         'data/server_actions.xml',
+        'data/operation_master_data.xml',
         
         'security/security_groups.xml',
         'security/ir.model.access.csv',

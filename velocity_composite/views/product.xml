@@ -86,6 +86,7 @@
                 <field name="vc_revision"/>
                 <field name="vc_customer_part_no"/>
                 <field name="vc_cut_side_up"/>
+                <field name="vc_cutting_programme"/>	
                 <field name="vc_projectcode"/>
                 <field name="vc_customer" readonly="1" force_save="1"/>
                 <field name="vc_platform" readonly="1" force_save="1"/>
@@ -141,6 +142,12 @@
                 <field name="vc_ply_count" widget="statinfo" string="Ply"/>
               </button>
             </div>
+
+            <xpath expr="//page[@name='sales']" position="after">
+                <page name="operations" string="Operations">
+                    <field name="operation_ids" widget="many2many" mode="tree"/>
+                </page>
+            </xpath>
         </field>
     </record>
 

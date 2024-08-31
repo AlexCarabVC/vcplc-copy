@@ -5,6 +5,8 @@
             <t t-call="web.basic_layout">
                 <div class="page">
                     <t t-set="current_date" t-value="o.current_date()" />
+                    <t t-set="ply_ref" t-value="o.get_ply_ref()['ply_ref']" />
+                    <t t-set="part_number" t-value="o.get_ply_ref()['part_number']" />
                     <div class="row">
                         <div class="col-4 text-start">
                             <div>
@@ -127,11 +129,23 @@
                                         <span t-field="o.product_id.product_tmpl_id.vc_cut_side_up"/>
                                     </div>
                                 </div>
+                                <div class="row" style="margin-right:5px; margin-top:10px;">
+                                    <div class="col-5 text-start" style="font-size:20px; margin-top:10px; margin-left:5px;">
+                                        <strong>Ply Count</strong>
+                                    </div>
+                                    <div class="border border-dark col-7" style="margin-top:10px; margin-right:5px; padding:10px;">
+                                        <t t-if="o.product_id.product_tmpl_id.vc_ply_count">
+                                            <span t-field="o.product_id.product_tmpl_id.vc_ply_count" />
+                                        </t>
+                                        <t t-else="">
+                                            <span>Not Available</span>
+                                        </t>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <table class="table table-sm "
-                           style="width:100%;border:1px solid black;margin-top:5px;font-size:13px;margin-bottom:5px;">
+                    <table class="table table-sm" style="width:100%;border:1px solid black;margin-top:5px;font-size:13px;margin-bottom:5px;">
                         <thead>
                             <tr>
                                 <th class="col-2 text-start">Cell</th>
@@ -140,78 +154,43 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>OPERATION1-A</td>
-                                <td>VERIFY CORRECT MATERIAL FOR PART</td>
-                            </tr>
-                            <tr>
-                                <td>1</td>
-                                <td>OPERATION1-G</td>
-                                <td>VERIFY MATERIAL LIFE IS IN DATE(-18C/AMBIENT)</td>
-                            </tr>
-                            <tr>
-                                <td>1</td>
-                                <td>OPERATION-MINLIFE</td>
-                                <td>CHECK MINIMUM LIFE REQUIREMENTS FOR PRODUCT IN WI</td>
-                            </tr>
-                            <tr>
-                                <td>1</td>
-                                <td>OPERATION1-B</td>
-                                <td>LOAD INTO CUTTING PROGRAMME</td>
-                            </tr>
-                            <tr>
-                                <td>1</td>
-                                <td>OPERATION1-CD</td>
-                                <td>RECORD EFFICIENCY AND LAUNCH CUT</td>
-                            </tr>
-                            <tr>
-                                <td>1</td>
-                                <td>OPERATION1-E</td>
-                                <td>VERIFY KIT REF OF CUT FILE MATCHES KIT REF ON JOB SHEET</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>OPERATION2-A</td>
-                                <td>ARRANGE KIT IN PLY ORDER</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>OPERATION2-B</td>
-                                <td>VERIFY ALL PLIES ARE CORRECT USING PLY CHECK SHEET</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>OPERATION2-C</td>
-                                <td>VERIFY MATERIAL BATCHES ARE CORRECT</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>OPERATION2-D</td>
-                                <td>VERIFY PART NO. ON PLY MATCHES PART NO. ON JOB SHEET</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>OPERATION3-A</td>
-                                <td>FINAL CHECK PLY COUNT</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>OPERATION3-B</td>
-                                <td>KIT AND PACKAGE TO CUSTOMER REQUIREMENT</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>OPERATION3-C</td>
-                                <td>ALL ROLLED &amp; FLAT BAGS TO BE HEAT SEALED</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>OPERATION3-KIT</td>
-                                <td>REFER TO WORKING INSTRUCTION IF REQUIRED</td>
-                            </tr>
+                            <!-- Operation 1 -->
+                            <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.operation_type == 'operation1')" t-as="op">
+                                <tr>
+                                    <td>1</td>
+                                    <td><t t-esc="op.name"/></td>
+                                    <td><t t-esc="op.description"/></td>
+                                </tr>
+                            </t>
+
+                            <!-- Operation 2 -->
+                            <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.operation_type == 'operation2')" t-as="op">
+                                <tr>
+                                    <td>2</td>
+                                    <td><t t-esc="op.name"/></td>
+                                    <td><t t-esc="op.description"/></td>
+                                </tr>
+                            </t>
+
+                            <!-- Operation 3 -->
+                            <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.operation_type == 'operation3')" t-as="op">
+                                <tr>
+                                    <td>3</td>
+                                    <td><t t-esc="op.name"/></td>
+                                    <td><t t-esc="op.description"/></td>
+                                </tr>
+                            </t>
                         </tbody>
                     </table>
+
+                    <div class="row" style="margin-right:5px; margin-top:20px;">
+                        <div class="col-4 text-start" style="font-size:30px; margin-top:5px; margin-left:5px;">
+                            <strong>Ply Designator.</strong>
+                        </div>
+                        <div class="col-7" style="border:1px solid black; margin-top:10px; padding:5px; margin-bottom:5px; font-size:24px;">
+                            <span t-if="part_number" t-esc="','.join(part_number)" />
+                        </div>
+                    </div>  
                     <table class="table table-bordered" style="width:100%;border:1px solid black;">
                         <tr style="height:95px;">
                             <td style="width:192px;padding:40px;">

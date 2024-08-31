@@ -48,3 +48,5 @@ access_ply_user,velocity_composite.ply,model_velocity_composite_ply,base.group_u
 access_ply_admin,velocity_composite.ply,model_velocity_composite_ply,base.group_system,1,1,1,1
 access_velocity_composite_nest_closure_lines,velocity_composite.nest_closure_lines,model_velocity_composite_nest_closure_lines,base.group_user,1,1,1,1
 access_velocity_composite_nest_closure,velocity_composite.nest_closure,model_velocity_composite_nest_closure,base.group_user,1,1,1,1
+access_operation_master_user,access.operation.master.user,model_operation_master,,1,0,0,0
+

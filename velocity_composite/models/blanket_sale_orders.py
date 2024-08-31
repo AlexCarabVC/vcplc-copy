@@ -97,7 +97,10 @@ class BlanketSaleOrderLines(models.Model):
     
     def _compute_percentage_done(self):
         for record in self:
-            record.percentage_done = record.quantity_order_till_date and (record.quantity_order_till_date / record.agreed_quantity) * 100 or 0
+            if record.agreed_quantity > 0:
+                record.percentage_done = record.quantity_order_till_date and (record.quantity_order_till_date / record.agreed_quantity) * 100
+            else:
+                record.percentage_done = 0
 
     def _clip_rate(self, value):
         start = self.blanket_sale_id.start_date

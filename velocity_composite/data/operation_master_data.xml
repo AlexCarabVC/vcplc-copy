@@ -1,0 +1,77 @@
+<odoo>
+    <!-- Operations for Operation Type 1 -->
+    <record id="operation_1_a" model="operation.master">
+        <field name="name">OPERATION1-A</field>
+        <field name="description">VERIFY CORRECT MATERIAL FOR PART</field>
+        <field name="operation_type">operation1</field>
+    </record>
+    <record id="operation_1_g" model="operation.master">
+        <field name="name">OPERATION1-G</field>
+        <field name="description">VERIFY MATERIAL LIFE IS IN DATE(-18C/AMBIENT)</field>
+        <field name="operation_type">operation1</field>
+    </record>
+    <record id="operation_minlife" model="operation.master">
+        <field name="name">OPERATION-MINLIFE</field>
+        <field name="description">CHECK MINIMUM LIFE REQUIREMENTS FOR PRODUCT IN WI</field>
+        <field name="operation_type">operation1</field>
+    </record>
+    <record id="operation_1_b" model="operation.master">
+        <field name="name">OPERATION1-B</field>
+        <field name="description">LOAD INTO CUTTING PROGRAMME</field>
+        <field name="operation_type">operation1</field>
+    </record>
+    <record id="operation_1_cd" model="operation.master">
+        <field name="name">OPERATION1-CD</field>
+        <field name="description">RECORD EFFICIENCY AND LAUNCH CUT</field>
+        <field name="operation_type">operation1</field>
+    </record>
+    <record id="operation_1_e" model="operation.master">
+        <field name="name">OPERATION1-E</field>
+        <field name="description">VERIFY KIT REF OF CUT FILE MATCHES KIT REF ON JOB SHEET</field>
+        <field name="operation_type">operation1</field>
+    </record>
+
+    <!-- Operations for Operation Type 2 -->
+    <record id="operation_2_a" model="operation.master">
+        <field name="name">OPERATION2-A</field>
+        <field name="description">ARRANGE KIT IN PLY ORDER</field>
+        <field name="operation_type">operation2</field>
+    </record>
+    <record id="operation_2_b" model="operation.master">
+        <field name="name">OPERATION2-B</field>
+        <field name="description">VERIFY ALL PLIES ARE CORRECT USING PLY CHECK SHEET</field>
+        <field name="operation_type">operation2</field>
+    </record>
+    <record id="operation_2_c" model="operation.master">
+        <field name="name">OPERATION2-C</field>
+        <field name="description">VERIFY MATERIAL BATCHES ARE CORRECT</field>
+        <field name="operation_type">operation2</field>
+    </record>
+    <record id="operation_2_d" model="operation.master">
+        <field name="name">OPERATION2-D</field>
+        <field name="description">VERIFY PART NO. ON PLY MATCHES PART NO. ON JOB SHEET</field>
+        <field name="operation_type">operation2</field>
+    </record>
+
+    <!-- Operations for Operation Type 3 -->
+    <record id="operation_3_a" model="operation.master">
+        <field name="name">OPERATION3-A</field>
+        <field name="description">FINAL CHECK PLY COUNT</field>
+        <field name="operation_type">operation3</field>
+    </record>
+    <record id="operation_3_b" model="operation.master">
+        <field name="name">OPERATION3-B</field>
+        <field name="description">KIT AND PACKAGE TO CUSTOMER REQUIREMENT</field>
+        <field name="operation_type">operation3</field>
+    </record>
+    <record id="operation_3_c" model="operation.master">
+        <field name="name">OPERATION3-C</field>
+        <field name="description">ALL ROLLED &amp; FLAT BAGS TO BE HEAT SEALED</field>
+        <field name="operation_type">operation3</field>
+    </record>
+    <record id="operation_3_kit" model="operation.master">
+        <field name="name">OPERATION3-KIT</field>
+        <field name="description">REFER TO WORKING INSTRUCTION IF REQUIRED</field>
+        <field name="operation_type">operation3</field>
+    </record>
+</odoo>

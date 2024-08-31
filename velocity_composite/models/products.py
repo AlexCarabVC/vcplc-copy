@@ -66,6 +66,8 @@ class ProductTemplate(models.Model):
     vc_label_outputs = fields.Integer("Label Outputs", default=1)
     vc_delivery_hours = fields.Integer('Delivery Hours', default=120)
 
+    operation_ids = fields.Many2many('operation.master', string='Operations')
+
     @api.depends('vc_abs_length','vc_abs_width')
     def _compute_abs_area(self):
         for record in self:
