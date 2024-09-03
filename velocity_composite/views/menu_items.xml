@@ -25,6 +25,8 @@
               action="action_product_types"/>
     <menuitem name="Nests" id="menu_velocity_nests" parent="menu_velocity_operations"
               action="action_mrp_nest"/>
+    <menuitem id="menu_velocity_operation_master" name="Operation Master" parent="menu_velocity_operations" 
+            action="action_operation_master"/>
     <menuitem name="Platforms" id="menu_velocity_platform" parent="menu_velocity_configuration"
               action="action_velocity_platform"/>
     <menuitem name="Industries" id="menu_velocity_industry" parent="menu_velocity_configuration"

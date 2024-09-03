@@ -145,39 +145,32 @@
                             </div>
                         </div>
                     </div>
+
                     <table class="table table-sm" style="width:100%;border:1px solid black;margin-top:5px;font-size:13px;margin-bottom:5px;">
                         <thead>
-                            <tr>
-                                <th class="col-2 text-start">Cell</th>
-                                <th class="col-3">Operation</th>
-                                <th class="col-7">Description</th>
+                            <tr style="font-size:15px;">
+                                <th class="col-2 text-start" style="font-size:15px;">Cell</th>
+                                <th class="col-3" style="font-size:15px;">Operation</th>
+                                <th class="col-7" style="font-size:15px;">Description</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Operation 1 -->
-                            <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.operation_type == 'operation1')" t-as="op">
-                                <tr>
-                                    <td>1</td>
-                                    <td><t t-esc="op.name"/></td>
-                                    <td><t t-esc="op.description"/></td>
-                                </tr>
+                            <t t-set="counter" t-value="0"/>
+                            <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.cell in ['1', '2']).sorted(key=lambda r: r.sequence)" t-as="op">
+                                <t t-if="counter &lt; 13">
+                                    <tr style="font-size:15px;">
+                                        <td style="font-size:15px;"><t t-esc="op.cell"/></td>
+                                        <td style="font-size:15px;"><t t-esc="op.operation_id.name"/></td>
+                                        <td style="font-size:15px;"><t t-esc="op.operation_description"/></td>
+                                    </tr>
+                                    <t t-set="counter" t-value="counter + 1"/>
+                                </t>
                             </t>
-
-                            <!-- Operation 2 -->
-                            <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.operation_type == 'operation2')" t-as="op">
+                            <t t-foreach="range(counter, 13)" t-as="dummy">
                                 <tr>
-                                    <td>2</td>
-                                    <td><t t-esc="op.name"/></td>
-                                    <td><t t-esc="op.description"/></td>
-                                </tr>
-                            </t>
-
-                            <!-- Operation 3 -->
-                            <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.operation_type == 'operation3')" t-as="op">
-                                <tr>
-                                    <td>3</td>
-                                    <td><t t-esc="op.name"/></td>
-                                    <td><t t-esc="op.description"/></td>
+                                    <td style="height:18px;">&#160;</td>
+                                    <td></td>
+                                    <td></td>
                                 </tr>
                             </t>
                         </tbody>
@@ -390,17 +383,44 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-2">
-                                        <strong style="font-size:18px;">
-                                            Ply Designator.
-                                        </strong>
+                                    <div class="col-12">
+                                        <table class="table table-sm table-bordered" style="border:2px solid black;">
+                                            <thead>
+                                                <tr>
+                                                    <th class="col-2 text-start">Cell</th>
+                                                    <th class="col-3">Operation</th>
+                                                    <th class="col-7">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-set="counter" t-value="0"/>
+                                                <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.cell == '3').sorted(key=lambda r: r.sequence)" t-as="op">
+                                                    <t t-if="counter &lt; 5">
+                                                        <tr>
+                                                            <td><t t-esc="op.cell"/></td>
+                                                            <td><t t-esc="op.operation_id.name"/></td>
+                                                            <td><t t-esc="op.operation_description"/></td>
+                                                        </tr>
+                                                        <t t-set="counter" t-value="counter + 1"/>
+                                                    </t>
+                                                </t>
+                                                <t t-foreach="range(counter, 5)" t-as="dummy">
+                                                    <tr>
+                                                        <td style="height:20px;">&#160;</td>
+                                                        <td style="height:20px;">&#160;</td>
+                                                        <td style="height:20px;">&#160;</td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
                                     </div>
-                                    <div class="col-4"
-                                         style="border:1px solid black;margin-bottom:5px;padding:3px;">
-                                        <span style="font-size:16px;" t-if="part_number"
-                                              t-esc="','.join(part_number)" />
+                                </div>
+                                <div class="row" style="margin-right:5px; margin-top:20px;">
+                                    <div class="col-4 text-start" style="font-size:30px; margin-top:5px; margin-left:5px;">
+                                        <strong>Ply Designator.</strong>
                                     </div>
-                                    <div class="col-1">
+                                    <div class="col-7" style="border:1px solid black; margin-top:10px; padding:5px; margin-bottom:5px; font-size:24px;">
+                                        <span t-if="part_number" t-esc="','.join(part_number)" />
                                     </div>
                                 </div>
                             </div>

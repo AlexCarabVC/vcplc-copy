@@ -6,8 +6,18 @@ class OperationMaster(models.Model):
 
     name = fields.Char(string='Operation Name', required=True)
     description = fields.Text(string='Description')
-    operation_type = fields.Selection([
-        ('operation1', 'Operation 1'),
-        ('operation2', 'Operation 2'),
-        ('operation3', 'Operation 3'),
-    ], string='Operation Type', required=True)
+
+class ProductOperations(models.Model):
+    _name = 'product.operation'
+    _description = 'Operations linked to Product'
+    _order = 'sequence'
+
+    product_id = fields.Many2one('product.template', string='Product', required=True, ondelete='cascade')
+    sequence = fields.Integer(string='Sequence', default=10)
+    cell = fields.Selection([
+        ('1', '1'),
+        ('2', '2'),
+        ('3', '3'),
+    ], string='Cell', required=True)
+    operation_id = fields.Many2one('operation.master', string='Operation', required=True)
+    operation_description = fields.Text(related='operation_id.description', string='Description', readonly=False)

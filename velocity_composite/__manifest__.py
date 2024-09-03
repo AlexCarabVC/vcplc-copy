@@ -42,7 +42,6 @@
         'data/ir_sequence.xml',
         'data/base_automation.xml',
         'data/server_actions.xml',
-        'data/operation_master_data.xml',
         
         'security/security_groups.xml',
         'security/ir.model.access.csv',
@@ -69,6 +68,7 @@
         'views/stock_picking_type.xml',
         'views/account_move.xml',
         'views/res_company.xml',
+        'views/operation_master.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
         'wizards/views/nest_closure.xml',
