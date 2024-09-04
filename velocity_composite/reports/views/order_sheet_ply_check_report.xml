@@ -126,7 +126,7 @@
                                         <strong>Cut Side Up</strong>
                                     </div>
                                     <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
-                                        <span t-field="o.product_id.product_tmpl_id.vc_cut_side_up"/>
+                                        <span t-field="o.product_id.product_tmpl_id.vc_cut_side_up" style="font-size:14px;"/>
                                     </div>
                                 </div>
                                 <div class="row" style="margin-right:5px; margin-top:10px;">
@@ -146,34 +146,34 @@
                         </div>
                     </div>
 
-                    <table class="table table-sm" style="width:100%;border:1px solid black;margin-top:5px;font-size:13px;margin-bottom:5px;">
-                        <thead>
-                            <tr style="font-size:15px;">
-                                <th class="col-2 text-start" style="font-size:15px;">Cell</th>
-                                <th class="col-3" style="font-size:15px;">Operation</th>
-                                <th class="col-7" style="font-size:15px;">Description</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <t t-set="counter" t-value="0"/>
-                            <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.cell in ['1', '2']).sorted(key=lambda r: r.sequence)" t-as="op">
-                                <t t-if="counter &lt; 13">
-                                    <tr style="font-size:15px;">
-                                        <td style="font-size:15px;"><t t-esc="op.cell"/></td>
-                                        <td style="font-size:15px;"><t t-esc="op.operation_id.name"/></td>
-                                        <td style="font-size:15px;"><t t-esc="op.operation_description"/></td>
-                                    </tr>
-                                    <t t-set="counter" t-value="counter + 1"/>
-                                </t>
-                            </t>
-                            <t t-foreach="range(counter, 13)" t-as="dummy">
+                    <table class="table table-sm" style="width:100%;border:1px solid black;margin-top:5px;font-size:14px;margin-bottom:5px;">
+                      <thead>
+                          <tr>
+                              <th class="col-2 text-start">Cell</th>
+                              <th class="col-3">Operation</th>
+                              <th class="col-7">Description</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                        <t t-set="counter" t-value="0"/>
+                        <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.cell in ['1', '2']).sorted(key=lambda r: r.sequence)" t-as="op">
+                            <t t-if="counter &lt; 10">
                                 <tr>
-                                    <td style="height:18px;">&#160;</td>
-                                    <td></td>
-                                    <td></td>
+                                    <td><t t-esc="op.cell"/></td>
+                                    <td><t t-esc="op.operation_id.name"/></td>
+                                    <td><t t-esc="op.operation_description"/></td>
                                 </tr>
+                                <t t-set="counter" t-value="counter + 1"/>
                             </t>
-                        </tbody>
+                        </t>
+                        <t t-foreach="range(counter, 10)" t-as="dummy">
+                          <tr>
+                              <td>&#160;</td>
+                              <td>&#160;</td>
+                              <td>&#160;</td>
+                          </tr>
+                        </t>
+                      </tbody>
                     </table>
 
                     <div class="row" style="margin-right:5px; margin-top:20px;">
@@ -384,7 +384,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-12">
-                                        <table class="table table-sm table-bordered" style="border:2px solid black;">
+                                        <table class="table table-sm table-bordered" style="border:1px solid black;font-size:14px;">
                                             <thead>
                                                 <tr>
                                                     <th class="col-2 text-start">Cell</th>
@@ -395,7 +395,7 @@
                                             <tbody>
                                                 <t t-set="counter" t-value="0"/>
                                                 <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.cell == '3').sorted(key=lambda r: r.sequence)" t-as="op">
-                                                    <t t-if="counter &lt; 5">
+                                                    <t t-if="counter &lt; 3">
                                                         <tr>
                                                             <td><t t-esc="op.cell"/></td>
                                                             <td><t t-esc="op.operation_id.name"/></td>
@@ -404,22 +404,23 @@
                                                         <t t-set="counter" t-value="counter + 1"/>
                                                     </t>
                                                 </t>
-                                                <t t-foreach="range(counter, 5)" t-as="dummy">
+                                                <t t-foreach="range(counter, 3)" t-as="dummy">
                                                     <tr>
-                                                        <td style="height:20px;">&#160;</td>
-                                                        <td style="height:20px;">&#160;</td>
-                                                        <td style="height:20px;">&#160;</td>
+                                                        <td>&#160;</td>
+                                                        <td>&#160;</td>
+                                                        <td>&#160;</td>
                                                     </tr>
                                                 </t>
                                             </tbody>
                                         </table>
+
                                     </div>
                                 </div>
                                 <div class="row" style="margin-right:5px; margin-top:20px;">
                                     <div class="col-4 text-start" style="font-size:30px; margin-top:5px; margin-left:5px;">
                                         <strong>Ply Designator.</strong>
                                     </div>
-                                    <div class="col-7" style="border:1px solid black; margin-top:10px; padding:5px; margin-bottom:5px; font-size:24px;">
+                                    <div class="col-7" style="border:1px solid black; margin-top:5px; padding:5px; margin-bottom:5px; font-size:24px;">
                                         <span t-if="part_number" t-esc="','.join(part_number)" />
                                     </div>
                                 </div>
