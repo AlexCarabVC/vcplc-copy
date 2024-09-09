@@ -149,9 +149,9 @@
                     <table class="table table-sm" style="width:100%;border:1px solid black;margin-top:5px;font-size:14px;margin-bottom:5px;">
                       <thead>
                           <tr>
-                              <th class="col-2 text-start">Cell</th>
+                              <th class="col-1 text-start">Cell</th>
                               <th class="col-3">Operation</th>
-                              <th class="col-7">Description</th>
+                              <th class="col-8">Description</th>
                           </tr>
                       </thead>
                       <tbody>
@@ -354,42 +354,15 @@
                                     <div class="col-1">
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-12">
-                                        <div class="row">
-                                            <div class="col-2">
-                                                <strong style="font-size:18px;">
-                                                    Material
-                                                </strong>
-                                            </div>
-                                            <div class="col-4"
-                                                 style="border:1px solid black;margin-bottom:5px;padding:3px;">
-                                                <span style="font-size:16px;"
-                                                      t-if="o.get_default_code()"
-                                                      t-esc="o.get_default_code()" />
-                                            </div>
-                                            <div class="col-2" style="margin-left:5px;padding:3px;">
-                                                <strong style="font-size:18px;">
-                                                    Description
-                                                </strong>
-                                            </div>
-                                            <div class="col-4"
-                                                 style="border:1px solid black;margin-bottom:5px;padding:3px;">
-                                                <span style="font-size:16px;"
-                                                      t-if="o.get_purchase_description()"
-                                                      t-esc="o.get_purchase_description()" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+
                                 <div class="row">
                                     <div class="col-12">
                                         <table class="table table-sm table-bordered" style="border:1px solid black;font-size:14px;">
                                             <thead>
                                                 <tr>
-                                                    <th class="col-2 text-start">Cell</th>
+                                                    <th class="col-1 text-start">Cell</th>
                                                     <th class="col-3">Operation</th>
-                                                    <th class="col-7">Description</th>
+                                                    <th class="col-8">Description</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
