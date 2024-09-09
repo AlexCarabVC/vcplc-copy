@@ -368,7 +368,7 @@
                                             <tbody>
                                                 <t t-set="counter" t-value="0"/>
                                                 <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.cell == '3').sorted(key=lambda r: r.sequence)" t-as="op">
-                                                    <t t-if="counter &lt; 3">
+                                                    <t t-if="counter &lt; 5">
                                                         <tr>
                                                             <td><t t-esc="op.cell"/></td>
                                                             <td><t t-esc="op.operation_id.name"/></td>
@@ -377,7 +377,7 @@
                                                         <t t-set="counter" t-value="counter + 1"/>
                                                     </t>
                                                 </t>
-                                                <t t-foreach="range(counter, 3)" t-as="dummy">
+                                                <t t-foreach="range(counter, 5)" t-as="dummy">
                                                     <tr>
                                                         <td>&#160;</td>
                                                         <td>&#160;</td>
