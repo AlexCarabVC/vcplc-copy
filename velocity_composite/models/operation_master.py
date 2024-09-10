@@ -6,6 +6,7 @@ class OperationMaster(models.Model):
 
     name = fields.Char(string='Operation Name', required=True)
     description = fields.Text(string='Description')
+    active = fields.Boolean(string='Active', default=True)
 
 class ProductOperations(models.Model):
     _name = 'product.operation'

@@ -8,6 +8,7 @@
                 <group>
                     <field name="name" string="Operation Name"/>
                     <field name="description"/>
+                    <field name="active" invisible="1"/>
                 </group>
             </form>
         </field>
