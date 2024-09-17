@@ -76,10 +76,10 @@ class ProductTemplate(models.Model):
 
     @api.depends('vc_ply_ids')
     def _compute_ply_count(self):
-        ply_data = self.env['velocity_composite.ply'].sudo().read_group([('product_id', '=', self.id)], ['product_id'],
-                                                                    ['product_id'])
-        count = sum([r['product_id_count'] for r in ply_data])
         for record in self:
+            ply_data = self.env['velocity_composite.ply'].sudo().read_group([('product_id', '=', record.id)], ['product_id'],
+                                                                        ['product_id'])
+            count = sum([r['product_id_count'] for r in ply_data])
             record.vc_ply_count = count
 
     def action_ply(self):
