@@ -176,11 +176,11 @@
                       </tbody>
                     </table>
 
-                    <div class="row" style="margin-right:5px; margin-top:20px;">
+                    <div class="row" style="margin-right:5px; margin-top:5px;">
                         <div class="col-4 text-start" style="font-size:30px; margin-top:5px; margin-left:5px;">
                             <strong>Ply Designator.</strong>
                         </div>
-                        <div class="col-7" style="border:1px solid black; margin-top:10px; padding:5px; margin-bottom:5px; font-size:24px;">
+                        <div class="col-7" style="border:1px solid black; margin-top:10px; padding:5px; margin-bottom:5px; font-size:18px;">
                             <span t-if="part_number" t-esc="','.join(part_number)" />
                         </div>
                     </div>  
@@ -389,7 +389,7 @@
 
                                     </div>
                                 </div>
-                                <div class="row" style="margin-right:5px; margin-top:20px;">
+                                <div class="row" style="margin-right:5px; margin-top:5px;">
                                     <div class="col-4 text-start" style="font-size:30px; margin-top:5px; margin-left:5px;">
                                         <strong>Ply Designator.</strong>
                                     </div>
