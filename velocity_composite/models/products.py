@@ -64,6 +64,7 @@ class ProductTemplate(models.Model):
     vc_customer_part_no = fields.Char('Customer Part Number')
     vc_work_instruction = fields.Char('Work Instruction')
     vc_label_outputs = fields.Integer("Label Outputs", default=1)
+    vc_cutting_programme = fields.Char('Cutting Prog. Rev')
     vc_delivery_hours = fields.Integer('Delivery Hours', default=120)
 
     operation_ids = fields.One2many('product.operation', 'product_id', string='Operations')
