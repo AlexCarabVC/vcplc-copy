@@ -1,0 +1,42 @@
+<odoo>
+    <record id="blanket_order_form_view_inherited" model="ir.ui.view">
+        <field name="name">blanket_sale.form.inherited.velocity.composite</field>
+        <field name="model">velocity_composite.blanket_sale</field>
+        <field name="inherit_id" ref="velocity_composite.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group/field[@name='partner_id']" position="after">
+                <field name="vc_description"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="blanket_order_tree_view_inherit">
+        <field name="name">blanket_sale.tree.inherited.velocity.composite</field>
+        <field name="model">velocity_composite.blanket_sale</field>
+        <field name="inherit_id" ref="velocity_composite.blanket_order_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='partner_id']" position="after">
+                <field name="vc_description"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="blanket_order_search_view_inherit" model="ir.ui.view">
+        <field name="name">blanket_sale.search.inherited.velocity.composite</field>
+        <field name="model">velocity_composite.blanket_sale</field>
+        <field name="inherit_id" ref="velocity_composite.blanket_order_search_view"/>
+        <field name="priority" eval="15"/>
+        <field name="arch" type="xml">
+            <search string="Search Blanket Sale Order">
+                <field name="name" string="Blanket Sale Order"/>
+                <field name="partner_id" operator="child_of" string="Contact"/>
+                <field name="vc_description" string="VC Description"/>
+                <field name="customer_po" string="Customer PO"/>
+                <group expand="0" string="Group By">
+                    <filter name="partner_id" string="Contact" domain="[]" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>
