@@ -94,7 +94,7 @@
             </table>
             <div class="row">
                 <div class="col">
-                    <span t-if="minimum_ambient_life &gt; 720">Lifeless</span>
+                    <span t-if="minimum_ambient_life &gt; 2160">Lifeless</span>
                 </div>
             </div>
             <br/>
