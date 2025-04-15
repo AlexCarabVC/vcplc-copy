@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <record id="purchase_order_form_velocity" model="ir.ui.view">
-            <field name="name">purchase.order.form.velocity</field>
+        <record id="purchase_order_form_inherit_velocity_composites" model="ir.ui.view">
+            <field name="name">purchase.order.form.inherit.velocity.composites</field>
             <field name="model">purchase.order</field>
             <field name="inherit_id" ref="purchase.purchase_order_form"/>
             <field name="arch" type="xml">
                 <xpath expr="//field[@name='order_line']/tree//field[@name='date_planned']" position="after">
                     <field name="acknowledge_date" optional="hide"/>
+                    <field name="effective_date" optional="hide"/>
                 </xpath>
             </field>
         </record>

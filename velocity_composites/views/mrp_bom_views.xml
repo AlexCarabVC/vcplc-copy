@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_view_inherit_velocity_composites" model="ir.ui.view">
+        <field name="name">mrp.bom.form.view.inherit.velocity.composites</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='components']" position="after">
+                <page string="Ply">
+                    <field name="ply_ids">
+                        <tree editable="bottom">
+                            <field name='sequence' widget="handle"/>
+                            <field name="product_id" invisible="1" />
+                            <field name='name' required="1" domain="[('vc_is_ply', '=', True)]" options="{'no_create': True}"
+                            context="{'tree_view_ref': 'velocity_composites.product_template_tree_view_ply_information'}"
+                            string="Ply Name"/>
+
+                            <field name='vc_surface_area' string="Ply Area"/>
+                            <field name='vc_surface_area_uom' string="UoM"/>
+                            <field name='vc_abs_length' string="Abs Lg"/>
+                            <field name='vc_abs_length_uom' string="UoM"/>
+                            <field name='vc_abs_width' string="Abs Wd"/>
+                            <field name='vc_abs_width_uom' string="UoM"/>
+                            <field name='vc_abs_area' string="Abs Area"/>
+                            <field name='vc_abs_area_uom' string="UoM"/>
+                            <field name='vc_rolled_flag' string="Rolled/Flat"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_bom_search_view_inherit_velocity_composites" model="ir.ui.view">
+        <field name="name">mrp.bom.search.view.inherit.velocity.composites</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.view_mrp_bom_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="attributes">
+                <attribute name="string">Reference</attribute>
+            </xpath>
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="type"/>
+                <field name="company_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

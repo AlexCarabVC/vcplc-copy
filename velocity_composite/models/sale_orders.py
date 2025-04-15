@@ -62,7 +62,7 @@ class SaleOrderLines(models.Model):
     _inherit = 'sale.order.line'
 
     blanket_sale_id = fields.Many2one("velocity_composite.blanket_sale", "Blanket Sale", related="order_id.blanket_sale_id", store=True)
-    vc_line_item = fields.Integer('Line Item', compute='_compute_line_item')
+    vc_line_item = fields.Char('Line Item', compute='_compute_line_item', store=True)
 
     @api.onchange('product_uom_qty')
     def _onchange_product_uom_qty(self):
@@ -122,13 +122,15 @@ class SaleOrderLines(models.Model):
             if compute_price:
                 return super(SaleOrderLines, self)._compute_price_unit()
 
-    @api.depends('sequence', 'order_id')
+    @api.depends('sequence', 'order_id','product_id.product_tmpl_id.line_number')
     def _compute_line_item(self):
         for order in self.mapped('order_id'):
             sequence_number = 1
             for line in order.order_line:
                 if line.display_type:
                     line.vc_line_item = sequence_number
+                elif line.product_id.product_tmpl_id.line_number:
+                    line.vc_line_item = line.product_id.product_tmpl_id.line_number
                 else:
                     line.vc_line_item = sequence_number
-                    sequence_number += 1
+                sequence_number += 1

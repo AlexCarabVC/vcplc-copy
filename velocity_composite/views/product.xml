@@ -27,6 +27,13 @@
         <field name="priority" eval="9" />
         <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales']" position="inside">
+                <group>
+                    <field name="line_number"
+                           string="Line Number"
+                           help="Used to manage item line numbers on customer purchase orders."/>
+                </group>
+            </xpath>
             <field name="barcode" position="before">
                 <field name="vc_product_type_id" attrs="{'invisible': [('product_variant_count', '>', 1)]}"/>
             </field>

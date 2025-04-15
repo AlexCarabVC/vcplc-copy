@@ -31,6 +31,10 @@ class Products(models.Model):
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
     
+    line_number = fields.Char(
+        string="Line Number",
+        help="Used to manage item line numbers on customer purchase orders."
+    )    
     vc_cut_side_up = fields.Char('Cut Side Up')
     vc_product_type_id = fields.Many2one('velocity_composite.product_types', 
                                          'VC Refrigeration Type', 

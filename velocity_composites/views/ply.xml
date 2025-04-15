@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="velocity_ply_search_inherit_velocity_composites" model="ir.ui.view">
+        <field name="name">velocity.ply.search.inherit.velocity.composites</field>
+        <field name="model">velocity_composite.ply</field>
+        <field name="inherit_id" ref="velocity_composite.velocity_ply_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='archived']" position="before">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="bom_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="velocity_ply_tree_inherit_velocity_composites" model="ir.ui.view">
+        <field name="name">velocity.ply.tree.inherit.velocity.composites</field>
+        <field name="model">velocity_composite.ply</field>
+        <field name="inherit_id" ref="velocity_composite.velocity_ply_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="bom_id" string="Related BoM"/>
+            </xpath>
+        </field>
+    </record>
+
+      <record id="model_velocity_composite_migrate_bom_ply_historical_data" model="ir.actions.server">
+            <field name="name">Migrate Ply Historical Data</field>
+            <field name="model_id" ref="velocity_composite.model_velocity_composite_ply"/>
+            <field name="binding_model_id" ref="velocity_composite.model_velocity_composite_ply"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.migrate_bom_ply_historical_data()</field>
+        </record>
+</odoo>

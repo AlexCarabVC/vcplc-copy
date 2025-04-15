@@ -25,6 +25,15 @@
                                     <div style="font-size:15px;">&amp;nbsp;&amp;nbsp;<strong>Customer Order No.</strong>&amp;nbsp;&amp;nbsp;&amp;nbsp;<span t-field="o.origin"/></div>
                                 </div>
                             </div>
+
+                        </div>
+                        <div class="col-12 mt8 text-center">
+                            <span t-if="o.shipment_number_barcode" style="display:block; margin-bottom:5px;">
+                                <t t-esc="o.shipment_number_barcode"/>
+                            </span>
+                            <img t-if="o.shipment_number_barcode"
+                                 t-att-src="'/report/barcode/Code128/' + o.shipment_number_barcode"
+                                 alt="Barcode" style="display:inline-block;"/>
                         </div>
                         <div class="row">
                             <table class="table table-borderless">

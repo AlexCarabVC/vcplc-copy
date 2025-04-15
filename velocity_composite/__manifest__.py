@@ -88,7 +88,9 @@
         'reports/views/report_saleorder.xml',
         'reports/views/finished_goods_dymolabel_template.xml',
         'reports/views/finished_goods_dymolabel_report.xml',
-        'views/menu_items.xml'
+        'views/menu_items.xml',
+        'views/res_partner_views.xml',
+        'views/res_bank_views.xml'
     ],
     'application': True
 }

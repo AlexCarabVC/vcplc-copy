@@ -1,0 +1,12 @@
+<odoo>
+    <record id="velocity_view_order_form_inherited" model="ir.ui.view">
+        <field name="name">sale.order.form.inherited.velocity</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/tree/field[@name='customer_lead']" position="before">
+                <field name="delivery_date" required="0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
