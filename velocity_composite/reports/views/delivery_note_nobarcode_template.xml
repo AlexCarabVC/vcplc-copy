@@ -5,7 +5,64 @@
             <t t-foreach="docs" t-as="o">
                 <t t-call="velocity_composite.delivery_note_nobarcode">
                     <div class="page">
-                        <!-- Your table, rows, kit, customer ref, description, etc. -->
+                        <div class="row" >
+                            <div class="col-2" style="border:1px solid black;font-size:15px">
+                                <div class="row">
+                                    <div class="pl-2" style="font-size:15px;">&nbsp;&nbsp;<strong>Note </strong>&nbsp;&nbsp;&nbsp;&nbsp;<span t-esc="o.name.split('/')[-1]"/></div>
+                                </div>
+                            </div>
+                            <div class="col-1" style="border:0px solid black;width:10px;">
+                            </div>
+                            <div class="col-2 pl-2" style="border:1px solid black;font-size:15px">
+                                <div class="row">
+                                    <div style="font-size:15px;">&nbsp;&nbsp;<strong>Date</strong>&nbsp;&nbsp;&nbsp;&nbsp;<span t-esc="o.scheduled_date.date()"/></div>
+                                </div>
+                            </div>
+                            <div class="col-1" style="border:0px solid black;width:10px;">
+                            </div>
+                            <div class="col-4 pl-2" style="border:1px solid black;font-size:15px">
+                                <div class="row">
+                                    <div style="font-size:15px;">&nbsp;&nbsp;<strong>Customer Order No.</strong>&nbsp;&nbsp;&nbsp;<span t-field="o.origin"/></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <table class="table table-borderless">
+                                <thead>
+                                    <tr>
+                                        <th class="col-2 text-start">Kit</th>
+                                        <th class="col-3 text-start">Cust Ref</th>
+                                        <th class="col-3 text-start">Description</th>
+                                        <th class="col-2 text-start">Part No.</th>
+                                        <th class="col-2 text-start">Batch</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="border-bottom: 1px solid black;">
+                                  <t t-if="o.move_line_nosuggest_ids">
+                                    <t t-foreach="o.move_line_nosuggest_ids" t-as="line">
+                                        <tr>
+                                            <td><t t-if="line.product_id.default_code" t-esc="line.product_id.default_code"/></td>
+                                            <td><t t-if="line.product_id.description_sale" t-esc="line.product_id.description_sale"/></td>
+                                            <td><t t-esc="line.product_id.name"/></td>
+                                            <td><t t-if="line.product_id.vc_customer_part_no" t-esc="line.product_id.vc_customer_part_no"/></td>
+                                            <td><t t-if="line.lot_id" t-esc="line.lot_id.name"/></td>
+                                        </tr>
+                                    </t>
+                                  </t>
+                                  <t t-else="">
+                                    <t t-foreach="o.move_ids_without_package" t-as="line">
+                                        <tr>
+                                            <td><t t-if="line.product_id.default_code" t-esc="line.product_id.default_code"/></td>
+                                            <td><t t-if="line.product_id.description_sale" t-esc="line.product_id.description_sale"/></td>
+                                            <td><t t-esc="line.product_id.name"/></td>
+                                            <td><t t-if="line.product_id.vc_customer_part_no" t-esc="line.product_id.vc_customer_part_no"/></td>
+                                            <td><t t-if="line.lot_ids" t-esc="line.lot_ids[1].name"/></td>
+                                        </tr>
+                                    </t>
+                                  </t>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </t>
             </t>
