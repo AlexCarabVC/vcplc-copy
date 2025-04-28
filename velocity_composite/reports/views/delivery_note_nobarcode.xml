@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="delivery_note_nobarcode">
+        <!-- Your original delivery note layout, no barcode -->
+    </template>
+
+    <template id="delivery_summary_nobarcode">
+        <!-- Your original delivery summary layout, no barcode -->
+    </template>
+</odoo>
