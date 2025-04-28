@@ -1,10 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="delivery_note_nobarcode">
-        <!-- Your original delivery note layout, no barcode -->
+        <div class="header">
+            <div class="row" style="report_header_style">
+                <div class="col-7 text-right" style="font-size:23px;"><h3>CERTIFICATE OF CONFORMITY / DELIVERY NOTE</h3>
+                    <div t-if="report_type == 'pdf'" style="font-size:15px;">
+                      Page:  <span class="page"/>  of  <span class="topage"/>
+                    </div>
+                    <br/>
+                    <div class="text-right" style="font-size:15px;"><strong>Deliver to:</strong></div>
+                    <div style="font-size:17px;">
+                        <span t-field="docs.partner_id.name"/><br/>
+                        <t t-if="docs.partner_id.street"><span t-field="docs.partner_id.street"/><br/></t>
+                        <t t-if="docs.partner_id.street2"><span t-field="docs.partner_id.street2"/><br/></t>
+                        <t t-if="docs.partner_id.city"><span t-field="docs.partner_id.city"/>&amp;nbsp;</t>
+                        <t t-if="docs.partner_id.state_id"><span t-field="docs.partner_id.state_id.name"/>&amp;nbsp;</t>
+                        <t t-if="docs.partner_id.zip"><span t-field="docs.partner_id.zip"/></t><br/>
+                        <t t-if="docs.partner_id.country_id"><span t-field="docs.partner_id.country_id.name"/></t>
+                    </div>                    
+                </div>
+                <div class="col-2">
+                    <img t-if="docs.company_id and docs.company_id.logo" t-att-src="image_data_uri(docs.company_id.logo)" alt="Logo" style="max-height:220px; max-width:180px;"/>
+                </div>
+                <div class="col-3">
+                    <span t-field="docs.company_id.name"/><br/>
+                    <t t-if="docs.company_id.street"><span t-field="docs.company_id.street"/><br/></t>
+                    <t t-if="docs.company_id.street2"><span t-field="docs.company_id.street2"/><br/></t>
+                    <t t-if="docs.company_id.city"><span t-field="docs.company_id.city"/>&amp;nbsp;</t>
+                    <t t-if="docs.company_id.state_id"><span t-field="docs.company_id.state_id.name"/>&amp;nbsp;</t>
+                    <t t-if="docs.company_id.zip"><span t-field="docs.company_id.zip"/></t><br/>
+                    <t t-if="docs.company_id.country_id"><span t-field="docs.company_id.country_id.name"/></t>
+                </div>
+            </div>
+        </div>
+
+        <div class="article o_report_layout_standard">
+            <t t-out="0"/>
+        </div>
+
+        <div class="footer o_standard_footer">
+            <div class="row">
+                <div class="col-10" style="width:83%;border:1px solid black;">
+                    <div>
+                        <div style="padding-left:5px">
+                            <span>We certify that the whole consignment listed above has been inspected, tested and unless otherwise stated, conforms to the appropriate agreed specifications of the contract order and any associated supply level agreement.</span>
+                        </div>
+                        <div class="pt-3" style="padding-left:5px">
+                            <span>Velocity Composites is a AS 9100 Revision D &amp; BS EN ISO 9001:2015 registered company, certificate number 25820.</span>
+                        </div>
+                        <div class="pt-3" style="padding-left:5px">
+                            <span>Released in accordance with ATP approval number: VC0012023</span>
+                        </div>
+                        <div class="row pt-5" style="padding-left:5px">
+                            <div class="col-4"><span>Signed __________________________________ </span></div>
+                            <div class="col-4"><span>Received By _____________________________</span></div>
+                            <div class="col-4"><span>Print Name ______________________________</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="width:15%;border:1px solid black;margin-left:22px">
+                <div>
+                    <div class="row">
+                        <div class="text-center">
+                            <span>Inspected</span><br/><span>By</span>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left:48px;margin-top:27px;">
+                        <div style="height:80px;width:80px;border: 1px black solid;"> </div>
+                    </div>
+                </div>
+                </div>
+            </div><br/><br/>
+            <div class="row text-center">
+                <div class="text-center">REGISTERED OFFICE: AMS Technology Park, Billington Road, Burnley BB11 5UB REGISTERED IN ENGLAND No. 6389233</div>
+            </div>
+        </div>
     </template>
 
     <template id="delivery_summary_nobarcode">
-        <!-- Your original delivery summary layout, no barcode -->
+        <div class="header">
+            <div class="row" style="report_header_style">
+                <div class="col-7 text-right" style="font-size:23px;"><h3>DELIVERY SUMMARY</h3>
+                    <div t-if="report_type == 'pdf'" style="font-size:15px;">
+                      Page:  <span class="page"/>  of  <span class="topage"/>
+                    </div>
+                    <br/>
+                    <div class="text-right" style="font-size:15px;"><strong>Deliver to:</strong></div>
+                    <div style="font-size:17px;">
+                        <span t-field="docs.partner_id.name"/><br/>
+                        <t t-if="docs.partner_id.street"><span t-field="docs.partner_id.street"/><br/></t>
+                        <t t-if="docs.partner_id.street2"><span t-field="docs.partner_id.street2"/><br/></t>
+                        <t t-if="docs.partner_id.city"><span t-field="docs.partner_id.city"/>&amp;nbsp;</t>
+                        <t t-if="docs.partner_id.state_id"><span t-field="docs.partner_id.state_id.name"/>&amp;nbsp;</t>
+                        <t t-if="docs.partner_id.zip"><span t-field="docs.partner_id.zip"/></t><br/>
+                        <t t-if="docs.partner_id.country_id"><span t-field="docs.partner_id.country_id.name"/></t>
+                    </div>                    
+                </div>
+                <div class="col-2">
+                    <img t-if="docs.company_id and docs.company_id.logo" t-att-src="image_data_uri(docs.company_id.logo)" alt="Logo" style="max-height:220px; max-width:180px;"/>
+                </div>
+                <div class="col-3">
+                    <span t-field="docs.company_id.name"/><br/>
+                    <t t-if="docs.company_id.street"><span t-field="docs.company_id.street"/><br/></t>
+                    <t t-if="docs.company_id.street2"><span t-field="docs.company_id.street2"/><br/></t>
+                    <t t-if="docs.company_id.city"><span t-field="docs.company_id.city"/>&amp;nbsp;</t>
+                    <t t-if="docs.company_id.state_id"><span t-field="docs.company_id.state_id.name"/>&amp;nbsp;</t>
+                    <t t-if="docs.company_id.zip"><span t-field="docs.company_id.zip"/></t><br/>
+                    <t t-if="docs.company_id.country_id"><span t-field="docs.partner_id.country_id.name"/></t>
+                </div>
+            </div>
+        </div>
+
+        <div class="article o_report_layout_standard">
+            <t t-out="0"/>
+        </div>
+
+        <div class="footer o_standard_footer">
+            <div class="text-center">REGISTERED OFFICE: AMS Technology Park, Billington Road, Burnley BB11 5UB REGISTERED IN ENGLAND No. 6389233</div>
+        </div>
     </template>
 </odoo>
+
