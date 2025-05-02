@@ -79,6 +79,9 @@
         'reports/views/report_kit_passport.xml',
         'reports/views/report_mo_kit_passport.xml',
         'reports/views/delivery_note.xml',
+        'reports/views/delivery_note_nobarcode.xml',            # 👈 New
+        'reports/views/delivery_note_nobarcode_template.xml',    # 👈 New
+        'reports/views/delivery_note_nobarcode_report.xml',
         'reports/views/delivery_note_template.xml',
         'reports/views/delivery_note_report.xml',
         'reports/views/delivery_summary_template.xml',
@@ -88,7 +91,9 @@
         'reports/views/report_saleorder.xml',
         'reports/views/finished_goods_dymolabel_template.xml',
         'reports/views/finished_goods_dymolabel_report.xml',
-        'views/menu_items.xml'
+        'views/menu_items.xml',
+        'views/res_partner_views.xml',
+        'views/res_bank_views.xml'
     ],
     'application': True
 }

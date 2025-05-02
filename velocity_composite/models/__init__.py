@@ -24,3 +24,5 @@ from . import stock_picking_type
 from . import res_company
 from . import Accounts
 from . import operation_master
+from . import res_partner
+from . import res_bank

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_tree_view_ply_information" model="ir.ui.view">
+        <field name="name">product.template.product.tree.velocity_composite.ply</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <tree string="Product" multi_edit="1" sample="1">
+                <field name="name" string="Product Name"/>
+                <field name="product_variant_count" invisible="1"/>
+                <field name="priority" widget="priority" optional="show" nolabel="1"/>
+                <field name="default_code" optional="show"/>
+                <field name="description_sale" optional="show"/>
+                <field name="vc_projectcode" optional="show"/>
+                <field name="barcode" optional="hide" attrs="{'readonly': [('product_variant_count', '>', 1)]}"/>
+                <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"
+                       optional="hide"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="detailed_type" optional="hide" readonly="1"/>
+                <field name="uom_id" readonly="1" optional="show" groups="uom.group_uom"/>
+                <field name="create_uid" optional="show"/>
+            </tree>
+        </field>
+    </record>
+    <record id="product_template_search_view_ply_information" model="ir.ui.view">
+        <field name="name">product.template.product.search.velocity_composite.ply</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="default_code"/>
+                <field name="description_sale"/>
+                <field name="vc_projectcode"/>
+                <field name="uom_id"/>
+                <field name="create_uid"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

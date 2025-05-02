@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_form_inherit_vc" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.vc</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <label for='velocity_supplier_code' />
+                 <div class="o_row">
+                    <field name="velocity_supplier_code"
+                    string="Velocity Supplier Code"
+                    help="Unique supplier code issued by the customer to Velocity"
+                    attrs="{'readonly': [('parent_id', '!=', False)]}"/>
+                 </div>
+            </xpath>
+
+         </field>
+    </record>
+    <record id="view_partner_property_form_inherit_sort_code" model="ir.ui.view">
+        <field name="name">res.partner.property.form.inherit.sort.code</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='accounting']//field[@name='bank_ids']/tree/field[@name='acc_number']" position="after">
+                <field name="sort_code"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

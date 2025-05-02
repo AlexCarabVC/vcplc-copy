@@ -35,6 +35,8 @@ class Ply(models.Model):
             record.vc_abs_length_uom = record.name.vc_abs_length_uom
             record.vc_abs_width_uom = record.name.vc_abs_width_uom
             record.vc_surface_area_uom = record.name.vc_surface_area_uom
+            record.vc_abs_area_uom = record.name.vc_abs_area_uom
+
 
     @api.depends('vc_abs_length','vc_abs_width')
     def _compute_abs_area(self):
@@ -49,3 +51,5 @@ class Ply(models.Model):
             record.vc_abs_length_uom = record.name.vc_abs_length_uom
             record.vc_abs_width_uom = record.name.vc_abs_width_uom
             record.vc_surface_area_uom = record.name.vc_surface_area_uom
+            record.vc_abs_area_uom = record.name.vc_abs_area_uom
+

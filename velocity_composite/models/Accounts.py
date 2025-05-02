@@ -16,7 +16,7 @@ class AccountMove(models.Model):
 class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
-    vc_line_item = fields.Integer(string='Line Item')
+    vc_line_item = fields.Char('Line Item', store=True)
 
     def _get_last_step_stock_moves(self):
         stock_moves = self.env['stock.move']

@@ -2,9 +2,9 @@
     <record id="blanket_order_form_view_inherited" model="ir.ui.view">
         <field name="name">blanket_sale.form.inherited.velocity.composite</field>
         <field name="model">velocity_composite.blanket_sale</field>
-        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="inherit_id" ref="velocity_composite.blanket_order_form_view"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='partner_id']" position="after">
+            <xpath expr="//form/sheet/group/group/field[@name='partner_id']" position="after">
                 <field name="vc_description"/>
             </xpath>
         </field>
@@ -27,7 +27,7 @@
         <field name="inherit_id" ref="velocity_composite.blanket_order_search_view"/>
         <field name="priority" eval="15"/>
         <field name="arch" type="xml">
-            <search string="Search Blanket Sale Order">
+            <xpath expr="//search/filter[@name='archived']" position="after">
                 <field name="name" string="Blanket Sale Order"/>
                 <field name="partner_id" operator="child_of" string="Contact"/>
                 <field name="vc_description" string="VC Description"/>
@@ -35,8 +35,7 @@
                 <group expand="0" string="Group By">
                     <filter name="partner_id" string="Contact" domain="[]" context="{'group_by': 'partner_id'}"/>
                 </group>
-            </search>
+            </xpath>
         </field>
     </record>
-
 </odoo>

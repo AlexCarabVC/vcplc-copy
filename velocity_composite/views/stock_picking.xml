@@ -1,4 +1,16 @@
 <odoo>
+      <!-- Server Action for ASN Manifest -->
+      <record id="action_create_asn_manifest" model="ir.actions.server">
+        <field name="name">Create ASN Manifest</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+        if records:
+            action = records.action_create_asn_manifest()
+        </field>
+    </record>
     <record model="ir.actions.act_window" id="action_stock_picking_nest">
       <field name="name">Transfers</field>
       <field name="res_model">stock.picking</field>

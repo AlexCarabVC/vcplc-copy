@@ -10,7 +10,9 @@
                     <field name="vc_revision" />
                 </xpath>
                 <xpath expr="//field[@name='order_line']/tree/field[@name='sequence']" position="after">
-                    <field name="vc_line_item" />
+                    <field name="vc_line_item"
+                    string="Line Item" 
+                    help="This field is automatically populated from the product's Line Number if available."/>
                 </xpath>
             </field>
         </record>
