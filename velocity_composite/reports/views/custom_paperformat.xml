@@ -1,7 +1,8 @@
 <odoo>
+  <!--
   <record id="paperformat_40_label_uk" model="report.paperformat">
     <field name="name">40 Label UK</field>
-    <field name="format" eval="False"/> <!-- ✅ This must come before dimensions -->
+    <field name="format" eval="False"/>
     <field name="default" eval="False"/>
     <field name="orientation">Portrait</field>
     <field name="page_width">210</field>
@@ -14,4 +15,5 @@
     <field name="header_spacing">0</field>
     <field name="dpi">90</field>
   </record>
+  -->
 </odoo>
