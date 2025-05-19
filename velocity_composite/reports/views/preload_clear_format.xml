@@ -5,9 +5,9 @@
       <field name="model_id" ref="base.model_report_paperformat"/>
       <field name="state">code</field>
       <field name="code">
-        record = env['report.paperformat'].search([('name', '=', '40 Label UK')])
-        if record:
-            record.write({'format': False})
+record = env['report.paperformat'].search([('name', '=', '40 Label UK')])
+if record:
+    record.write({'format': False})
       </field>
     </record>
   </data>
