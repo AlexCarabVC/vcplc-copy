@@ -1,0 +1,14 @@
+<odoo>
+  <data noupdate="0">
+    <record id="clear_paperformat_format" model="ir.actions.server">
+      <field name="name">Clear Format on 40 Label UK</field>
+      <field name="model_id" ref="base.model_report_paperformat"/>
+      <field name="state">code</field>
+      <field name="code">
+        record = env['report.paperformat'].search([('name', '=', '40 Label UK')])
+        if record:
+            record.write({'format': False})
+      </field>
+    </record>
+  </data>
+</odoo>
