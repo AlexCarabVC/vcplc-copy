@@ -91,10 +91,10 @@
         'reports/views/report_saleorder.xml',
         'reports/views/finished_goods_dymolabel_template.xml',
         'reports/views/finished_goods_dymolabel_report.xml',
-        'reports/views/custom_paperformat.xml',
+        #'reports/views/custom_paperformat.xml',
         'reports/views/report_40_label_uk.xml',
         'reports/views/report_40_label_uk_action.xml',
-        'reports/views/label_block_template.xml',
+        #'reports/views/label_block_template.xml',
         'views/menu_items.xml',
         'views/res_partner_views.xml',
         'views/res_bank_views.xml'
