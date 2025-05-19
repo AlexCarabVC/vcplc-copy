@@ -91,7 +91,7 @@
         'reports/views/preload_clear_format.xml',
 
         # 👇 This is the one that previously caused the ParseError
-        'reports/views/custom_paperformat.xml',
+        #'reports/views/custom_paperformat.xml',
 
         'reports/views/report_40_label_uk.xml',
         'reports/views/report_40_label_uk_action.xml',
