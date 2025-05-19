@@ -95,7 +95,7 @@
 
         'reports/views/report_40_label_uk.xml',
         'reports/views/report_40_label_uk_action.xml',
-        'reports/views/label_block_template.xml',
+        #'reports/views/label_block_template.xml',
         'views/menu_items.xml',
         'views/res_partner_views.xml',
         'views/res_bank_views.xml'
