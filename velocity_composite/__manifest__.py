@@ -11,13 +11,9 @@
     'author': "Akarigo",
     'website': "https://www.Akarigo.com",
 
-    # Categories can be used to filter modules in modules listing
-    # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
-    # for the full list
     'category': 'Customizations/Studio',
     'version': '0.1',
 
-    # any module necessary for this one to work correctly
     'depends': ['base', 
                 'base_automation',
                 'mrp', 
@@ -36,7 +32,6 @@
                 'product_expiry',
                 'quality'],
 
-    # always loaded
     'data': [
         'data/mail_template.xml',
         'data/ir_sequence.xml',
@@ -79,8 +74,8 @@
         'reports/views/report_kit_passport.xml',
         'reports/views/report_mo_kit_passport.xml',
         'reports/views/delivery_note.xml',
-        'reports/views/delivery_note_nobarcode.xml',            # 👈 New
-        'reports/views/delivery_note_nobarcode_template.xml',    # 👈 New
+        'reports/views/delivery_note_nobarcode.xml',
+        'reports/views/delivery_note_nobarcode_template.xml',
         'reports/views/delivery_note_nobarcode_report.xml',
         'reports/views/delivery_note_template.xml',
         'reports/views/delivery_note_report.xml',
@@ -91,7 +86,13 @@
         'reports/views/report_saleorder.xml',
         'reports/views/finished_goods_dymolabel_template.xml',
         'reports/views/finished_goods_dymolabel_report.xml',
+
+        # ✅ Inserted preload script to clear 'format'
+        'reports/views/preload_clear_format.xml',
+
+        # 👇 This is the one that previously caused the ParseError
         'reports/views/custom_paperformat.xml',
+
         'reports/views/report_40_label_uk.xml',
         'reports/views/report_40_label_uk_action.xml',
         'reports/views/label_block_template.xml',
@@ -99,5 +100,6 @@
         'views/res_partner_views.xml',
         'views/res_bank_views.xml'
     ],
+
     'application': True
 }
