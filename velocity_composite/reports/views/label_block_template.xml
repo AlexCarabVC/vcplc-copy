@@ -1,0 +1,14 @@
+<odoo>
+  <template id="label_block_template">
+    <div style="float: left; width: 45.7mm; height: 25.4mm; overflow: hidden; box-sizing: border-box; padding: 0; margin: 0;">
+      <div style="padding: 2mm; font-size: 9pt; line-height: 1.2;">
+        <strong>Product:</strong><br/>
+        <t t-esc="lot.product_id.display_name"/><br/>
+        <strong>Lot/Serial:</strong><br/>
+        <t t-esc="lot.name"/><br/>
+        <strong>Expires:</strong><br/>
+        <span t-field="lot.expiration_date" t-options="{'format': '%%d/%%m/%%Y'}"/>
+      </div>
+    </div>
+  </template>
+</odoo>
