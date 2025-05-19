@@ -1,6 +1,7 @@
 <odoo>
   <record id="paperformat_40_label_uk" model="report.paperformat">
     <field name="name">40 Label UK</field>
+    <field name="format" eval="False"/> <!-- 👈 Force-disable format -->
     <field name="default" eval="False"/>
     <field name="orientation">Portrait</field>
     <field name="page_height">297</field>
