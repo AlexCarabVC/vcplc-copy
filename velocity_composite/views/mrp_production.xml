@@ -10,6 +10,9 @@
             <xpath expr="//group[@name='group_extra_info']//field[@name='company_id']" position="after">
                 <field name="vc_label_outputs" />
             </xpath>
+            <xpath expr="//group[@name='group_extra_info']//field[@name='vc_label_outputs']" position="after">
+                <field name="vc_pnumber" string="P/Number"/>
+            </xpath>
         </field>
     </record>
 
