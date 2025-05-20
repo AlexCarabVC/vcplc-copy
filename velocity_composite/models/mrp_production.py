@@ -4,7 +4,8 @@ from odoo.exceptions import ValidationError
 
 class MRPProduction(models.Model):
     _inherit = 'mrp.production'
-    
+
+    vc_pnumber = fields.Char("P/Number")
     vc_nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest", copy=False)
     vc_total_production_time = fields.Float("Total Production Time(Hrs)", copy=False)
     vc_label_outputs = fields.Integer("Label Outputs", compute="_compute_label_outputs", store=True, readonly=False)
