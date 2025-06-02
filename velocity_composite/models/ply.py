@@ -18,13 +18,17 @@ class Ply(models.Model):
     vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area',digits=(15, 5))
     vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
     vc_rolled_flag = fields.Selection([('F', 'F'),
+                                       ('F1', 'F1'),
+                                       ('F2', 'F2'),
+                                       ('F3', 'F3'),
                                        ('R', 'R'),
                                        ('R1', 'R1'),
                                        ('R2', 'R2'),
                                        ('R3', 'R3'),
                                        ('R4', 'R4'),
                                        ('R5', 'R5'),
-                                       ('R6', 'R6')], string="Rolled/Flat")
+                                       ('R6', 'R6'),
+                                       ('TP1', 'TP1')], string="Rolled/Flat")
 
     @api.onchange('name')
     def onchange_product(self):
@@ -52,4 +56,3 @@ class Ply(models.Model):
             record.vc_abs_width_uom = record.name.vc_abs_width_uom
             record.vc_surface_area_uom = record.name.vc_surface_area_uom
             record.vc_abs_area_uom = record.name.vc_abs_area_uom
-
