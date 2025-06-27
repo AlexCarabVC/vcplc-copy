@@ -14,6 +14,7 @@
                 <field name="vc_actual_life" invisible="1"/>
                 <field name="vc_thaw_time" attrs="{'invisible':[('vc_show_life','=',False)]}"/>
                 <field name="vc_quality_alert_id" groups="quality.group_quality_user" domain="[('stage_id.done','=',False)]"/>
+                <field name="x_cert_of_conformity_ref"/>
             </xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="components" string="Components" attrs="{'invisible':[('vc_components','=',False)]}">

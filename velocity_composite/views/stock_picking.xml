@@ -1,21 +1,48 @@
 <odoo>
-      <!-- Server Action for ASN Manifest -->
-      <record id="action_create_asn_manifest" model="ir.actions.server">
+    <!-- Server Action for ASN Manifest -->
+    <record id="action_create_asn_manifest" model="ir.actions.server">
         <field name="name">Create ASN Manifest</field>
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="binding_model_id" ref="stock.model_stock_picking"/>
         <field name="binding_view_types">list,form</field>
         <field name="state">code</field>
         <field name="code">
-        if records:
-            action = records.action_create_asn_manifest()
+            if records:
+                action = records.action_create_asn_manifest()
         </field>
     </record>
+
+    <!-- Custom Action for Nest-linked Transfers -->
     <record model="ir.actions.act_window" id="action_stock_picking_nest">
-      <field name="name">Transfers</field>
-      <field name="res_model">stock.picking</field>
-      <field name="view_mode">tree,form</field>
-      <field name="domain">[('vc_nest_id','=',active_id)]</field>
-      <field name="context">{'default_vc_nest_id': active_id}</field>
+        <field name="name">Transfers</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('vc_nest_id','=',active_id)]</field>
+        <field name="context">{'default_vc_nest_id': active_id}</field>
+    </record>
+
+    <!-- Delivery Order Form View Extension -->
+    <record id="stock_picking_form_view_inherit_vc_departure_time" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.vc.departure_time</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- Stack fields vertically under Scheduled Date -->
+            <xpath expr="//group[.//field[@name='scheduled_date']]" position="after">
+                <group col="1">
+                    <field name="vc_departure_time"/>
+                    <field name="x_cert_of_conformity_ref"/>
+                </group>
+            </xpath>
+
+            <!-- Add QAD839 Report Button in Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_generate_qad839_pdf"
+                        string="Generate QAD839 PDF"
+                        type="object"
+                        class="oe_highlight"/>
+            </xpath>
+        </field>
     </record>
 </odoo>
+

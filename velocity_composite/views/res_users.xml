@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_users_form_inherit_vc" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.vc.inspector_stamp</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='signature']" position="after">
+                <label for="vc_inspector_stamp"/>
+                <field name="vc_inspector_stamp"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
