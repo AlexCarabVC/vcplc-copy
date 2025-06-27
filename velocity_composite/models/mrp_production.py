@@ -14,21 +14,21 @@ class MRPProduction(models.Model):
     def _compute_label_outputs(self):
         for order in self:
             order.vc_label_outputs = order.product_id.vc_label_outputs or 1
-    
+
     def _post_inventory(self, cancel_backorder=False):
         res = super()._post_inventory()
         for mo in self:
             if mo.lot_producing_id and mo.product_id.vc_product_type_id.product_life:
                 lots = mo.move_raw_ids.mapped('lot_ids')
                 data_to_update = {}
-                
+
                 for lot in lots:
                     last_move = self.env['stock.move.line'].sudo().search([
-                                                                ('lot_id','=', lot.id),
-                                                                ('state','=', 'done'),
-                                                                ('picking_id','!=',False),
-                                                                ('location_id.vc_is_freezer','=',True)
-                                                                ], limit = 1, order='id desc')
+                        ('lot_id', '=', lot.id),
+                        ('state', '=', 'done'),
+                        ('picking_id', '!=', False),
+                        ('location_id.vc_is_freezer', '=', True)
+                    ], limit=1, order='id desc')
                     total_hours = 0
                     if last_move.location_id.vc_is_freezer:
                         if not mo.vc_total_production_time and not total_hours:
@@ -38,23 +38,23 @@ class MRPProduction(models.Model):
                             sec = delta.total_seconds()
                             total_hours = sec / (60 * 60)
                         else:
-                            total_hours = mo.vc_total_production_time   
-                        
+                            total_hours = mo.vc_total_production_time
+
                     self.env['velocity_composite.lot_tracker'].sudo().create({
-                                                        'actual_life': lot.vc_actual_life_hrs,
-                                                        'production_id': mo.id,
-                                                        'expiration_date': lot.expiration_date,
-                                                        'component_lot_id': lot.id,
-                                                        'remaining_life': lot.vc_remaining_life_hrs - total_hours,
-                                                        'lot_id': mo.lot_producing_id.id
-                                                    })
+                        'actual_life': lot.vc_actual_life_hrs,
+                        'production_id': mo.id,
+                        'expiration_date': lot.expiration_date,
+                        'component_lot_id': lot.id,
+                        'remaining_life': lot.vc_remaining_life_hrs - total_hours,
+                        'lot_id': mo.lot_producing_id.id
+                    })
                     if ('expiration_date' not in data_to_update.keys()) or (lot.expiration_date < data_to_update.get('expiration_date')):
                         data_to_update['expiration_date'] = lot.expiration_date
                     if ('remaining_life' not in data_to_update.keys()) or ((lot.vc_remaining_life - (total_hours * 60)) < data_to_update.get('remaining_life')):
                         data_to_update['remaining_life'] = (lot.vc_remaining_life - (total_hours * 60))
                     if ('actual_life' not in data_to_update.keys()) or ((lot.vc_actual_life) < data_to_update.get('actual_life')):
                         data_to_update['actual_life'] = lot.vc_actual_life
-                
+
                 # Update Final Serial
                 mo.lot_producing_id.vc_actual_life = data_to_update.get('actual_life')
                 mo.lot_producing_id.vc_remaining_life = data_to_update.get('remaining_life')
@@ -64,22 +64,22 @@ class MRPProduction(models.Model):
     def get_ply_ref(self):
         self.ensure_one()
         ply_list = self.product_id.vc_ply_ids
-        
+
         ply_ref = []
         part_number = []
         ply_ids = []
         if ply_list:
             for ply in ply_list:
                 new_list = ply.name.default_code.split('_')
-                if new_list and len(new_list) >=1:
+                if new_list and len(new_list) >= 1:
                     ply_ref.append(new_list[0][:3])
                 if new_list and len(new_list) >= 2:
                     part_number.append(new_list[1])
                 if new_list and len(new_list) >= 3:
-                    ply_ids.append((ply.vc_rolled_flag,new_list[2]))
-        ply_ref = set(list(filter(None,ply_ref)))
-        part_number = set(list(filter(None,part_number)))
-        ply_ids = list(filter(None,ply_ids))
+                    ply_ids.append((ply.vc_rolled_flag, new_list[2]))
+        ply_ref = set(list(filter(None, ply_ref)))
+        part_number = set(list(filter(None, part_number)))
+        ply_ids = list(filter(None, ply_ids))
 
         return {
             'ply_ref': ply_ref,
@@ -120,11 +120,49 @@ class MRPProduction(models.Model):
             "type": "ir.actions.act_window",
             "res_model": "velocity_composite.nest_closure",
             "context": {
-                        "default_nest_id": list(nest)[0],
-                        "default_production_ids": self.ids
-                        },
+                "default_nest_id": list(nest)[0],
+                "default_production_ids": self.ids
+            },
             "name": _("Nest Closure"),
             'view_mode': 'form',
             'target': 'new'
         }
         return result
+
+    # Added stored computed field to make components_availability searchable/sortable
+    components_availability_searchable = fields.Selection(
+        selection=[
+            ('assigned', 'Available'),
+            ('waiting', 'Waiting'),
+            ('partially_available', 'Partially Available'),
+            ('not_available', 'Not Available'),
+        ],
+        string='Components Availability (Searchable)',
+        compute='_compute_components_availability_searchable',
+        store=True
+    )
+
+    @api.depends('move_raw_ids.state', 'move_raw_ids.reserved_availability', 'move_raw_ids.product_uom_qty')
+    def _compute_components_availability_searchable(self):
+        valid_values = ['assigned', 'waiting', 'partially_available', 'not_available']
+        for production in self:
+            key = production.components_availability
+            # Defensive coding: default to 'not_available' if unexpected value is found
+            if key not in valid_values:
+                key = 'not_available'
+            production.components_availability_searchable = key
+
+    def button_mark_done(self):
+        # Call the standard close routine first
+        res = super().button_mark_done()
+
+        for production in self:
+            lot = production.lot_producing_id
+            if lot:
+                # Update P/Number if present
+                if production.vc_pnumber:
+                    lot.vc_pnumber = production.vc_pnumber
+                # Update Inspector Stamp from current user
+                if self.env.user.vc_inspector_stamp:
+                    lot.vc_inspector_stamp = self.env.user.vc_inspector_stamp
+        return res

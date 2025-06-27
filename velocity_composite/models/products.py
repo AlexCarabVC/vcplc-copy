@@ -5,7 +5,7 @@ class Products(models.Model):
     _inherit = 'product.product'
     
     vc_product_type_id = fields.Many2one('velocity_composite.product_types', 'VC Refrigeration Type', tracking=True)
-
+    
     def action_ply(self):
         self.ensure_one()
         return {
@@ -44,6 +44,8 @@ class ProductTemplate(models.Model):
     vc_projectcode = fields.Many2one('project.project','Project Code')
     vc_customer = fields.Many2one('res.partner','Customer')
     vc_platform = fields.Many2one('velocity_composite.platform','Platform')
+    vc_kit_stage = fields.Char(string='Kit Stage', tracking=True)
+    material_specification = fields.Text(string="Material Specification")
 
     vc_roll_width = fields.Float("Roll Width")
     vc_width_uom = fields.Many2one("uom.uom","Width UoM")
