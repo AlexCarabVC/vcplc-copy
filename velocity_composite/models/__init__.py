@@ -26,3 +26,4 @@ from . import Accounts
 from . import operation_master
 from . import res_partner
 from . import res_bank
+from . import res_users

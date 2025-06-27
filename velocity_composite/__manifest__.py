@@ -67,6 +67,7 @@
         'views/blanket_orders.xml',
         'views/stock_picking_type.xml',
         'views/account_move.xml',
+        'views/res_users.xml',
         'views/res_company.xml',
         'views/operation_master.xml',
         
