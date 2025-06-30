@@ -40,7 +40,8 @@
                 <button name="action_generate_qad839_pdf"
                         string="Generate QAD839 PDF"
                         type="object"
-                        class="oe_highlight"/>
+                        class="oe_highlight"
+                        attrs="{'invisible': [('picking_type_code', '!=', 'outgoing')]}"/>
             </xpath>
         </field>
     </record>
