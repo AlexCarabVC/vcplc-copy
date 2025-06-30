@@ -816,7 +816,7 @@ class StockBatchPicking(models.Model):
         _logger.info(">>>>>> PDF generated with length: %s bytes", len(pdf_content))
     
         attachment = self.env['ir.attachment'].create({
-            'name': 'QAD839.pdf',
+            'name': f"QAD - {picking.name}.pdf",
             'type': 'binary',
             'datas': base64.b64encode(pdf_content),
             'mimetype': 'application/pdf',
