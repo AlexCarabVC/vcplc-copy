@@ -239,7 +239,7 @@ class StockBatchPicking(models.Model):
                                 lot.expiration_date.strftime("%d/%m/%Y") if isinstance(lot.expiration_date, datetime) else None)
                             remaining_hrs = lot.vc_current_remaining_life_hrs or 0
                             departure_dt = datetime.strptime(picking.vc_departure_time.strftime("%d/%m/%Y"), "%d/%m/%Y")
-                            expiry_dt = departure_dt + timedelta(hours=remaining_hrs)
+                            expiry_dt = picking.vc_departure_time + timedelta(hours=remaining_hrs)
                             msum_data["Ambient Expiry"].append(
                                 expiry_dt.strftime("%d/%m/%Y %H:%M"))
                             msum_data["D/N"].append(picking.name)
@@ -778,7 +778,7 @@ class StockBatchPicking(models.Model):
                         if key == "Ambient Expiry":
                             try:
                                 hrs = float(msum_data["remaining_life_hrs"][row_idx])
-                                if hrs < 150:
+                                if hrs < 100:
                                     c.setFillColor(red)
                                 else:
                                     c.setFillColor(black)
