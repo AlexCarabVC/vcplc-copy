@@ -237,7 +237,7 @@ class StockBatchPicking(models.Model):
                             msum_data["Material Spec."].append(mat_spec)
                             msum_data["-18 Expiry"].append(
                                 lot.expiration_date.strftime("%d/%m/%Y") if isinstance(lot.expiration_date, datetime) else None)
-                            remaining_hrs = subkit_hours
+                            remaining_hrs = component.remaining_life
                             departure_dt = datetime.strptime(picking.vc_departure_time.strftime("%d/%m/%Y"), "%d/%m/%Y")
                             expiry_dt = picking.vc_departure_time + timedelta(hours=remaining_hrs)
                             msum_data["Ambient Expiry"].append(
