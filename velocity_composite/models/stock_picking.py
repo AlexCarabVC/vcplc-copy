@@ -247,7 +247,7 @@ class StockBatchPicking(models.Model):
 
                             msum_data["remaining_life_hrs"].append(remaining_hrs)
 
-                            _logger.info(f"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA {remaining_hrs}: {departure_dt} ({picking.vc_departure_time}) + {timedelta(hours=remaining_hrs)} = {expiry_dt}")
+                            _logger.info(f"AAA - subkit job {subkit_job} with remaining hrs: {remaining_hrs} ({timedelta(hours=remaining_hrs)}) (Cut with {lot.name} exp. {lot.vc_current_remaining_life_hrs}) -> Leaving at {picking.vc_departure_time} will expire on {expiry_dt}")
                     # Print all MSUM data
                     _logger.info("=== MSUM DATA ===")
                     for key, value in msum_data.items():
