@@ -261,11 +261,11 @@ class StockBatchPicking(models.Model):
                     earliest_expiration_date = min(component_expiration_dates).strftime('%d/%m/%Y')
     
                 cure_by_date = 'N/A'
-                if picking.scheduled_date and component_ambient_hours:
+                if picking.vc_departure_time and component_ambient_hours:
                     try:
                         min_hours_value = min(component_ambient_hours)
                         if min_hours_value is not None:
-                            cure_date = picking.scheduled_date + timedelta(hours=min_hours_value)
+                            cure_date = picking.vc_departure_time + timedelta(hours=min_hours_value)
                             cure_by_date = cure_date.strftime('%d/%m/%Y %H:%M')
                     except Exception as e:
                         _logger.warning("Error calculating cure by date: %s", e)
