@@ -763,7 +763,10 @@ class StockBatchPicking(models.Model):
                     for col_idx, key in enumerate(headers_level_2):
                         x = table_left_x + sum(col_widths[:col_idx])
                         w = col_widths[col_idx]
-                        cell_text = str(msum_data[key][row_idx])
+                        if msum_data['Material Ref.'][row_idx] == "TWH10BS3" and key == "-18 Expiry":
+                            cell_text = "N/A"
+                        else:
+                            cell_text = str(msum_data[key][row_idx])
                         c.rect(x, y, w, row_height, stroke=1, fill=0)
                 
                         # Truncate if necessary
