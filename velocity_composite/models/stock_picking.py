@@ -169,6 +169,8 @@ class StockBatchPicking(models.Model):
         left_margin = 47.635
         right_margin = 47.635
 
+        qad_issue = "Issue 27"
+
         for picking in self:
             for move_line in picking.move_line_ids:
                 if not move_line.lot_id:
@@ -247,15 +249,11 @@ class StockBatchPicking(models.Model):
 
                             msum_data["remaining_life_hrs"].append(remaining_hrs)
 
-                            _logger.info(f"AAA - subkit job {subkit_job} with remaining hrs: {remaining_hrs} ({timedelta(hours=remaining_hrs)}) (Cut with {lot.name} exp. {lot.vc_current_remaining_life_hrs}) -> Leaving at {picking.vc_departure_time} will expire on {expiry_dt}")
-                    # Print all MSUM data
-                    _logger.info("=== MSUM DATA ===")
-                    for key, value in msum_data.items():
-                        _logger.info("%s: %s", key.upper(), value)
+                            _logger.warning(f"AAA - subkit job {subkit_job} with remaining hrs: {remaining_hrs} ({timedelta(hours=remaining_hrs)}) (Cut with {lot.name} exp. {lot.vc_current_remaining_life_hrs}) -> Leaving at {picking.vc_departure_time} will expire on {expiry_dt}")
                         
                 if component_ambient_hours:
                     min_hours = min(component_ambient_hours)
-                    shortest_ambient_hours = str(int(min_hours))
+                    shortest_ambient_hours = f"{min_hours:.2f}" # NEW
     
                 if component_expiration_dates:
                     earliest_expiration_date = min(component_expiration_dates).strftime('%d/%m/%Y')
@@ -478,14 +476,25 @@ class StockBatchPicking(models.Model):
                 c.setFillColorRGB(0, 0, 0)
                 draw_cell_text("Drop Point", "Helvetica-Bold", 9, x, y, col_widths[0], block_height)
                 draw_cell_text("HAL Building Drop Point", "Helvetica-Bold", 7, col2_x, y, col23_width + col_widths[3], narrow)
-
                 
                 # Row 17
                 y -= narrow
                 c.rect(col2_x, y - standard, col23_width + col_widths[3], standard, stroke=1, fill=0)
                 draw_cell_text("B33", "Helvetica", 10, col2_x, y, col23_width + col_widths[3], standard)
+
+                # Row 18 # NEW
+                y -= standard
+                block_height = standard
+                c.setFillColor(lightgrey)
+                c.rect(x, y - block_height, col_widths[0], block_height, stroke=1, fill=1)
+                c.setFillColorRGB(0, 0, 0)
+                c.rect(col2_x, y - block_height, total_width, block_height, stroke=1, fill=0)
+                draw_cell_text("Velocity Freezer Out Time:", "Helvetica-Bold", 9, x, y, col_widths[0], block_height)
+                vc_freezer_out_time = picking.vc_departure_time# + timedelta(hours=1)
+                vc_freezer_out_time_formatted = vc_freezer_out_time.strftime("%d/%m/%Y %H:%M")
+                draw_cell_text(vc_freezer_out_time_formatted, "Helvetica", 10, col2_x, y, total_width, block_height)
                 
-                # # Row 18
+                # # Row 19
                 y -= standard
                 block_height = narrow + standard
                 c.setFillColor(lightgrey)
@@ -494,13 +503,13 @@ class StockBatchPicking(models.Model):
                 c.setFillColorRGB(0, 0, 0)
                 draw_cell_text("Cure By", "Helvetica-Bold", 9, x, y, col_widths[0], block_height)
                 draw_cell_text("DD/MM/YYYY HH:MM", "Helvetica-Bold", 7, col2_x, y, col23_width + col_widths[3], narrow)
-
                 
-                # Row 19
+                # Row 20
                 y -= narrow
                 c.rect(col2_x, y - standard, col23_width + col_widths[3], standard, stroke=1, fill=0)
                 draw_cell_text(cure_by_date, "Helvetica", 10, col2_x, y, col23_width + col_widths[3], standard)
 
+                # Row 21
                 y -= standard
                 block_height = narrow + standard
                 c.setFillColor(lightgrey)
@@ -509,10 +518,10 @@ class StockBatchPicking(models.Model):
                 c.rect(col4_x, y - narrow, col_widths[3], narrow, stroke=1, fill=1)
                 c.setFillColorRGB(0, 0, 0)
                 draw_cell_text("Additional Kit Information", "Helvetica-Bold", 9, x, y, col_widths[0], block_height)
-                draw_cell_text("Hours Remaining Out Life", "Helvetica-Bold", 7, col2_x, y, col23_width, narrow)
+                draw_cell_text("Hours Remaining Out Life (time in decimal format)", "Helvetica-Bold", 7, col2_x, y, col23_width, narrow)
                 draw_cell_text("Shelf Life Expiry Date", "Helvetica-Bold", 7, col4_x, y, col_widths[3], narrow)
 
-                # Row 21
+                # Row 22
                 y -= narrow
                 c.rect(col2_x, y - standard, col23_width, standard, stroke=1, fill=0)
                 draw_cell_text(shortest_ambient_hours, "Helvetica", 10, col2_x, y, col23_width, standard)
@@ -531,7 +540,7 @@ class StockBatchPicking(models.Model):
                 equal_width = full_width / 5
                 freezer_table_header = ["Date", "A. O. STAMP", "Time OUT", "Time IN", "HOURS REMAINING"]
                 
-                for row_index in range(9):
+                for row_index in range(9): # Change number to genereate n-1 number of rows in the freezer table
                     for col_index, label in enumerate(freezer_table_header):
                         col_x = x + col_index * equal_width
                 
@@ -585,7 +594,7 @@ class StockBatchPicking(models.Model):
                 left_text = f"QAD 839 - Page 1 of 2"
                 c.drawString(left_margin, footer_y, left_text)
                 c.drawCentredString(width / 2, footer_y, "HISTORICAL RECORD - DO NOT DESTROY (this form replaces QAD426)")
-                right_text = "Issue 26"
+                right_text = qad_issue
                 text_width = c.stringWidth(right_text, footer_font, font_size)
                 c.drawString(width - right_margin - text_width, footer_y, right_text)
     
@@ -803,8 +812,8 @@ class StockBatchPicking(models.Model):
                 c.setFont(footer_font_main, footer_size_main)
                 c.drawString(left_margin, footer_y, f"QAD 839 - Page 2 of 2")
                 c.drawCentredString(width / 2, footer_y, "HISTORICAL RECORD - DO NOT DESTROY (this form replaces QAD426)")
-                text_width = c.stringWidth("Issue 26", footer_font_main, footer_size_main)
-                c.drawString(width - right_margin - text_width, footer_y, "Issue 26")
+                text_width = c.stringWidth(qad_issue, footer_font_main, footer_size_main)
+                c.drawString(width - right_margin - text_width, footer_y, qad_issue)
                 # Secondary (smaller) footer line
                 c.setFont(footer_font_secondary, footer_size_secondary)
                 c.drawCentredString(width / 2, footer_y - 9, "Aeronova Group confidential information. Limited use on a need-to-know basis. All rights reserved.")
