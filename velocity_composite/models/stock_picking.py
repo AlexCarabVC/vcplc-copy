@@ -210,22 +210,27 @@ class StockBatchPicking(models.Model):
                         "Material Spec.": [],
                         "Material Batch": [],
                         "Material C. of C.": [],
-                        "-18 Expiry": [],
+                        #"-18 Expiry Component": [], # NEW 30/07
+                        "-18 Expiry Kit": [], # NEW 30/07
                         "Ambient Expiry": [],
                         "D/N": [],
                         "GE Master Kit No.": [],
-                        "remaining_life_hrs": []
+                        #"remaining_life_hrs": [], # NEW 30/07
+                        "remaining_life_hrs_kit": [] # NEW 30/07
+                        
                     }
 
-                    for subkit in subkit_lots:
+                    for subkit in subkit_lots:                      
                         subkit_kit_ref = subkit.product_id.default_code
                         subkit_job = subkit.name
                         subkit_desc = subkit.product_id.description_sale
                         subkit_hours = subkit.vc_remaining_life_hrs
+                        
                         if subkit_hours is not None:
                             component_ambient_hours.append(subkit_hours)
                         if subkit.expiration_date:
                             component_expiration_dates.append(subkit.expiration_date)
+                        
                         for component in subkit.vc_components:
                             lot = component.component_lot_id
                             product = lot.product_id
@@ -237,26 +242,40 @@ class StockBatchPicking(models.Model):
                             mat_spec = product.description_purchase or ""
                             mat_spec = mat_spec.split("[", 1)[-1].split("]", 1)[0].strip() if "[" in mat_spec and "]" in mat_spec else mat_spec
                             msum_data["Material Spec."].append(mat_spec)
-                            msum_data["-18 Expiry"].append(
-                                lot.expiration_date.strftime("%d/%m/%Y") if isinstance(lot.expiration_date, datetime) else None)
+                            
+                            #msum_data["-18 Expiry Component"].append(lot.expiration_date.strftime("%d/%m/%Y") if isinstance(lot.expiration_date, datetime) else None) # NEW 30/07 Comment out
+                            
                             remaining_hrs = component.remaining_life
                             departure_dt = datetime.strptime(picking.vc_departure_time.strftime("%d/%m/%Y"), "%d/%m/%Y")
                             expiry_dt = picking.vc_departure_time + timedelta(hours=remaining_hrs)
-                            msum_data["Ambient Expiry"].append(
-                                expiry_dt.strftime("%d/%m/%Y %H:%M"))
+                            msum_data["Ambient Expiry"].append(expiry_dt.strftime("%d/%m/%Y %H:%M"))
                             msum_data["D/N"].append(picking.name)
                             msum_data["GE Master Kit No."].append(subkit_desc)
+                            #msum_data["remaining_life_hrs"].append(remaining_hrs)
 
-                            msum_data["remaining_life_hrs"].append(remaining_hrs)
+                            # Append -18 expiry for each subkit - this affect calculation for Cure By and Additional Kit Information calculations
+                            formatted = [d.strftime("%d/%m/%Y") for d in component_expiration_dates if isinstance(d, datetime)]  # NEW 30/07
+                            msum_data["-18 Expiry Kit"].append(formatted[-1]) if formatted else msum_data["-18 Expiry Kit"].append(None)  # FIXED
 
-                            _logger.warning(f"AAA - subkit job {subkit_job} with remaining hrs: {remaining_hrs} ({timedelta(hours=remaining_hrs)}) (Cut with {lot.name} exp. {lot.vc_current_remaining_life_hrs}) -> Leaving at {picking.vc_departure_time} will expire on {expiry_dt}")
-                        
+                            msum_data["remaining_life_hrs_kit"].append(subkit_hours)
+                
+                            #_logger.warning(f"AAA - subkit job {subkit_job} with remaining hrs: {remaining_hrs} ({timedelta(hours=remaining_hrs)}) (Cut with {lot.name} exp. {lot.vc_current_remaining_life_hrs}) -> Leaving at {picking.vc_departure_time} will expire on {expiry_dt}")
+
+                #_logger.warning(f" 0000000000000 - {msum_data['-18 Expiry Component']}") # NEW 30/07
+                _logger.warning(f" 1111111111111 - {msum_data['-18 Expiry Kit']}") # NEW 30/07
+                _logger.warning(f"0000000 - remaining_life_hrs_kit {msum_data['remaining_life_hrs_kit']}")
+                
                 if component_ambient_hours:
                     min_hours = min(component_ambient_hours)
-                    shortest_ambient_hours = f"{min_hours:.2f}" # NEW
+                    shortest_ambient_hours = f"{min_hours:.2f}"
     
                 if component_expiration_dates:
                     earliest_expiration_date = min(component_expiration_dates).strftime('%d/%m/%Y')
+                    _logger.warning(f"BBB - component_expiration_dates: {component_expiration_dates}")
+
+                if msum_data.get('-18 Expiry Kit'): # NEW 30/07
+                    earliest_minus_18 = min(datetime.strptime(d, '%d/%m/%Y') for d in msum_data['-18 Expiry Kit'] if isinstance(d, str)).strftime('%d/%m/%Y')
+                    _logger.warning(f"MIN -18 Expiry Kit: {earliest_minus_18}")
     
                 cure_by_date = 'N/A'
                 if picking.vc_departure_time and component_ambient_hours:
@@ -701,8 +720,7 @@ class StockBatchPicking(models.Model):
                # Layout config
                 row_height = 14
                 font_size = 7
-                #headers_level_2 = list(msum_data.keys())
-                headers_level_2 = [key for key in msum_data.keys() if key != "remaining_life_hrs"]
+                headers_level_2 = [key for key in msum_data.keys() if key != "remaining_life_hrs_kit"]
 
                 num_cols = len(headers_level_2)
                 table_width = width * 0.85
@@ -772,7 +790,8 @@ class StockBatchPicking(models.Model):
                     for col_idx, key in enumerate(headers_level_2):
                         x = table_left_x + sum(col_widths[:col_idx])
                         w = col_widths[col_idx]
-                        if msum_data['Material Ref.'][row_idx] == "TWH10BS3" and key == "-18 Expiry":
+                        #if msum_data['Material Ref.'][row_idx] == "TWH10BS3" and key == "-18 Expiry":
+                        if msum_data['Material Ref.'][row_idx] == "TWH10BS3" and (key == "-18 Expiry Kit" or key == "Ambient Expiry"):  # NEW 30/07
                             cell_text = "N/A"
                         else:
                             cell_text = str(msum_data[key][row_idx])
@@ -787,9 +806,9 @@ class StockBatchPicking(models.Model):
                             display_text = display_text[:-3] + "..."
 
                         # Set fill color conditionally for "Ambient Expiry" !!!!!!!!!!!!!!!!!!!!!!!!
-                        if key == "Ambient Expiry":
+                        if key == "Ambient Expiry" and msum_data['Material Ref.'][row_idx] != "TWH10BS3": # NEW 30/07
                             try:
-                                hrs = float(msum_data["remaining_life_hrs"][row_idx])
+                                hrs = float(msum_data["remaining_life_hrs_kit"][row_idx])
                                 if hrs < 100:
                                     c.setFillColor(red)
                                 else:
