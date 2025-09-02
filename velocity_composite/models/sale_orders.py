@@ -31,6 +31,8 @@ class SaleOrders(models.Model):
         for order in self:
             if order.blanket_sale_id:
                 for line in order.order_line:
+                    if not line.product_id:
+                        continue
                     blanket_order_line = order.blanket_sale_id.get_product_line(line.product_id)
 
                     if not blanket_order_line:
