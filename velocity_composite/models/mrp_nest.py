@@ -37,7 +37,92 @@ class NestComponents(models.Model):
     @api.depends('qty_to_consume', 'qty_consumed')
     def _compute_qty_ratio(self):
         for record in self:
-            record.qty_ratio = (record.qty_consumed or record.qty_to_consume)/ (record.qty_to_consume or 1) 
+            record.qty_ratio = (record.qty_consumed or record.qty_to_consume)/ (record.qty_to_consume or 1)
+
+    def _get_tracked_fields(self):
+        """Return the fields that should be tracked for component changes"""
+        return ['product_id', 'qty_to_consume', 'qty_consumed', 'product_uom']
+
+    def _log_component_change(self, old_values, operation='updated'):
+        """Log component changes to the parent nest chatter"""
+        if not self.nest_id:
+            return
+
+        tracked_fields = self._get_tracked_fields()
+        changes = []
+
+        for field_name in tracked_fields:
+            field_obj = self._fields[field_name]
+            old_value = old_values.get(field_name)
+            new_value = getattr(self, field_name)
+
+            # Skip computed fields that haven't really changed
+            if field_obj.compute and not field_obj.store:
+                continue
+
+            # Handle different field types
+            if field_obj.type == 'many2one':
+                old_display = old_value.display_name if old_value else 'None'
+                new_display = new_value.display_name if new_value else 'None'
+                if old_display != new_display:
+                    changes.append(f"{field_obj.string}: {old_display} → {new_display}")
+            elif field_obj.type in ('float', 'integer'):
+                if old_value != new_value:
+                    changes.append(f"{field_obj.string}: {old_value or 0} → {new_value or 0}")
+            else:  # Other field types (char, text, etc.)
+                if old_value != new_value:
+                    changes.append(f"{field_obj.string}: {old_value or ''} → {new_value or ''}")
+
+        if changes:
+            product_name = self.product_id.display_name if self.product_id else 'Unknown Product'
+            message = f"Component {operation} - <strong>{product_name}</strong>:<br/>" + "<br/>".join(f"  {change}" for change in changes)
+            self.nest_id.message_post(
+                body=message,
+                message_type='notification',
+                subtype_xmlid='mail.mt_note'
+            )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super(NestComponents, self).create(vals_list)
+        for record in records:
+            if record.nest_id:
+                message = f"Component added: {record.product_id.display_name or 'New Component'}"
+                record.nest_id.message_post(
+                    body=message,
+                    message_type='notification',
+                    subtype_xmlid='mail.mt_note'
+                )
+        return records
+
+    def write(self, vals):
+        # Store old values before update
+        old_values_list = []
+        for record in self:
+            old_values = {}
+            for field_name in self._get_tracked_fields():
+                old_values[field_name] = getattr(record, field_name)
+            old_values_list.append(old_values)
+
+        result = super(NestComponents, self).write(vals)
+
+        # Log changes after update
+        for record, old_values in zip(self, old_values_list):
+            record._log_component_change(old_values)
+
+        return result
+
+    def unlink(self):
+        # Log deletion before removing
+        for record in self:
+            if record.nest_id:
+                message = f"Component removed: {record.product_id.display_name or 'Component'}"
+                record.nest_id.message_post(
+                    body=message,
+                    message_type='notification',
+                    subtype_xmlid='mail.mt_note'
+                )
+        return super(NestComponents, self).unlink()
     
     def _prepare_stock_moves(self, source_location_id, dest_location_id, stock_move=False):
         _logger.info("Preparing Stock moves.")
@@ -70,21 +155,23 @@ class NestComponents(models.Model):
 class MRPNest(models.Model):
     _name = 'velocity_composite.mrp_nest'
     _description = 'Nest'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _check_company_auto = True
     _order = 'name desc, id desc'
     
     name = fields.Char("Name", required=True, readonly=True, default=_("New"))
     active = fields.Boolean(string='Active', default=True)
-    product_id = fields.Many2one("product.product","Product", required=True)
+    product_id = fields.Many2one("product.product","Product", required=True, tracking=True)
     manufacturing_ids = fields.One2many("mrp.production","vc_nest_id","Manfacturing Orders")
     component_ids = fields.One2many("velocity_composite.mrp_nest_lines","nest_id","Components")
     state = fields.Selection([('Draft', 'Draft'), ('Confirmed','Confirmed'),('To Close','To Close'),('Close','Closed')], default="Draft")
     manufacturing_order_count = fields.Integer("Manfacturing Order Count", compute="_compute_manufacturing_count")
     transfer_count = fields.Integer("Tranfer Count", compute="_compute_transfer_count")
-    total_production_time = fields.Float("Over-Write Total Production time(Hrs)")
-    company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
-    warehouse_id = fields.Many2one("stock.warehouse", required=True, ondelete='restrict', check_company=True)
-    operation_type_id = fields.Many2one("stock.picking.type", required=True, ondelete='restrict', check_company=True)
+    total_production_time = fields.Float("Over-Write Total Production time(Hrs)", tracking=True)
+    zund = fields.Char("Zund", tracking=True)
+    company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company, tracking=True)
+    warehouse_id = fields.Many2one("stock.warehouse", required=True, ondelete='restrict', check_company=True, tracking=True)
+    operation_type_id = fields.Many2one("stock.picking.type", required=True, ondelete='restrict', check_company=True, tracking=True)
     
     @api.onchange('company_id')
     def _onchange_company_id(self):
@@ -203,10 +290,11 @@ class MRPNest(models.Model):
             if record.state == 'Confirmed':
                 raise ValidationError("Cannot delete Confirmed Nest!")
         return super(MRPNest, self).unlink()
-    
-    @api.model
-    def create(self, vals):
-        vals['name'] = self.env['ir.sequence'].next_by_code('velocity_composite.mrp_nest')
-        return super(MRPNest,self).create(vals)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals['name'] = self.env['ir.sequence'].next_by_code('velocity_composite.mrp_nest')
+        return super(MRPNest, self).create(vals_list)
 
     
