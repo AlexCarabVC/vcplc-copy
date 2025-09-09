@@ -55,6 +55,7 @@
                 <group>
                     <field name="product_id" />
                     <field name="total_production_time" />
+                    <field name="zund" />
                     <field name="active" invisible="1"/>
                 </group>
                 <group>
@@ -83,6 +84,11 @@
                     </page>
                 </notebook>
             </sheet>
+            <div class="oe_chatter">
+                <field name="message_follower_ids" groups="base.group_user"/>
+                <field name="activity_ids"/>
+                <field name="message_ids"/>
+          </div>
         </form>
       </field>
     </record>
