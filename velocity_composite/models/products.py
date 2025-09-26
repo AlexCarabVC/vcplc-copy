@@ -64,6 +64,29 @@ class ProductTemplate(models.Model):
     vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area',digits=(15, 5))
     vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
 
+    # {AC
+    vc_sales_bom = fields.Float('VC_Sales BoM')
+    vc_costed_bom = fields.Float('VC_Costed BoM')
+    vc_standard_bom = fields.Float('VC_Standard BoM')
+    vc_single_bom = fields.Float('VC_Single BoM')
+    vc_fly_away_bom = fields.Float('VC_Fly Away BoM')
+    manual_standard_price = fields.Float(string="Manual Standard Price")
+
+    default_work_life = fields.Float(
+        string="Default Work Life",
+        digits=(16, 2),
+        help="Start Work Life based on Material"
+    )
+    kit_bags = fields.Integer(
+        string="Bags",
+        help="Number of flat bags"
+    )
+    kit_rolls = fields.Integer(
+        string="Rolls",
+        help="Number of Cores"
+    )
+    # AC}
+
     vc_ply_count = fields.Integer('Ply Count', compute='_compute_ply_count', compute_sudo=True)
     vc_ply_ids = fields.One2many('velocity_composite.ply', 'product_id', string='Ply')
 

@@ -32,6 +32,7 @@
                 <group col="1">
                     <field name="vc_departure_time"/>
                     <field name="x_cert_of_conformity_ref"/>
+                    <field name="temp_log_id"/>
                 </group>
             </xpath>
 
@@ -43,7 +44,15 @@
                         class="oe_highlight"
                         attrs="{'invisible': [('picking_type_code', '!=', 'outgoing')]}"/>
             </xpath>
+            
+            <!-- Add Delivery Docs Report Button in Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_generate_delivery_pdf"
+                        string="Generate Deliveries PDF"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': [('picking_type_code', '!=', 'outgoing')]}"/>
+            </xpath>
         </field>
     </record>
 </odoo>
-
