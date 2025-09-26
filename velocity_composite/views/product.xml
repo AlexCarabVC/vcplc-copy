@@ -8,16 +8,7 @@
             <xpath expr="//field[@name='barcode']" position="before">
                 <field name="vc_product_type_id"/>
 	    </xpath>
-            <!-- <xpath expr="//field[@name='default_code']" position="replace">
-            </xpath>
-			<xpath expr="//div[@class='oe_title']/h1" position="after">
-                <label for="default_code" string="Product Code"/>
-                    <h1>
-                        <div class="d-flex">
-                            <field class="text-break" name="default_code" placeholder="e.g. PROD001"/>
-                        </div>
-                    </h1>
-            </xpath> -->
+			
         </field>
     </record>
 
@@ -37,51 +28,8 @@
             <field name="barcode" position="before">
                 <field name="vc_product_type_id" attrs="{'invisible': [('product_variant_count', '>', 1)]}"/>
             </field>
-            <!-- <xpath expr="//field[@name='default_code']" position="replace">
-            </xpath>
-            <xpath expr="//div[@class='oe_title']/h1" position="after">
-                <label for="name" string="Product Code"/>
-                    <h1>
-                        <div class="d-flex">
-                            <field class="text-break" name="default_code" placeholder="e.g. PROD001"/>
-                        </div>
-                    </h1>
-            </xpath> -->
         </field>
     </record>
-
-    <!--record id="product_template_form_view_vc_version_plm" model="ir.ui.view">
-        <field name="name">product.template.form.plm.vc</field>
-        <field name="model">product.template</field>
-        <field eval="11" name="priority"/>
-        <field name="inherit_id" ref="mrp_plm.product_template_only_form_inherit_version_plm"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='default_code']" position="replace">
-            </xpath>
-            <xpath expr="//label[@for='default_code']" position="replace">
-            </xpath>
-            <xpath expr="//label[@for='version']" position="replace">
-            </xpath>
-            <xpath expr="//field[@name='version']" position="replace">
-            </xpath>
-            <xpath expr="//div[@class='o_row']" position="replace">
-            </xpath>
-            <xpath expr="//div[@class='oe_title']/h1" position="after">
-              <div class="oe_title">
-                <label for="name" string="Product Code"/>
-                    <h2>
-                        <div class="d-flex">
-                            <field class="text-break" name="default_code" placeholder="e.g. PROD001"/>
-                        </div>
-                    </h2>
-                </div>
-            </xpath>
-            <xpath expr="//field[@name='barcode']" position="after">
-                <field name="version"/>
-            </xpath>
-        </field>
-    </record-->
-
 
     <record id="product_template_form_view_vc" model="ir.ui.view">
         <field name="name">product.template.product.form</field>
@@ -121,6 +69,47 @@
             <xpath expr="//field[@name='product_variant_id']" position="after">
                 <field name="vc_is_ply"/>
                 <field name="vc_work_instruction" />
+
+		<!--AC-->
+		<label for="vc_sales_bom"/>
+		<div name="vc_sales_bom">
+			<field name="vc_sales_bom" class="oe_inline"/>
+		</div>
+		<label for="vc_costed_bom"/>
+		<div name="vc_costed_bom">
+			<field name="vc_costed_bom" class="oe_inline"/>
+		</div>
+		<label for="vc_standard_bom"/>
+		<div name="vc_standard_bom">
+			<field name="vc_standard_bom" class="oe_inline"/>
+		</div>
+		<label for="vc_single_bom"/>
+		<div name="vc_single_bom">
+			<field name="vc_single_bom" class="oe_inline"/>
+		</div>
+		<label for="vc_fly_away_bom"/>
+		<div name="vc_fly_away_bom">
+			<field name="vc_fly_away_bom" class="oe_inline"/>
+		</div>
+		<label for="manual_standard_price"/>
+		<div name="manual_standard_price">
+			<field name="manual_standard_price" class="oe_inline"/>
+		</div>
+
+		<label for="default_work_life"/>
+		<div name="default_work_life">
+		  	<field name="default_work_life" class="oe_inline"/>
+		</div>
+		<label for="kit_bags"/>
+		<div name="kit_bags">
+		  	<field name="kit_bags" class="oe_inline"/>
+		</div>
+		<label for="kit_rolls"/>
+		<div name="kit_rolls">
+		  	<field name="kit_rolls" class="oe_inline"/>
+		</div>
+		<!--AC-->
+		    
                 <label for="vc_surface_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}"/>
                 <div name="vc_surface_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}">
                     <field name="vc_surface_area" class="oe_inline"/>
