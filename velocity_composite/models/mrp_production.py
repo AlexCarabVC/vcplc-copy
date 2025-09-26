@@ -70,7 +70,7 @@ class MRPProduction(models.Model):
         ply_ids = []
         if ply_list:
             for ply in ply_list:
-                new_list = ply.name.default_code.split('_')
+                new_list = ply.name.default_code.split('_',2)
                 if new_list and len(new_list) >= 1:
                     ply_ref.append(new_list[0][:3])
                 if new_list and len(new_list) >= 2:
