@@ -176,7 +176,7 @@ class StockBatchPicking(models.Model):
         left_margin = 47.635
         right_margin = 47.635
 
-        qad_issue = "Issue 27"
+        qad_issue = "Issue 28"
 
         for picking in self:
             for move_line in picking.move_line_ids:
