@@ -177,9 +177,30 @@ class StockBatchPicking(models.Model):
         right_margin = 47.635
 
         qad_issue = "Issue 28"
+        
+        # per-serial page counter
+        def draw_footer(serial_page, job_ref=""):
+            footer_y = 30
+            footer_font_main = "Helvetica-Bold"
+            footer_font_secondary = "Helvetica"
+            footer_size_main = 7
+            footer_size_secondary = 6
+
+            c.setFont(footer_font_main, footer_size_main)
+            c.setFont(footer_font_main, footer_size_main)
+            c.drawString(left_margin, footer_y + 8, f"{job_ref}")  # job on its own line above
+            c.drawString(left_margin, footer_y, f"QAD 839 - Page {serial_page}")
+            c.drawCentredString(width / 2, footer_y, "HISTORICAL RECORD - DO NOT DESTROY (this form replaces QAD426)")
+            text_width = c.stringWidth(qad_issue, footer_font_main, footer_size_main)
+            c.drawString(width - right_margin - text_width, footer_y, qad_issue)
+
+            c.setFont(footer_font_secondary, footer_size_secondary)
+            c.drawCentredString(width / 2, footer_y - 9, "Aeronova Group confidential information. Limited use on a need-to-know basis. All rights reserved.")
+
 
         for picking in self:
             for move_line in picking.move_line_ids:
+                serial_page = 1  # Reset per serial
                 if not move_line.lot_id:
                     continue
                     
@@ -224,7 +245,6 @@ class StockBatchPicking(models.Model):
                         "GE Master Kit No.": [],
                         #"remaining_life_hrs": [], # NEW 30/07
                         "remaining_life_hrs_kit": [] # NEW 30/07
-                        
                     }
 
                     for subkit in subkit_lots:                      
@@ -611,20 +631,10 @@ class StockBatchPicking(models.Model):
                         elif col_index == 2 and row_index == 0:
                             draw_cell_text("Time (24 hr):", "Helvetica", 9, col_x, row_y, equal_width, new_standard)
                 
-                # Footer
-                footer_y = 30
-                footer_font = "Helvetica-Bold"
-                font_size = 7
-                c.setFont(footer_font, font_size)
-                
-                left_text = f"QAD 839 - Page 1 of 2"
-                c.drawString(left_margin, footer_y, left_text)
-                c.drawCentredString(width / 2, footer_y, "HISTORICAL RECORD - DO NOT DESTROY (this form replaces QAD426)")
-                right_text = qad_issue
-                text_width = c.stringWidth(right_text, footer_font, font_size)
-                c.drawString(width - right_margin - text_width, footer_y, right_text)
-    
+                serial_page = 1  # start page numbering at 1 for each serial
+                draw_footer(serial_page, job)
                 c.showPage()
+                serial_page += 1
 
                 #######################################################################################################################
                 # Add second page in landscape orientation
@@ -775,7 +785,7 @@ class StockBatchPicking(models.Model):
                     c.drawString(x + (table_width / 4 - text_width) / 2, second_table_top_y - row_height + 4, title)
                 
                 # --- Header Row 2 ---
-                y = second_table_top_y - row_height
+                y = second_table_top_y     # <-- don’t drop yet
                 c.setFillColor(lightgrey)
                 for i, title in enumerate(headers_level_2):
                     x = table_left_x + sum(col_widths[:i])
@@ -787,13 +797,74 @@ class StockBatchPicking(models.Model):
                     w = col_widths[i]
                     text_width = c.stringWidth(title, "Helvetica-Bold", font_size)
                     c.drawString(x + (w - text_width) / 2, y - row_height + 4, title)
+                y -= row_height  # move below header before drawing first data row
                 
                 # --- Data Rows ---
                 c.setFont("Helvetica", font_size)
                 num_rows = len(next(iter(msum_data.values())))
-                y -= row_height
+                
                 for row_idx in range(num_rows):
+                    # Check for page break
+                    if y - row_height < 80:
+                        draw_footer(serial_page, job)
+                        c.showPage()
+                        serial_page += 1
+                        c.setPageSize(landscape(A4))
+                        width, height = landscape(A4)
+                        table_width = width * 0.85
+                        table_left_x = (width - table_width) / 2
+
+                        # Re-draw the MSUM title and master header on continued pages
+                        c.setFont("Helvetica-Bold", font_size + 2)
+                        title_text = "Material Batch Numbers & Kit Info. (cont.)"
+                        text_width = c.stringWidth(title_text, "Helvetica-Bold", font_size + 1)
+                        c.drawString((width - text_width) / 2, height - 60, title_text)
+                    
+                        # Recreate the master job/supplier header row
+                        header_titles = ["Master Job", f"{job}", "Master Kit No.", f"{supplier_master_kit_no}"]
+                        c.setFont("Helvetica-Bold", font_size)
+                        for i, title in enumerate(header_titles):
+                            x = table_left_x + i * (table_width / 4)
+                            if i % 2 == 0:
+                                c.setFillColor(lightgrey)
+                                c.rect(x, height - 75 - row_height, table_width / 4, row_height, stroke=1, fill=1)
+                            else:
+                                c.setFillColorRGB(1, 1, 1)
+                                c.rect(x, height - 75 - row_height, table_width / 4, row_height, stroke=1, fill=1)
+                            c.setFillColorRGB(0, 0, 0)
+                            text_width = c.stringWidth(title, "Helvetica-Bold", font_size)
+                            c.drawString(x + (table_width / 4 - text_width) / 2, height - 75 - row_height + 4, title)
+                    
+                        # Move cursor below the header rows for the next data block
+                        y = height - 90 - row_height
+                        # Move cursor near top of new page
+                        y = height - 75
+                
+                        # Redraw header
+                        c.setFont("Helvetica-Bold", font_size)
+                        c.setFillColor(lightgrey)
+                        for i, title in enumerate(headers_level_2):
+                            x = table_left_x + sum(col_widths[:i])
+                            w = col_widths[i]
+                            c.rect(x, y - row_height, w, row_height, stroke=1, fill=1)
+                        c.setFillColorRGB(0, 0, 0)
+                        for i, title in enumerate(headers_level_2):
+                            x = table_left_x + sum(col_widths[:i])
+                            w = col_widths[i]
+                            text_width = c.stringWidth(title, "Helvetica-Bold", font_size)
+                            c.drawString(x + (w - text_width) / 2, y - row_height + 4, title)
+                
+                        # Move below header for next row
+                        y -= row_height
+                
+                        # ✅ Skip remainder of this loop iteration so the first data row
+                        # starts on the *next* loop pass, not this same one
+                        continue
+                
+                    # Normal row drawing (only reached when not page-breaking)
                     y -= row_height
+
+                    
                     for col_idx, key in enumerate(headers_level_2):
                         x = table_left_x + sum(col_widths[:col_idx])
                         w = col_widths[col_idx]
@@ -828,31 +899,19 @@ class StockBatchPicking(models.Model):
                 
                         c.drawString(x + 2, y + 4, display_text)
                 
-                # FOOTER
-                footer_y = 30
-                footer_font_main = "Helvetica-Bold"
-                footer_font_secondary = "Helvetica"
-                footer_size_main = 7
-                footer_size_secondary = 6
-                # Main footer line
-                c.setFont(footer_font_main, footer_size_main)
-                c.drawString(left_margin, footer_y, f"QAD 839 - Page 2 of 2")
-                c.drawCentredString(width / 2, footer_y, "HISTORICAL RECORD - DO NOT DESTROY (this form replaces QAD426)")
-                text_width = c.stringWidth(qad_issue, footer_font_main, footer_size_main)
-                c.drawString(width - right_margin - text_width, footer_y, qad_issue)
-                # Secondary (smaller) footer line
-                c.setFont(footer_font_secondary, footer_size_secondary)
-                c.drawCentredString(width / 2, footer_y - 9, "Aeronova Group confidential information. Limited use on a need-to-know basis. All rights reserved.")
-
+                draw_footer(serial_page, job)
                 c.showPage()
+                serial_page += 1
+
+
                 #######################################################################################################################
                 
         c.save()
         pdf_content = buffer.getvalue()
         buffer.close()
-    
-        _logger.info(">>>>>> PDF generated with length: %s bytes", len(pdf_content))
-    
+
+        _logger.info(">>>>>> PDF generated, length: %s bytes", len(pdf_content))
+        
         attachment = self.env['ir.attachment'].create({
             'name': f"QAD - {picking.name}.pdf",
             'type': 'binary',
@@ -861,7 +920,7 @@ class StockBatchPicking(models.Model):
             'res_model': 'stock.picking',
             'res_id': self.id,
         })
-    
+        
         return {
             'type': 'ir.actions.act_url',
             'url': f'/web/content/{attachment.id}?download=true',
