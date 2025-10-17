@@ -763,11 +763,11 @@ class StockBatchPicking(models.Model):
                 c.setFont("Helvetica-Bold", font_size + 2)
                 text_width = c.stringWidth(title_text, "Helvetica-Bold", font_size + 1)
                 c.drawString((width - text_width) / 2, second_table_top_y, title_text)
-                
-                # Shift everything down for the 2 header rows
-                second_table_top_y -= row_height * 0.75
-                
-                # --- Header Row 1: 4 equal-width merged cells (1/4 each of full table) ---
+
+                # ✅ Add gap before starting the header rows
+                second_table_top_y -= 20
+            
+                # --- Header Row 1 ---
                 c.setFont("Helvetica-Bold", font_size)
                 header_titles = ["Master Job", f"{job}", "Master Kit No.", f"{supplier_master_kit_no}"]
                 for i, title in enumerate(header_titles):
@@ -778,11 +778,12 @@ class StockBatchPicking(models.Model):
                     else:
                         c.setFillColorRGB(1, 1, 1)
                         c.rect(x, second_table_top_y - row_height, table_width / 4, row_height, stroke=1, fill=1)
-                c.setFillColorRGB(0, 0, 0)
-                for i, title in enumerate(header_titles):
-                    x = table_left_x + i * (table_width / 4)
+                    c.setFillColorRGB(0, 0, 0)
                     text_width = c.stringWidth(title, "Helvetica-Bold", font_size)
                     c.drawString(x + (table_width / 4 - text_width) / 2, second_table_top_y - row_height + 4, title)
+                
+                # ✅ Move the y-position AFTER drawing the first header
+                second_table_top_y -= row_height
                 
                 # --- Header Row 2 ---
                 y = second_table_top_y     # <-- don’t drop yet
@@ -856,9 +857,11 @@ class StockBatchPicking(models.Model):
                 
                         # Move below header for next row
                         y -= row_height
+                        c.setFont("Helvetica", font_size)  # <-- force reset to non-bold font
                 
                         # ✅ Skip remainder of this loop iteration so the first data row
                         # starts on the *next* loop pass, not this same one
+                        row_idx -= 1
                         continue
                 
                     # Normal row drawing (only reached when not page-breaking)
