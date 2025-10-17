@@ -856,18 +856,49 @@ class StockBatchPicking(models.Model):
                             c.drawString(x + (w - text_width) / 2, y - row_height + 4, title)
                 
                         # Move below header for next row
-                        y -= row_height
-                        c.setFont("Helvetica", font_size)  # <-- force reset to non-bold font
-                
-                        # ✅ Skip remainder of this loop iteration so the first data row
-                        # starts on the *next* loop pass, not this same one
-                        row_idx -= 1
-                        continue
+                        y -= row_height * 2
+                        c.setFont("Helvetica", font_size)  # reset to non-bold for data rows
+                    
+                        # --- draw the CURRENT row RIGHT NOW (so it isn't skipped) ---
+                        for col_idx, key in enumerate(headers_level_2):
+                            x = table_left_x + sum(col_widths[:col_idx])
+                            w = col_widths[col_idx]
+                    
+                            if msum_data['Material Ref.'][row_idx] == "TWH10BS3" and (key == "-18 Expiry Kit" or key == "Ambient Expiry"):
+                                cell_text = "N/A"
+                            else:
+                                cell_text = str(msum_data[key][row_idx])
+                    
+                            c.rect(x, y, w, row_height, stroke=1, fill=0)
+                    
+                            # Truncate if necessary
+                            max_width = w - 4
+                            display_text = cell_text
+                            while c.stringWidth(display_text, "Helvetica", font_size) > max_width and len(display_text) > 3:
+                                display_text = display_text[:-1]
+                            if display_text != cell_text:
+                                display_text = display_text[:-3] + "..."
+                    
+                            # Conditional colour for "Ambient Expiry"
+                            if key == "Ambient Expiry" and msum_data['Material Ref.'][row_idx] != "TWH10BS3":
+                                try:
+                                    hrs = float(msum_data["remaining_life_hrs_kit"][row_idx])
+                                    if hrs < 100:
+                                        c.setFillColor(red)
+                                    else:
+                                        c.setFillColor(black)
+                                except:
+                                    c.setFillColor(black)
+                            else:
+                                c.setFillColor(black)
+                    
+                            c.drawString(x + 2, y + 4, display_text)
+                    
+                        continue  # go to next iteration (next row_idx)
+
                 
                     # Normal row drawing (only reached when not page-breaking)
                     y -= row_height
-
-                    
                     for col_idx, key in enumerate(headers_level_2):
                         x = table_left_x + sum(col_widths[:col_idx])
                         w = col_widths[col_idx]
