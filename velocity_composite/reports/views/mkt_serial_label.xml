@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <record id="paperformat_custom_dymo_label_sheet" model="report.paperformat">
+    <field name="name">Dymo Label Sheet</field>
+    <field name="default" eval="True"/>
+    <field name="format">custom</field>
+    <field name="page_height">57</field>
+    <field name="page_width">32</field>
+    <field name="orientation">Landscape</field>
+    <field name="margin_top">0</field>
+    <field name="margin_bottom">0</field>
+    <field name="margin_left">0</field>
+    <field name="margin_right">0</field>
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">35</field>
+    <field name="dpi">96</field>
+  </record>
+
+  <!-- FULL action (binding + paperformat) -->
+  <record id="action_report_mkt_serial_label" model="ir.actions.report">
+    <field name="name">MKT Serial Label</field>
+    <field name="model">mrp.production</field>
+    <field name="report_type">qweb-pdf</field>
+    <!-- MUST match Python _name after 'report.' and the template id below -->
+    <field name="report_name">velocity_composite.mkt_serial_label_document</field>
+    <field name="print_report_name">(object.name or 'MO') + ' - MKT Serial'</field>
+    <!-- make it show in the MO Print menu -->
+    <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+    <field name="binding_view_types">list</field>
+    <!-- apply the 54x101 paper size -->
+    <field name="paperformat_id" ref="velocity_composite.paperformat_custom_dymo_label_sheet"/>
+  </record>
+
+  <template id="mkt_serial_label_document">
+    <t t-call="web.basic_layout">
+
+      <style type="text/css">
+        /* TEXT SIZES */
+        .label-wrap { font-size: 6pt !important; line-height: 1.05 !important; padding: 1mm 1mm 0 1mm; }
+        .hdr       { font-size: 7pt !important; font-weight: 700; margin: 0 0 0.6mm 0; }
+        .small     { font-size: 6pt !important; }
+        .val       { margin: 0.5mm 0 0 0; }
+
+        /* SCORCHED-EARTH: no borders/lines/shadows anywhere inside the label */
+        .label-wrap, .label-wrap * {
+          border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important;
+        }
+
+        /* TOP ROW TABLE (for reliable 2 columns) */
+        .top { width: 100%; table-layout: fixed; border-collapse: collapse !important; }
+        .top tr, .top td, .top th { border: 0 !important; }
+        .top td + td, .top th + th { border-left: 0 !important; } /* kill any theme “next cell” rule */
+        .top td, .top th { padding: 0 !important; margin: 0 !important; vertical-align: top; }
+
+        /* BARCODES */
+        .bc-wrap { width: 100%; overflow: hidden; } /* clamp width; keep left edge */
+        .label-wrap img { border: 0 !important; }
+      </style>
+
+      <t t-foreach="lines" t-as="line">
+        <t t-foreach="line['children'] or [False]" t-as="ch">
+
+          <div class="label-wrap">
+
+            <!-- Top row: Master (left 60%) | Sub Kit (right 40%, text only) -->
+            <table class="top" border="0" cellpadding="0" cellspacing="0" rules="none" style="border:0 !important;">
+              <tr>
+                <!-- Master -->
+                <td style="width:60%; border:0 !important;">
+                  <div class="hdr" style="margin:0;">Master Job ref.</div>
+                  <t t-if="line['master_serial']">
+                    <div class="bc-wrap">
+                      <img
+                        style="display:block; margin:0 !important; padding:0 !important;
+                               height:10mm; width:auto; max-width:100% !important; text-align:left;"
+                        t-attf-src="/report/barcode/Code128/{{ line['master_serial'] }}?width=1600&amp;height=500&amp;humanreadable=0&amp;quiet=0"/>
+                    </div>
+                  </t>
+                  <div class="val small" style="margin-top:0.7mm;">
+                    <t t-esc="line['master_serial'] or '-'"/>
+                  </div>
+                </td>
+
+                <!-- Sub Kit (text only) -->
+                <td t-if="ch" style="width:40%; border:0 !important;">
+                  <div class="hdr" style="margin:0;">Sub Kit</div>
+                  <div class="val small" style="margin-top:0.7mm;"><t t-esc="ch['serial'] or '-'"/></div>
+                  <div class="small"><t t-esc="ch['default_code']"/></div>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Kit ref. (spans full width) -->
+            <div class="hdr" style="margin:1.2mm 0 0.6mm 0;">Kit ref.</div>
+            <t t-if="ch and ch['customer_part']">
+              <div class="bc-wrap">
+                <img
+                  style="display:block; margin:0 !important; padding:0 !important;
+                         height:10mm; width:auto; max-width:100% !important; text-align:left;"
+                  t-attf-src="/report/barcode/Code128/{{ ch['customer_part'] }}?width=1800&amp;height=500&amp;humanreadable=0&amp;quiet=0"/>
+              </div>
+            </t>
+            <div class="val small"><t t-esc="ch and ch['customer_part'] or ''"/></div>
+
+            <!-- Bottom description -->
+            <div class="val small" style="margin-top:1.2mm;">
+              <t t-esc="ch and ch['prod_name'] or ''"/>
+            </div>
+
+            <div style="page-break-after:always;"></div>
+          </div>
+
+          <!-- No-children fallback -->
+          <t t-if="not ch">
+            <div class="label-wrap">
+              <div class="hdr" style="margin:0;">Master Job ref.</div>
+              <t t-if="line['master_serial']">
+                <div class="bc-wrap">
+                  <img
+                    style="display:block; margin:0 !important; padding:0 !important;
+                           height:10mm; width:auto; max-width:100% !important; text-align:left;"
+                    t-attf-src="/report/barcode/Code128/{{ line['master_serial'] }}?width=1800&amp;height=500&amp;humanreadable=0&amp;quiet=0"/>
+                </div>
+              </t>
+              <div class="val small"><t t-esc="line['master_serial'] or '-'"/></div>
+              <div style="page-break-after:always;"></div>
+            </div>
+          </t>
+
+        </t>
+      </t>
+
+    </t>
+  </template>
+</odoo>
