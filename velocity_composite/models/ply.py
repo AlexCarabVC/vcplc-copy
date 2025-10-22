@@ -4,7 +4,6 @@ class Ply(models.Model):
     _name = 'velocity_composite.ply'
     _description = 'Ply'
     _order = 'sequence asc'
-    _display_name = 'name'  # AC
 
     name = fields.Many2one('product.template','Ply Name')
     active = fields.Boolean(string='Active', default=True)
@@ -18,7 +17,6 @@ class Ply(models.Model):
     vc_abs_width_uom = fields.Many2one("uom.uom","Abs Width UoM")
     vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area',digits=(15, 5))
     vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
-    vc_ply_qty = fields.Integer('Ply Qty')
     vc_rolled_flag = fields.Selection([('F', 'F'),
                                        ('F1', 'F1'),
                                        ('F2', 'F2'),
@@ -58,17 +56,3 @@ class Ply(models.Model):
             record.vc_abs_width_uom = record.name.vc_abs_width_uom
             record.vc_surface_area_uom = record.name.vc_surface_area_uom
             record.vc_abs_area_uom = record.name.vc_abs_area_uom
-
-
-# { AC
-class VelocityCompositePly(models.Model):
-    _inherit = 'velocity_composite.ply'
-
-    def name_get(self):
-        result = []
-        for rec in self:
-            # Show only the ply's product default code
-            name = rec.name.default_code or rec.name.name or ''
-            result.append((rec.id, name))
-        return result
-# AC }
