@@ -13,24 +13,6 @@
             <xpath expr="//group[@name='group_extra_info']//field[@name='vc_label_outputs']" position="after">
                 <field name="vc_pnumber" string="P/Number"/>
             </xpath>
-           
-            <!--AC REPLACEMENT PLIES-->
-            <xpath expr="//group[@name='group_extra_info']" position="after">
-                <group>
-                    <field name="vc_is_replacement_ply"/>
-                </group>
-
-                <group string="Replacement Ply Details"
-                       attrs="{'invisible': [('vc_is_replacement_ply', '=', False)]}">
-                    <field name="vc_parent_serial"/>
-                    <field name="vc_original_cutting_program" readonly="1"/>
-                    <field name="vc_replacement_ply_ref"
-                           domain="[('product_id.default_code', '=', vc_original_cutting_program_tmpl_code)]"/>
-                    <field name="vc_original_cutting_program_tmpl_code" invisible="1"/>
-                </group>
-            </xpath>
-            <!--AC-->
-            
         </field>
     </record>
 
