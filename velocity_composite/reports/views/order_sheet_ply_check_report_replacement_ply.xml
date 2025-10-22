@@ -630,7 +630,7 @@
         <field name="multi">True</field>
     </record>
 
-    <record id="action_report_order_sheet" model="ir.actions.report">
+    <record id="action_report_order_sheet_replacement_ply" model="ir.actions.report">
         <field name="name">Order Sheet</field>
         <field name="model">mrp.production</field>
         <field name="report_type">qweb-pdf</field>
@@ -643,7 +643,7 @@
         <field name="multi">True</field>
     </record>
 
-    <record id="action_report_ply_check" model="ir.actions.report">
+    <record id="action_report_ply_check_replacement_ply" model="ir.actions.report">
         <field name="name">Ply Check</field>
         <field name="model">mrp.production</field>
         <field name="report_type">qweb-pdf</field>
