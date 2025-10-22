@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="report_order_sheet_document">
+    <!-- RENAMED: unique replacement template id -->
+    <template id="report_order_sheet_document_repl">
         <t t-call="web.html_container">
             <t t-call="web.basic_layout">
                 <div class="page">
@@ -176,14 +177,7 @@
                       </tbody>
                     </table>
 
-                    <!--<div class="row" style="margin-right:5px; margin-top:5px;">
-                        <div class="col-4 text-start" style="font-size:30px; margin-top:5px; margin-left:5px;">
-                            <strong>Ply Designator.</strong>
-                        </div>
-                        <div class="col-7" style="border:1px solid black; margin-top:10px; padding:5px; margin-bottom:5px; font-size:18px;">
-                            <span t-if="part_number" t-esc="','.join(part_number)" />
-                        </div>
-                    </div>-->  
+                    <!-- keep original replacement logic -->
                     <t t-set="ply_data" t-value="o.get_replacement_ply_info()" />
                     <t t-set="part_number" t-value="ply_data.get('part_number', [])" />
                     
@@ -313,7 +307,8 @@
         </t>
     </template>
 
-    <template id="report_ply_check_document">
+    <!-- RENAMED: unique replacement template id -->
+    <template id="report_ply_check_document_repl">
         <t t-call="web.html_container">
             <t t-call="web.basic_layout">
                 <div class="page">
@@ -582,26 +577,29 @@
         </t>
     </template>
 
+    <!-- Combined template: now calls the *_repl templates -->
     <template id="report_order_sheet_ply_check_replacement_ply">
         <t t-foreach="docs" t-as="o">
-            <t t-call="velocity_composite.report_order_sheet_document" />
-            <t t-call="velocity_composite.report_ply_check_document" />
+            <t t-call="velocity_composite.report_order_sheet_document_repl" />
+            <t t-call="velocity_composite.report_ply_check_document_repl" />
         </t>
     </template>
 
-    <template id="report_order_sheet">
+    <!-- RENAMED wrapper IDs so they don't override base -->
+    <template id="report_order_sheet_repl">
         <t t-foreach="docs" t-as="o">
-            <t t-call="velocity_composite.report_order_sheet_document" />
+            <t t-call="velocity_composite.report_order_sheet_document_repl" />
         </t>
     </template>
 
-    <template id="report_ply_check">
+    <template id="report_ply_check_repl">
         <t t-foreach="docs" t-as="o">
-            <t t-call="velocity_composite.report_ply_check_document" />
+            <t t-call="velocity_composite.report_ply_check_document_repl" />
         </t>
     </template>
 
-    <record id="paperformat_order_sheet_ply_check" model="report.paperformat">
+    <!-- UNIQUE paperformat ID (fields unchanged) -->
+    <record id="paperformat_order_sheet_ply_check_repl" model="report.paperformat">
         <field name="name">Order Sheet and Ply Check (Replacement Ply)</field>
         <field name="default" eval="True" />
         <field name="format">Letter</field>
@@ -617,6 +615,7 @@
         <field name="dpi">90</field>
     </record>
 
+    <!-- ACTIONS: report_name/report_file made unique; paperformat points to the new ID -->
     <record id="action_report_order_sheet_ply_check_replacement_ply" model="ir.actions.report">
         <field name="name">Order Sheet and Ply Check (Replacement Ply)</field>
         <field name="model">mrp.production</field>
@@ -626,7 +625,7 @@
         <field name="print_report_name">'Order Sheet - %s' % object.name</field>
         <field name="binding_model_id" ref="mrp.model_mrp_production" />
         <field name="binding_type">report</field>
-        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check" />
+        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_repl" />
         <field name="multi">True</field>
     </record>
 
@@ -634,12 +633,12 @@
         <field name="name">Order Sheet</field>
         <field name="model">mrp.production</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">velocity_composite.report_order_sheet</field>
-        <field name="report_file">velocity_composite.report_order_sheet</field>
+        <field name="report_name">velocity_composite.report_order_sheet_repl</field>
+        <field name="report_file">velocity_composite.report_order_sheet_repl</field>
         <field name="print_report_name">'Order Sheet - %s' % object.name</field>
         <field name="binding_model_id" ref="mrp.model_mrp_production" />
         <field name="binding_type">report</field>
-        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check" />
+        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_repl" />
         <field name="multi">True</field>
     </record>
 
@@ -647,12 +646,12 @@
         <field name="name">Ply Check</field>
         <field name="model">mrp.production</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">velocity_composite.report_ply_check</field>
-        <field name="report_file">velocity_composite.report_ply_check</field>
+        <field name="report_name">velocity_composite.report_ply_check_repl</field>
+        <field name="report_file">velocity_composite.report_ply_check_repl</field>
         <field name="print_report_name">'Ply Check - %s' % object.name</field>
         <field name="binding_model_id" ref="mrp.model_mrp_production" />
         <field name="binding_type">report</field>
-        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check" />
+        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_repl" />
         <field name="multi">True</field>
     </record>
 </odoo>
