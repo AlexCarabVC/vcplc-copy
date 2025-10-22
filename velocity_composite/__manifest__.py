@@ -75,13 +75,15 @@
         'wizards/views/nest_closure.xml',
         'reports/views/report_layout.xml',
         'reports/views/order_sheet_ply_check_report.xml',
+        'reports/views/order_sheet_ply_check_report_consumable.xml',  # 👈 New - Consumbale JS
+        'reports/views/order_sheet_ply_check_report_replacement_ply.xml', # 👈 New - Replacement Ply JS
         'reports/views/ply_report.xml',
         'reports/views/report_roll_passport.xml',
         'reports/views/report_kit_passport.xml',
         'reports/views/report_mo_kit_passport.xml',
         'reports/views/delivery_note.xml',
-        'reports/views/delivery_note_nobarcode.xml',            # 👈 New
-        'reports/views/delivery_note_nobarcode_template.xml',    # 👈 New
+        'reports/views/delivery_note_nobarcode.xml',            
+        'reports/views/delivery_note_nobarcode_template.xml',  
         'reports/views/delivery_note_nobarcode_report.xml',
         'reports/views/delivery_note_template.xml',
         'reports/views/delivery_note_report.xml',
@@ -95,13 +97,12 @@
         'reports/views/report_saleorder.xml',
         'reports/views/finished_goods_dymolabel_template.xml',
         'reports/views/finished_goods_dymolabel_report.xml',
-        #'reports/views/custom_paperformat.xml',
         'reports/views/report_40_label_uk.xml',
         'reports/views/report_40_label_uk_action.xml',
-        #'reports/views/label_block_template.xml',
         'views/menu_items.xml',
         'views/res_partner_views.xml',
-        'views/res_bank_views.xml'
+        'views/res_bank_views.xml',
+        'reports/views/mkt_serial_label.xml',
     ],
     'application': True
 }

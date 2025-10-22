@@ -9,7 +9,55 @@ class MRPProduction(models.Model):
     vc_nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest", copy=False)
     vc_total_production_time = fields.Float("Total Production Time(Hrs)", copy=False)
     vc_label_outputs = fields.Integer("Label Outputs", compute="_compute_label_outputs", store=True, readonly=False)
+     
+    # { /AC REPLACEMENT }  
+    vc_is_replacement_ply = fields.Boolean(string="Replacement Ply")
 
+    vc_parent_serial = fields.Many2one(
+        'stock.lot',
+        string="Original Job Batch",
+        help="Select the Original Job Batch of the Replacement Ply"
+    )
+
+    vc_original_cutting_program = fields.Char(
+        string="Original Cutting Program",
+        readonly=True,
+        store=True,
+        compute="_compute_original_cutting_program",
+    )
+
+    vc_original_cutting_program_tmpl_code = fields.Char(
+        string="Template Cutting Program",
+        compute="_compute_original_cutting_program_tmpl_code",
+        store=False
+    )
+
+    vc_replacement_ply_ref = fields.Many2one(
+        'velocity_composite.ply',
+        string="Replacement Ply Ref",
+        domain="[('product_id.default_code', '=', vc_original_cutting_program_tmpl_code)]",
+        help="Select the Replacement Ply Reference",
+    )
+
+    @api.depends('vc_parent_serial')
+    def _compute_original_cutting_program(self):
+        """Get the variant product's cutting programme instead of default_code."""
+        for rec in self:
+            if rec.vc_parent_serial and rec.vc_parent_serial.product_id:
+                rec.vc_original_cutting_program = rec.vc_parent_serial.product_id.vc_cutting_programme or ''
+            else:
+                rec.vc_original_cutting_program = ''
+
+    @api.depends('vc_parent_serial')
+    def _compute_original_cutting_program_tmpl_code(self):
+        """Get the product template's default_code for filtering plies."""
+        for rec in self:
+            if rec.vc_parent_serial and rec.vc_parent_serial.product_id:
+                rec.vc_original_cutting_program_tmpl_code = rec.vc_parent_serial.product_id.product_tmpl_id.default_code or ''
+            else:
+                rec.vc_original_cutting_program_tmpl_code = ''
+    # { AC REPLACEMENT/ }
+        
     @api.depends('product_id')
     def _compute_label_outputs(self):
         for order in self:
@@ -86,6 +134,24 @@ class MRPProduction(models.Model):
             'part_number': part_number,
             'ply_ids': ply_ids,
         }
+
+    # { /AC REPLACEMENT }
+    def get_replacement_ply_info(self):
+        self.ensure_one()
+        ply = self.vc_replacement_ply_ref
+        if not ply:
+            return {}
+    
+        default_code = ply.name.default_code or ''
+        parts = default_code.split('_', 2)
+        rolled_flag = ply.vc_rolled_flag or ''
+    
+        return {
+            'ply_ref': [parts[0][:3]] if len(parts) > 0 else [],
+            'part_number': [parts[1]] if len(parts) > 1 else [],
+            'ply_ids': [(rolled_flag, parts[2])] if len(parts) > 2 else [],
+        }
+        # { AC REPLACEMENT/ }
 
     def current_date(self):
         return datetime.now().strftime("%d/%m/%Y")
