@@ -628,30 +628,4 @@
         <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_repl" />
         <field name="multi">True</field>
     </record>
-
-    <record id="action_report_order_sheet_replacement_ply" model="ir.actions.report">
-        <field name="name">Order Sheet</field>
-        <field name="model">mrp.production</field>
-        <field name="report_type">qweb-pdf</field>
-        <field name="report_name">velocity_composite.report_order_sheet_repl</field>
-        <field name="report_file">velocity_composite.report_order_sheet_repl</field>
-        <field name="print_report_name">'Order Sheet - %s' % object.name</field>
-        <field name="binding_model_id" ref="mrp.model_mrp_production" />
-        <field name="binding_type">report</field>
-        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_repl" />
-        <field name="multi">True</field>
-    </record>
-
-    <record id="action_report_ply_check_replacement_ply" model="ir.actions.report">
-        <field name="name">Ply Check</field>
-        <field name="model">mrp.production</field>
-        <field name="report_type">qweb-pdf</field>
-        <field name="report_name">velocity_composite.report_ply_check_repl</field>
-        <field name="report_file">velocity_composite.report_ply_check_repl</field>
-        <field name="print_report_name">'Ply Check - %s' % object.name</field>
-        <field name="binding_model_id" ref="mrp.model_mrp_production" />
-        <field name="binding_type">report</field>
-        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_repl" />
-        <field name="multi">True</field>
-    </record>
 </odoo>
