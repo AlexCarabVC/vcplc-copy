@@ -75,8 +75,11 @@
         'wizards/views/nest_closure.xml',
         'reports/views/report_layout.xml',
         'reports/views/order_sheet_ply_check_report.xml',
+        'reports/views/order_sheet_ply_check_report_BLY.xml',
         'reports/views/order_sheet_ply_check_report_consumable.xml',  # 👈 New - Consumbale JS
+        'reports/views/order_sheet_ply_check_report_consumable_BLY.xml',
         'reports/views/order_sheet_ply_check_report_replacement_ply.xml', # 👈 New - Replacement Ply JS
+        'reports/views/order_sheet_ply_check_report_replacement_ply_BLY.xml',
         'reports/views/ply_report.xml',
         'reports/views/report_roll_passport.xml',
         'reports/views/report_kit_passport.xml',
