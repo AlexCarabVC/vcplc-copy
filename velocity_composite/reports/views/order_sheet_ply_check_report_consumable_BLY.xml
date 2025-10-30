@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_order_sheet_document_cons_BLY">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <t t-set="current_date" t-value="o.current_date()" />
+                    <t t-set="ply_ref" t-value="o.get_ply_ref()['ply_ref']" />
+                    <t t-set="part_number" t-value="o.get_ply_ref()['part_number']" />
+                    <div class="row">
+                        <div class="col-4 text-start"> 
+                            <div>
+                                <b>MO</b>
+                            </div>
+                            <div t-field="o.name"
+                                t-options="{'widget': 'barcode','width': 250,'height': 40 ,'quiet': 0}" />
+                            <span t-field="o.name" />
+                        </div>
+                        <div class="col-4 text-center" style="font-size:25px;">
+                            <b>Manufacturing Order Sheet</b>
+                        </div>
+                        <div class="col-3 text-start">
+                            <div>
+                                <b>Serial Number</b>
+                            </div>
+                            <span t-field="o.lot_producing_id.name" />
+                        </div>
+                        <t t-set="prod_default_code" t-value="o.product_id.default_code[4:7]" />
+                        <div class="col-1 text-end">
+                            <b>
+                                <t t-esc="prod_default_code" />
+                            </b>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">
+                            <div class="row">
+                                <div style="width:90%;height:90px;border:1px solid black;">
+                                    <div style="margin-top:4px">&amp;nbsp;Print Date:</div>
+                                    <br />
+                                    &amp;nbsp;<span t-esc="current_date" />
+                                </div>
+                            </div>
+                            <div class="text-start" style="font-size:18px;margin-bottom:5px;">
+                                <strong>Kit ref.</strong>
+                            </div>
+                            <div class="text-start" style="font-size:18px;margin-bottom:5px;">
+                                <strong>Part No.</strong>
+                            </div>
+                            <br />
+                            <div class="text-start" style="font-size:18px;">
+                                <strong>Material</strong>
+                            </div>
+                            <br />
+                            <div class="text-start" style="font-size:18px;margin-bottom:5px;">
+                                <strong>Description</strong>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div
+                                    style="width:95%;height:90px;border:1px solid black;margin-bottom:2px">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div style="font-size:20px;margin-left:2px;">
+                                            <strong>Production Stamps</strong>
+                                        </div>
+                                        <div style="font-size:30px;font-family:Times;color:#d2d2d2">
+                                            <strong>1 &amp;nbsp;&amp;nbsp; 2 &amp;nbsp;&amp;nbsp; 3</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div style="font-size:20px;">
+                                            <strong>Work Instruction</strong>
+                                        </div>
+                                        <span t-field="o.product_id.vc_work_instruction" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div
+                                        style="width:75%;height:30px;border:1px solid black;margin-bottom:2px;margin-left:1px;font-size:15px">
+                                    <span style="margin-left:5px;"
+                                          t-field="o.product_id.default_code" />
+                                </div>
+                                <div
+                                        style="width:20%;height:30px;border:1px solid black;margin-bottom:2px;margin-left:1px;font-size:15px">
+                                </div>
+                            </div>
+                            <div
+                                    style="width:95%;height:30px;border:1px solid black;font-size:15px;margin-bottom:2px;">
+                                <span style="margin-left:5px;"
+                                      t-field="o.product_id.vc_customer_part_no" />
+                            </div>
+                            <div t-if="o.bom_id and o.bom_id.bom_line_ids" style="width:95%;height:55px;border:1px solid black;font-size:15px">
+                                <span style="margin-left:5px;"
+                                      t-field="o.bom_id.bom_line_ids[0].product_id.default_code" />
+                            </div>
+                            <div 
+                                 style="width:95%;height:55px;border:1px solid black;font-size:15px;margin-bottom:2px;">
+                                <span style="margin-left:5px;"
+                                      t-field="o.product_id.name" />
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div
+                                    style="width:100%;height:245px;border:1px solid black;margin-top:5px">
+                                <div class="text-center" style="font-size:25px;">
+                                    <strong>Cutting Information</strong>
+                                </div>
+                                <div class="row" style="margin-right:5px">
+                                    <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
+                                        <strong>Date</strong>
+                                    </div>
+                                    <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-right:5px">
+                                    <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
+                                        <strong>Time</strong>
+                                    </div>
+                                    <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-right:5px">
+                                    <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
+                                        <strong>Cut Side Up</strong>
+                                    </div>
+                                    <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
+                                        <span t-field="o.product_id.product_tmpl_id.vc_cut_side_up" style="font-size:14px;"/>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-right:5px; margin-top:10px;">
+                                    <div class="col-5 text-start" style="font-size:20px; margin-top:10px; margin-left:5px;">
+                                        <strong>Ply Count</strong>
+                                    </div>
+                                    <div class="border border-dark col-7" style="margin-top:10px; margin-right:5px; padding:10px;">
+                                        <t t-if="o.product_id.product_tmpl_id.vc_ply_count">
+                                            <span t-field="o.product_id.product_tmpl_id.vc_ply_count" />
+                                        </t>
+                                        <t t-else="">
+                                            <span>Not Available</span>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm" style="width:100%;border:1px solid black;margin-top:5px;font-size:14px;margin-bottom:5px;">
+                      <thead>
+                          <tr>
+                              <th class="col-1 text-start">Cell</th>
+                              <th class="col-3">Operation</th>
+                              <th class="col-8">Description</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                        <t t-set="counter" t-value="0"/>
+                        <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.cell in ['1', '2']).sorted(key=lambda r: r.sequence)" t-as="op">
+                            <t t-if="counter &lt; 10">
+                                <tr>
+                                    <td><t t-esc="op.cell"/></td>
+                                    <td><t t-esc="op.operation_id.name"/></td>
+                                    <td><t t-esc="op.operation_description"/></td>
+                                </tr>
+                                <t t-set="counter" t-value="counter + 1"/>
+                            </t>
+                        </t>
+                        <t t-foreach="range(counter, 10)" t-as="dummy">
+                          <tr>
+                              <td>&#160;</td>
+                              <td>&#160;</td>
+                              <td>&#160;</td>
+                          </tr>
+                        </t>
+                      </tbody>
+                    </table>
+
+                    <div class="row" style="margin-right:5px; margin-top:5px;">
+                        <div class="col-4 text-start" style="font-size:30px; margin-top:5px; margin-left:5px;">
+                            <strong>Ply Designator.</strong>
+                        </div>
+                        <div class="col-7" style="border:1px solid black; margin-top:10px; padding:5px; margin-bottom:5px; font-size:18px;">
+                            <span t-if="part_number" t-esc="','.join(part_number)" />
+                        </div>
+                    </div>  
+                    <table class="table table-bordered" style="width:100%;border:1px solid black;">
+                        <tr style="height:95px;">
+                            <td style="width:192px;padding:40px;">
+                                <span>
+                                    Material Batch Label
+                                </span>
+                            </td>
+                            <td style="width:192px;padding:40px;">
+                                <span>
+                                    Material Batch Label
+                                </span>
+                            </td>
+                            <td style="width:192px;padding:40px;">
+                                <span>
+                                    Material Batch Label
+                                </span>
+                            </td>
+                            <td style="width:192px;padding:40px;">
+                                <span>
+                                    Material Batch Label
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="display: flex; padding: 20px; border-top: 1px dashed black; margin-bottom: 30mm;">
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="row"
+                                 style="padding-left:30px;padding-right:20px;padding-top:15px;">
+                                <div class="col-9">
+                                    <div>
+                                        <strong>Serial Number</strong>
+                                        <div t-field="o.lot_producing_id.name"
+                                             t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}" />
+                                        <span t-field="o.lot_producing_id.name" />
+                                    </div><br />
+                                    <strong>
+                                        Date:</strong>&amp;nbsp;&amp;nbsp;<span t-esc="current_date" /><br />
+                                    <strong>Part
+                                        no:</strong>&amp;nbsp;&amp;nbsp;<span
+                                        t-field="o.product_id.vc_customer_part_no" /><br />
+                                    <strong>
+                                        Project:</strong>&amp;nbsp;&amp;nbsp;<span
+                                        t-field="o.product_id.vc_projectcode" /><br />
+                                    <div>
+                                        <strong>Cust Master Kit Ref</strong>
+                                        <div t-field="o.product_id.description_sale"
+                                             t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}" />
+                                        <span t-field="o.product_id.description_sale" />
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <label>Kitted by</label>
+                                    <div style="height: 70px;width: 70px; border: 1px solid black" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="row">
+                                <div class="col-5">
+                                    <div><strong>S/N:</strong>&amp;nbsp;<span
+                                            t-field="o.lot_producing_id.name" /></div>
+                                    <div><strong>Date:</strong>&amp;nbsp;<span t-esc="current_date" /></div>
+                                </div>
+                                <div class="col-7">
+                                    <strong>Kit ref:</strong>
+                                    <span t-field="o.product_id.default_code" />
+                                </div>
+                            </div>
+                            <table class="table table-bordered"
+                                   style="width:100%;border:1px solid black;">
+                                <tr style="height:95px;">
+                                    <td style="width:192px;padding:40px;">
+                                        <span>
+                                            Material Batch Label
+                                        </span>
+                                    </td>
+                                    <td style="width:192px;padding:40px;">
+                                        <span>
+                                            Material Batch Label
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr style="height:95px;">
+                                    <td style="width:192px;padding:40px;">
+                                        <span>
+                                            Material Batch Label
+                                        </span>
+                                    </td>
+                                    <td style="width:192px;padding:40px;">
+                                        <span>
+                                            Material Batch Label
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_ply_check_document_cons">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <t t-set="ply_ref" t-value="o.get_ply_ref()['ply_ref']" />
+                    <t t-set="part_number" t-value="o.get_ply_ref()['part_number']" />
+                    <t t-set="ply_ids" t-value="list(o.get_ply_ref()['ply_ids'])" />
+                    <t t-set="ply_ids_count" t-value="len(ply_ids)" />
+                    <t t-set="components" t-value="o.move_raw_ids" />
+                    <div class="row">
+                        <div class="col-3 text-center">
+                            <t t-if="o.name">
+                                <img
+                                        t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('EAN13', o.name or '', 270, 35)" />
+                            </t>
+                            <span t-field="o.name" />
+                        </div>
+                        <div class="col-5 text-center">
+                            <h2>
+                                <span>Ply Check Sheet</span>
+                            </h2>
+                        </div>
+                        <div class="col-4" style="text-align: right;">
+                            <h3>
+                                <t t-if="ply_ref" t-esc="','.join(ply_ref) " />
+                            </h3>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="row">
+                                    <div class="col-2">
+                                        <strong style="font-size:18px;">
+                                            Kit Ref.
+                                        </strong>
+                                    </div>
+                                    <div class="col-4"
+                                         style="border:1px solid black;margin-bottom:5px;padding:3px;">
+                                        <span style="font-size:16px;"
+                                              t-field="o.product_id.default_code" />
+                                    </div>
+                                    <div class="col-3">
+                                    </div>
+                                    <div class="col-2 text-right" style="margin-bottom:5px;">
+                                        <span style="font-size:18px;">Cutter/Kitter</span>
+                                    </div>
+                                    <div class="col-1 text-left"
+                                         style="width:70px;height:70px;border:1px solid black;margin-left:-20px;" />
+                                </div>
+                                <div class="row">
+                                    <div class="col-2">
+                                        <strong style="font-size:18px;">
+                                            Part No.
+                                        </strong>
+                                    </div>
+                                    <div class="col-4"
+                                         style="border:1px solid black; margin-bottom:5px;padding:3px;">
+                                        <span style="font-size:16px;"
+                                              t-field="o.product_id.vc_customer_part_no" />
+                                    </div>
+                                    <div class="col-1">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-12">
+                                        <table class="table table-sm table-bordered" style="border:1px solid black;font-size:14px;">
+                                            <thead>
+                                                <tr>
+                                                    <th class="col-1 text-start">Cell</th>
+                                                    <th class="col-3">Operation</th>
+                                                    <th class="col-8">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-set="counter" t-value="0"/>
+                                                <t t-foreach="o.product_id.operation_ids.filtered(lambda op: op.cell == '3').sorted(key=lambda r: r.sequence)" t-as="op">
+                                                    <t t-if="counter &lt; 5">
+                                                        <tr>
+                                                            <td><t t-esc="op.cell"/></td>
+                                                            <td><t t-esc="op.operation_id.name"/></td>
+                                                            <td><t t-esc="op.operation_description"/></td>
+                                                        </tr>
+                                                        <t t-set="counter" t-value="counter + 1"/>
+                                                    </t>
+                                                </t>
+                                                <t t-foreach="range(counter, 5)" t-as="dummy">
+                                                    <tr>
+                                                        <td>&#160;</td>
+                                                        <td>&#160;</td>
+                                                        <td>&#160;</td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-right:5px; margin-top:5px;">
+                                    <div class="col-4 text-start" style="font-size:30px; margin-top:5px; margin-left:5px;">
+                                        <strong>Ply Designator.</strong>
+                                    </div>
+                                    <div class="col-7" style="border:1px solid black; margin-top:5px; padding:5px; margin-bottom:5px; font-size:24px;">
+                                        <span t-if="part_number" t-esc="','.join(part_number)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <!-- (large commented block kept exactly as provided) -->
+
+                    
+                    <!---->
+                    <t t-set="ply_ids" t-value="list(o.get_ply_ref()['ply_ids'])"/>
+                    <t t-set="ply_ids_count" t-value="len(ply_ids)"/>
+                    
+                    <t t-set="vc_lines" t-value="o.product_id.vc_ply_ids.sorted(key=lambda r: r.sequence)"/>
+                    <t t-set="vc_count" t-value="len(vc_lines)"/>
+                    
+                    <t t-set="row_count" t-value="min(ply_ids_count, vc_count)"/>
+                    
+                    <t t-set="ROWS_PER_COL" t-value="25"/>
+                    
+                    <t t-set="ROWS_PER_PAGE" t-value="ROWS_PER_COL * 2"/>
+                    
+                    <t t-foreach="range(0, -(-row_count // ROWS_PER_PAGE))" t-as="page">
+                      <div class="row" style="margin-top:10px;">
+                        <t t-foreach="[0, ROWS_PER_COL]" t-as="col_offset">
+                          <div class="col-6" style="padding:5px;">
+                            <table class="table table-sm table-bordered" style="font-size:12px; border:1px solid black;">
+                              <thead>
+                                <tr>
+                                  <th>Ply Ref</th>
+                                  <th>F/R</th>
+                                  <th class="text-end">Qty</th>
+                                  <th class="text-end">Width</th>
+                                  <th class="text-end">Length</th>
+                                  <th class="text-center">✓</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <t t-foreach="range(0, ROWS_PER_COL)" t-as="i">
+                                  <t t-set="idx" t-value="page*ROWS_PER_PAGE + col_offset + i"/>
+                                  <tr t-if="idx &lt; row_count">
+                                    <t t-set="ply_ref" t-value="ply_ids[idx][1]"/>
+                                    <t t-set="ply_fr"  t-value="ply_ids[idx][0]"/>
+                                    <t t-set="line" t-value="vc_lines[idx]"/>
+                                    <td><t t-esc="ply_ref"/></td>
+                                    <td class="text-center"><t t-esc="ply_fr"/></td>
+                                    <td class="text-end"><span t-field="line.vc_ply_qty"/></td>
+                                    <td class="text-end">
+                                      <span t-field="line.vc_abs_width"/> <span t-field="line.vc_abs_width_uom"/>
+                                    </td>
+                                    <td class="text-end">
+                                      <span t-field="line.vc_abs_length"/> <span t-field="line.vc_abs_length_uom"/>
+                                    </td>
+                                    <td></td>
+                                  </tr>
+                                  <tr t-if="idx &gt;= row_count">
+                                    <td>&#160;</td><td></td><td></td><td></td><td></td><td></td>
+                                  </tr>
+                                </t>
+                              </tbody>
+                            </table>
+                          </div>
+                        </t>
+                      </div>
+                      <div style="page-break-before:always;"></div>
+                    </t>
+
+                    <!---->
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_order_sheet_ply_check_consumable_BLY">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="velocity_composite.report_order_sheet_document_cons_BLY" />
+            <t t-call="velocity_composite.report_ply_check_document_cons" />
+        </t>
+    </template>
+
+    <template id="report_order_sheet_cons">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="velocity_composite.report_order_sheet_document_cons" />
+        </t>
+    </template>
+
+    <template id="report_ply_check_cons">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="velocity_composite.report_ply_check_document_cons" />
+        </t>
+    </template>
+
+    <record id="paperformat_order_sheet_ply_check_cons_BLY" model="report.paperformat">
+        <field name="name">Order Sheet and Ply Check (BLY)</field>
+        <field name="default" eval="True" />
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">3</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_order_sheet_ply_check_consumable_BLY" model="ir.actions.report">
+        <field name="name">Order Sheet and Ply Check (Consumable) (BLY)</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.report_order_sheet_ply_check_consumable_BLY</field>
+        <field name="report_file">velocity_composite.report_order_sheet_ply_check_consumable_BLY</field>
+        <field name="print_report_name">'Order Sheet (Consumable) (BLY) - %s' % object.name</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_production" />
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_cons_BLY" />
+        <field name="multi">True</field>
+    </record>
+</odoo>
