@@ -254,28 +254,16 @@
                             </div>
                         </div>
                         <div class="col-6" style="margin-left:10px; margin-top:10px;"> <!-- AC NEW -->
-                            <div class="row" style="margin-left:5px;"> <!-- AC NEW -->
-                                <div class="col-5">
-                                    <div>
-                                        <strong>Original S/N:</strong>
-                                        <span t-field="o.vc_parent_serial.name" />
-                                    </div>
-                                    <!--<div>
-                                        <strong>Date:</strong>
-                                        <span t-esc="current_date" />
-                                    </div>-->
+                            <div class="row" style="margin-left:5px;"> <!-- AC NEW -->                               
+                                <div class="col-5" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                    <strong>Original S/N:</strong>
+                                    <span t-field="o.vc_parent_serial.name" style="font-size:12px; display:inline-block; max-width:100%;"/>
                                 </div>
                                 
-                                <div class="col-7">
-                                    <strong>Original Kit Ref:</strong><br/>
-                                    <t t-if="o.vc_parent_serial.product_id.default_code">
-                                        <span t-esc="o.vc_parent_serial.product_id.default_code" />
-                                    </t>
-                                    <t t-else="">
-                                        <span>Not Available</span>
-                                    </t>
-                                </div>
-                                
+                                <div class="col-7" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                    <strong>Original Kit Ref:</strong>
+                                    <span t-field="o.vc_parent_serial.product_id.default_code" style="font-size:12px; display:inline-block; max-width:100%;"/>
+                                </div> 
                             </div>
                             <table class="table table-bordered"
                                    style="width:100%;border:1px solid black;">
