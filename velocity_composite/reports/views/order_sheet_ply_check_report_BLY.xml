@@ -406,152 +406,62 @@
                     <t t-foreach="range(0,-(-ply_ids_count//80))" t-as="x">
                         <span t-if="x &gt; 0 " t-field="o.name" />
                         <div class="row">
-                            <div class="col-3" style="padding:5px;">
-                                <table class="table table-sm table-bordered" style="border:2px solid black;">
-                                    <thead>
-                                        <tr>
-                                            <th style="width:70%;height:24px;border:2px solid black;">
-                                                Ply ref
-                                            </th>
-                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
-                                                F/R</th>
-                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
-                                                <span class="fa fa-check" />
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <t t-foreach="range((80*x + 0),(80*x + 20))" t-as="i">
+                            <t t-foreach="range(0, 4)" t-as="col_index">
+                                <div class="col-3" style="padding:5px;">
+                                    <table class="table table-sm table-bordered" style="border:2px solid black;">
+                                        <thead>
                                             <tr>
-                                                <td style="width:70%;height:24px;border:2px solid black;">
-                                                    <span t-if="i &lt; ply_ids_count "
-                                                          t-esc="ply_ids[i][1]" />
-                                                    <span t-else="" />
-                                                </td>
-                                                <td class="text-center"
-                                                    style="width:15%;height:24px;border:2px solid black;">
-                                                    <span t-if="i &lt; ply_ids_count "
-                                                          t-esc="ply_ids[i][0]" />
-                                                    <span t-else="" />
-                                                </td>
-                                                <td style="width:15%;height:24px;border:2px solid black;">
-                                                    <span />
-                                                </td>
+                                                <th style="width:70%;height:24px;border:2px solid black;">
+                                                    Ply ref
+                                                </th>
+                                                <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
+                                                    F/R
+                                                </th>
+                                                <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
+                                                    <span class="fa fa-check" />
+                                                </th>
                                             </tr>
-                                        </t>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="col-3" style="padding:5px;">
-                                <table class="table table-sm table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th style="width:70%;height:24px;border:2px solid black;">
-                                                Ply ref
-                                            </th>
-                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
-                                                F/R</th>
-                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
-                                                <span class="fa fa-check" />
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <t t-foreach="range((80*x + 20),(80*x + 40))" t-as="i">
-                                            <tr>
-                                                <td style="width:70%;height:24px;border:2px solid black;">
-                                                    <span t-if="i &lt; ply_ids_count "
-                                                          t-esc="ply_ids[i][1]" />
-                                                    <span t-else="" />
-                                                </td>
-                                                <td class="text-center"
-                                                    style="width:15%;height:24px;border:2px solid black;">
-                                                    <span t-if="i &lt; ply_ids_count "
-                                                          t-esc="ply_ids[i][0]" />
-                                                    <span t-else="" />
-                                                </td>
-                                                <td style="width:15%;height:24px;border:2px solid black;">
-                                                    <span />
-                                                </td>
-                                            </tr>
-                                        </t>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="col-3" style="padding:5px;">
-                                <table class="table table-sm table-bordered" style="border:2px solid black;">
-                                    <thead>
-                                        <tr>
-                                            <th style="width:70%;height:24px;border:2px solid black;">
-                                                Ply ref
-                                            </th>
-                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
-                                                F/R</th>
-                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
-                                                <span class="fa fa-check" />
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <t t-foreach="range((80*x + 40),(80*x + 60))" t-as="i">
-                                            <tr>
-                                                <td style="width:70%;height:24px;border:2px solid black;">
-                                                    <span t-if="i &lt; ply_ids_count "
-                                                          t-esc="ply_ids[i][1]" />
-                                                    <span t-else="" />
-                                                </td>
-                                                <td class="text-center"
-                                                    style="width:15%;height:24px;border:2px solid black;">
-                                                    <span t-if="i &lt; ply_ids_count "
-                                                          t-esc="ply_ids[i][0]" />
-                                                    <span t-else="" />
-                                                </td>
-                                                <td style="width:15%;height:24px;border:2px solid black;">
-                                                    <span />
-                                                </td>
-                                            </tr>
-                                        </t>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="col-3" style="padding:5px;">
-                                <table class="table table-sm table-bordered" style="border:2px solid black;">
-                                    <thead>
-                                        <tr>
-                                            <th style="width:70%;height:24px;border:2px solid black;">
-                                                Ply ref
-                                            </th>
-                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
-                                                F/R</th>
-                                            <th class="text-center" style="width:15%;height:24px;border:2px solid black;">
-                                                <span class="fa fa-check" />
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <t t-foreach="range((80*x + 60),(80*x + 80))" t-as="i">
-                                            <tr>
-                                                <td style="width:70%;height:24px;border:2px solid black;">
-                                                    <span t-if="i &lt; ply_ids_count "
-                                                          t-esc="ply_ids[i][1]" />
-                                                    <span t-else="" />
-                                                </td>
-                                                <td class="text-center"
-                                                    style="width:15%;height:24px;border:2px solid black;">
-                                                    <span t-if="i &lt; ply_ids_count "
-                                                          t-esc="ply_ids[i][0]" />
-                                                    <span t-else="" />
-                                                </td>
-                                                <td style="width:15%;height:24px;border:2px solid black;">
-                                                    <span />
-                                                </td>
-                                            </tr>
-                                        </t>
-                                    </tbody>
-                                </table>
-                            </div>
+                                        </thead>
+                                        <tbody>
+                                            <t t-set="start_index" t-value="80*x + col_index*20"/>
+                                            <t t-set="end_index" t-value="start_index + 20"/>
+                                            <t t-foreach="range(start_index, end_index)" t-as="i">
+                                                <tr>
+                                                    <!-- Ply ref column -->
+                                                    <td style="width:70%;height:24px;border:2px solid black;">
+                                                        <t t-if="i &lt; ply_ids_count">
+                                                            <span t-att-style="'font-size:%spx;' % o.fit_font_to_cell(ply_ids[i][1], 120, base_px=14, min_px=8)"
+                                                                  t-esc="ply_ids[i][1]" />
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span />
+                                                        </t>
+                                                    </td>
+                                                    
+                                                    <!-- F/R column -->
+                                                    <td class="text-center" style="width:15%;height:24px;border:2px solid black;">
+                                                        <t t-if="i &lt; ply_ids_count">
+                                                            <span t-att-style="'font-size:%spx;' % o.fit_font_to_cell(ply_ids[i][0], 30, base_px=14, min_px=8)"
+                                                                  t-esc="ply_ids[i][0]" />
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span />
+                                                        </t>
+                                                    </td>
+
+                    
+                                                    <!-- Tick column -->
+                                                    <td style="width:15%;height:24px;border:2px solid black;">
+                                                        <span />
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
                         </div>
-                        <div style="page-break-before:always;"> </div>
+                        <div style="page-break-before:always;"></div>
                     </t>
                 </div>
             </t>
