@@ -39,6 +39,11 @@ class MRPProduction(models.Model):
         help="Select the Replacement Ply Reference",
     )
 
+    # { /AC JS PLY CHECK } 
+    def fit_font_to_cell(self, *args, **kwargs):
+        return self.env['report.velocity_composite.report_ply_check_document']._fit_font_to_cell(*args, **kwargs)
+    # { /AC JS PLY CHECK } 
+
     @api.depends('vc_parent_serial')
     def _compute_original_cutting_program(self):
         """Get the variant product's cutting programme instead of default_code."""
