@@ -219,17 +219,21 @@
                     </div>
                     <div class="row">
                         <div class="col-6">
-                            <div class="row"
-                                 style="padding-left:30px;padding-right:20px;padding-top:15px;">
-                                <div class="col-9">
-                                    <div>
+                            <!-- Active working section -->
+                            <!-- AC NEW -->
+                            <div class="row" style="padding-left:30px;padding-right:20px;">
+                                <div class="col-9" style="margin-top:5px;">
+                                    <div style="margin-bottom:2px;">
                                         <strong>Serial Number</strong>
                                         <div t-field="o.lot_producing_id.name"
-                                             t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}" />
-                                        <span t-field="o.lot_producing_id.name" />
-                                    </div><br />
-                                    <strong>
-                                        Date:</strong>&amp;nbsp;&amp;nbsp;<span t-esc="current_date" /><br />
+                                             t-options="{'widget': 'barcode', 'width': 150, 'height': 30, 'quiet': 0}"></div>
+                                        <span t-field="o.lot_producing_id.name" style="display:block; margin-top:2px;"></span>
+                                    </div>
+                                    <div style="margin-bottom:2px;">
+                                        <strong>Date:</strong>
+                                        <span t-esc="current_date" style="margin-left:5px;"></span>
+                                    </div>
+                                    <!-- AC NEW -->  
                                     <strong>Part
                                         no:</strong>&amp;nbsp;&amp;nbsp;<span
                                         t-field="o.product_id.vc_customer_part_no" /><br />
@@ -243,23 +247,23 @@
                                         <span t-field="o.product_id.description_sale" />
                                     </div>
                                 </div>
-                                <div class="col-3">
+                                <div class="col-3" style="margin-top:10px;"> <!-- AC NEW -->
                                     <label>Kitted by</label>
-                                    <div style="height: 70px;width: 70px; border: 1px solid black" />
+                                    <div style="height: 70px; width: 70px; border: 1px solid black; margin-top:10px;" /> <!-- AC NEW -->
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <div class="row">
+                        <div class="col-6" style="margin-left:10px; margin-top:10px;"> <!-- AC NEW -->
+                            <div class="row" style="margin-left:5px;"> <!-- AC NEW -->
                                 <div class="col-5">
                                     <div>
                                         <strong>Original S/N:</strong>
                                         <span t-field="o.vc_parent_serial.name" />
                                     </div>
-                                    <div>
+                                    <!--<div>
                                         <strong>Date:</strong>
                                         <span t-esc="current_date" />
-                                    </div>
+                                    </div>-->
                                 </div>
                                 
                                 <div class="col-7">
@@ -586,9 +590,9 @@
     </template>
 
     <!-- RENAMED wrapper IDs so they don't override base -->
-    <template id="report_order_sheet_repl">
+    <template id="report_order_sheet_repl_BLY">
         <t t-foreach="docs" t-as="o">
-            <t t-call="velocity_composite.report_order_sheet_document_repl" />
+            <t t-call="velocity_composite.report_order_sheet_document_repl_BLY" />
         </t>
     </template>
 
