@@ -703,7 +703,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                 "part_no": subkit_customer_part,
                                 "material_ref": "",
                                 "supplier_batch": "",
-                                "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{int(min_kit_life_hours)}",
+                                "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{math.ceil(min_kit_life_hours / 24)}",
                             })
                     
                             # --- Subkit material/component rows
@@ -825,7 +825,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                         "part_no": customer_part_no,
                         "material_ref": cos_para,
                         "supplier_batch": line_block,
-                        "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{int(min_kit_life_hours)}",
+                        "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{math.ceil(min_kit_life_hours / 24)}",
                     })
                 
                     # Component rows (only here we show material ref)
