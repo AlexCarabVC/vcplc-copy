@@ -722,7 +722,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                         expiry_dt = departure_dt + timedelta(hours=remaining_life_hrs)
                                         expiry_date = expiry_dt.strftime("%d/%m/%Y")
                                     
-                                    ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(remaining_life_hrs)}"
+                                    ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{math.ceil(remaining_life_hrs / 24)}"
 
                     
                                     kits_payload.append({
@@ -843,7 +843,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                 expiry_dt = departure_dt + timedelta(hours=remaining_life_hrs)
                                 expiry_date = expiry_dt.strftime("%d/%m/%Y")
                             
-                            ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(remaining_life_hrs)}"
+                            ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{math.ceil(remaining_life_hrs / 24)}"
                             r = f"{expiry_date}{'&nbsp;'*8}{int(remaining_life_hrs)}"
                 
                             kits_payload.append({
