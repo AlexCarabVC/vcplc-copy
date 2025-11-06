@@ -620,7 +620,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                         "part_no": mkt_product.vc_customer_part_no or "",
                         "material_ref": cos_para,
                         "supplier_batch": line_block,
-                        "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{math.ceil(min_kit_life_hours / 24)}",
+                        "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{int(round(min_kit_life_hours / 24))}",
                     })
             
                     # --- Subkits and components
@@ -703,7 +703,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                 "part_no": subkit_customer_part,
                                 "material_ref": "",
                                 "supplier_batch": "",
-                                "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{math.ceil(min_kit_life_hours / 24)}",
+                                "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{int(round(min_kit_life_hours / 24))}",
                             })
                     
                             # --- Subkit material/component rows
@@ -722,8 +722,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                         expiry_dt = departure_dt + timedelta(hours=remaining_life_hrs)
                                         expiry_date = expiry_dt.strftime("%d/%m/%Y")
                                     
-                                    ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{math.ceil(remaining_life_hrs / 24)}"
-
+                                    ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(round(remaining_life_hrs / 24))}"
                     
                                     kits_payload.append({
                                         "batch": "",
@@ -825,7 +824,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                         "part_no": customer_part_no,
                         "material_ref": cos_para,
                         "supplier_batch": line_block,
-                        "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{math.ceil(min_kit_life_hours / 24)}",
+                        "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{int(round(min_kit_life_hours / 24))}",
                     })
                 
                     # Component rows (only here we show material ref)
@@ -843,7 +842,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                 expiry_dt = departure_dt + timedelta(hours=remaining_life_hrs)
                                 expiry_date = expiry_dt.strftime("%d/%m/%Y")
                             
-                            ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{math.ceil(remaining_life_hrs / 24)}"
+                            ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(round(remaining_life_hrs / 24))}"
                             r = f"{expiry_date}{'&nbsp;'*8}{int(remaining_life_hrs)}"
                 
                             kits_payload.append({
