@@ -20,6 +20,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
         """Build the CofC/Delivery Note PDF, supporting multiple masterkits (each with its own data8/rows2/rows5),
         attach it to the record, and return a download URL. Visual layout unchanged."""
         import logging
+        import math
         from datetime import datetime, timedelta
         from odoo.modules.module import get_module_resource
         from io import BytesIO
@@ -619,7 +620,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                         "part_no": mkt_product.vc_customer_part_no or "",
                         "material_ref": cos_para,
                         "supplier_batch": line_block,
-                        "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{int(min_kit_life_hours)}",
+                        "ambient_expiry": f"Min Kit Life&nbsp;&nbsp;&nbsp;{math.ceil(min_kit_life_hours / 24)}",
                     })
             
                     # --- Subkits and components
