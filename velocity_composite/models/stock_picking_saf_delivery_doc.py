@@ -144,27 +144,45 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
             from reportlab.lib import colors
             from reportlab.lib.styles import ParagraphStyle
             from reportlab.lib.enums import TA_CENTER
-            from reportlab.lib.utils import ImageReader
         
             if not value:
                 return ""
-            d = createBarcodeDrawing('Code128', value=value, barHeight=20, humanReadable=False)
+        
+            # Create base barcode at consistent height
+            d = createBarcodeDrawing(
+                'Code128',
+                value=value,
+                barHeight=BAR_H,
+                humanReadable=False
+            )
+        
+            # Scale proportionally if too wide, but preserve height
             max_w = max(1.0, col_w * 0.95)
             if d.width > max_w:
-                s = max_w / d.width
-                d.scale(s, s)
-                d.width *= s
-                d.height *= s
+                scale = max_w / d.width
+                d.scale(scale, 1.0)  # only scale horizontally
+                d.width *= scale
+        
             d.hAlign = 'CENTER'
-            human_text = Paragraph(value, ParagraphStyle('barcode_txt', fontName='Helvetica', fontSize=7, alignment=TA_CENTER))
-            t = Table([[d], [human_text]], style=TableStyle([
-                ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-                ('LEFTPADDING', (0, 0), (-1, -1), 0),
-                ('RIGHTPADDING', (0, 0), (-1, -1), 0),
-                ('TOPPADDING', (0, 0), (-1, -1), 0),
-                ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
-            ]))
+        
+            human_text = Paragraph(value, ParagraphStyle(
+                'barcode_txt',
+                fontName='Helvetica',
+                fontSize=8,
+                alignment=TA_CENTER
+            ))
+        
+            t = Table(
+                [[d], [human_text]],
+                style=TableStyle([
+                    ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+                    ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                    ('LEFTPADDING', (0, 0), (-1, -1), 0),
+                    ('RIGHTPADDING', (0, 0), (-1, -1), 0),
+                    ('TOPPADDING', (0, 0), (-1, -1), 0),
+                    ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
+                ])
+            )
             return t
 
         
@@ -558,9 +576,20 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                             total_rolls += subkit_prod.kit_rolls or 0
             
                     # --- Masterkit barcodes
+                    # Batch barcode for THIS masterkit (was missing / re-used)
                     barcode_batch = barcode_cell(mkt_lot.name or "", col_w=100)
+                
+                    # Kit-ref barcode (widened but kept centred)
                     barcode_kitref_main = barcode_cell(mkt_product.description_sale or "", col_w=100)
-            
+                    try:
+                        S = 1.35  # widen factor
+                        d = barcode_kitref_main._cellvalues[0][0]
+                        orig_width = d.width
+                        d.scale(S, 1.0)
+                        d.translate(-(orig_width * (S - 1.0)) / 2.0, 0)  # recenter
+                    except Exception:
+                        pass
+        
                     small_center_style = ParagraphStyle(
                         'SmallCenter',
                         fontName='Helvetica',
@@ -762,6 +791,14 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
 
                     # Kit ref barcode (standalone subkit)
                     barcode_kitref = barcode_cell(product.description_sale or "", col_w=100)
+                    try:
+                        S = 1.35
+                        d = barcode_kitref._cellvalues[0][0]
+                        orig_width = d.width
+                        d.scale(S, 1.0)
+                        d.translate(-(orig_width * (S - 1.0)) / 2.0, 0)
+                    except Exception:
+                        pass
 
                     # Bags/Rolls line
                     small_center_style = ParagraphStyle(
