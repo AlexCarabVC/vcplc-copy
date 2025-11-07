@@ -16,6 +16,7 @@ from . import mrp_nest
 from . import mrp_production
 from . import stock_picking
 from . import stock_picking_saf_delivery_doc
+from . import stock_picking_bcl_delivery_doc
 from . import purchase_orders
 from . import projects
 from . import crm
