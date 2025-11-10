@@ -636,12 +636,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                         leading=8,
                         alignment=TA_CENTER
                     )
-                    # Just show the Kit Ref text (no Bags/Rolls line)
-                    #kit_ref_cell = Paragraph(
-                    #    f"<font size=8>{mkt_product.description_sale or ''}</font>",
-                    #    ParagraphStyle("KitRefText", fontName="Helvetica", fontSize=8, alignment=TA_CENTER)
-                    #)
-
+                    
                     # --- Condition of Supply (only if text exists)
                     if mkt_product.description_pickingout:
                         cos_para = Table([
@@ -656,13 +651,19 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                         ]))
                     else:
                         cos_para = ""
+
+                    # --- format part number (split on underscores)
+                    part_no_val = mkt_product.vc_customer_part_no or ""
+                    if "_" in part_no_val:
+                        parts = [p.strip() for p in part_no_val.split("_") if p.strip()]
+                        part_no_val = "<br/>".join(parts)
             
                     # --- Masterkit header row
                     kits_payload.append({
                         "batch": barcode_batch,
                         "kit_ref": kit_ref_cell,
                         "kit_desc": mkt_product.name or "",
-                        "part_no": mkt_product.vc_customer_part_no or "",
+                        "part_no": part_no_val,
                         "material_ref": cos_para,
                         "supplier_batch": "",
                         "material_cofc": "",
@@ -734,13 +735,19 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                     alignment=TA_CENTER
                                 )
                             )
+
+                            # --- format part number (split on underscores)
+                            part_no_val = mkt_product.vc_customer_part_no or ""
+                            if "_" in part_no_val:
+                                parts = [p.strip() for p in part_no_val.split("_") if p.strip()]
+                                part_no_val = "<br/>".join(parts)
                     
                             # --- Add Subkit main row (centered, no material ref)
                             kits_payload.append({
                                 "batch": batch_para,
                                 "kit_ref": kit_ref_cell,
                                 "kit_desc": "",  # Subkits under Masterkit shouldn't have description
-                                "part_no": subkit_customer_part,
+                                "part_no": part_no_val,
                                 "material_ref": "",
                                 "supplier_batch": "",
                                 "material_cofc": "",
@@ -812,11 +819,15 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                         alignment=TA_CENTER
                     )
                     subkit_sales_desc = product.description_sale or ""
-                    kit_ref_cell = Paragraph(
-                        f"<font size=8>{subkit_sales_desc}</font>",
-                        ParagraphStyle("KitRefText", fontName="Helvetica", fontSize=8, alignment=TA_CENTER)
-                    )
 
+                    kit_ref_cell = NoWrapText(
+                        str(subkit_sales_desc or ""),
+                        width=100,
+                        height=12,
+                        font="Helvetica",
+                        size=8,
+                        align="CENTER"
+                    )
                 
                     # Condition of Supply (only if text exists)
                     if product.description_pickingout:
