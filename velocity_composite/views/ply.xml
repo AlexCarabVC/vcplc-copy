@@ -20,6 +20,8 @@
                 <field name="product_id" attrs="{'readonly': [('product_id', '!=', False)]}" force_save="1"/>
                 <field name="name" required="1" domain="[('vc_is_ply', '=', True)]"/>
                 <field name="sequence"/>
+                <field name="vc_rolled_flag" />
+                <field name="vc_ply_qty" />
                 <field name="vc_surface_area"/>
                 <field name="vc_surface_area_uom"/>
                 <field name="vc_abs_length"/>
@@ -27,8 +29,7 @@
                 <field name="vc_abs_width"/>
                 <field name="vc_abs_width_uom"/>
                 <field name="vc_abs_area"/>
-                <field name="vc_abs_area_uom"/>
-                <field name="vc_rolled_flag" />
+                <field name="vc_abs_area_uom"/>                
                 <field name="active" invisible="1"/>
             </tree>
         </field>
