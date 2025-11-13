@@ -872,21 +872,23 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                 
                     # Component rows (only here we show material ref)
                     if components:
+                        
+                        subkit_remaining_life_hrs = float(getattr(move_line.lot_id, "vc_current_remaining_life_hrs", 0.0))
+                        
                         for comp in components:
                             supplier_batch = comp.component_lot_id.name or ""
                             mat_product = comp.component_lot_id.product_id
                             mat_ref = mat_product.default_code or ""
-                
-                            # Use Remaining Life (Hrs) instead of Actual Life (Hrs)
-                            remaining_life_hrs = float(getattr(comp, "remaining_life", 0.0))
+
                             expiry_date = ""
-                            if departure_dt and remaining_life_hrs:
+                            if departure_dt and subkit_remaining_life_hrs:
                                 from datetime import timedelta
-                                expiry_dt = departure_dt + timedelta(hours=remaining_life_hrs)
+                                expiry_dt = departure_dt + timedelta(hours=subkit_remaining_life_hrs)
                                 expiry_date = expiry_dt.strftime("%d/%m/%Y")
                             
-                            ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(round(remaining_life_hrs / 24))}"
-                            r = f"{expiry_date}{'&nbsp;'*8}{int(remaining_life_hrs)}"
+                            ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(round(subkit_remaining_life_hrs / 24))}"
+                            r = f"{expiry_date}{'&nbsp;'*8}{int(subkit_remaining_life_hrs)}"
+
                 
                             kits_payload.append({
                                 "batch": "",
