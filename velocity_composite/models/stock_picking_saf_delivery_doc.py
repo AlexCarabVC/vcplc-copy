@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 import base64
 from io import BytesIO
 
@@ -38,6 +39,11 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
         from xml.sax.saxutils import escape as x
     
         self.ensure_one()
+
+        # Require departure time
+        if not self.vc_departure_time:
+            raise UserError("Departure Time is not set. Please enter a Departure Time before printing the SAF Delivery Document.")
+
     
         _logger = logging.getLogger(__name__)
         _logger.info(">>>>>> action_delivery_pdf CALLED for record(s): %s", self.ids)
