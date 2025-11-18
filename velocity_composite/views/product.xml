@@ -70,45 +70,48 @@
                 <field name="vc_is_ply"/>
                 <field name="vc_work_instruction" />
 
-		<!--AC-->
-		<label for="vc_sales_bom"/>
-		<div name="vc_sales_bom">
-			<field name="vc_sales_bom" class="oe_inline"/>
-		</div>
-		<label for="vc_costed_bom"/>
-		<div name="vc_costed_bom">
-			<field name="vc_costed_bom" class="oe_inline"/>
-		</div>
-		<label for="vc_standard_bom"/>
-		<div name="vc_standard_bom">
-			<field name="vc_standard_bom" class="oe_inline"/>
-		</div>
-		<label for="vc_single_bom"/>
-		<div name="vc_single_bom">
-			<field name="vc_single_bom" class="oe_inline"/>
-		</div>
-		<label for="vc_fly_away_bom"/>
-		<div name="vc_fly_away_bom">
-			<field name="vc_fly_away_bom" class="oe_inline"/>
-		</div>
-		<label for="manual_standard_price"/>
-		<div name="manual_standard_price">
-			<field name="manual_standard_price" class="oe_inline"/>
-		</div>
-
-		<label for="default_work_life"/>
-		<div name="default_work_life">
-		  	<field name="default_work_life" class="oe_inline"/>
-		</div>
-		<label for="kit_bags"/>
-		<div name="kit_bags">
-		  	<field name="kit_bags" class="oe_inline"/>
-		</div>
-		<label for="kit_rolls"/>
-		<div name="kit_rolls">
-		  	<field name="kit_rolls" class="oe_inline"/>
-		</div>
-		<!--AC-->
+				<!--AC-->
+				<label for="vc_bom_uom"/>
+				<div name="vc_bom_uom">
+				    <field name="vc_bom_uom" class="oe_inline" placeholder="Select UoM"/>
+				</div>
+				<label for="vc_sales_bom"/>
+				<div name="vc_sales_bom">
+					<field name="vc_sales_bom" class="oe_inline"/>
+				</div>
+				<label for="vc_costed_bom"/>
+				<div name="vc_costed_bom">
+					<field name="vc_costed_bom" class="oe_inline"/>
+				</div>
+				<label for="vc_standard_bom"/>
+				<div name="vc_standard_bom">
+					<field name="vc_standard_bom" class="oe_inline"/>
+				</div>
+				<label for="vc_single_bom"/>
+				<div name="vc_single_bom">
+					<field name="vc_single_bom" class="oe_inline"/>
+				</div>
+				<label for="vc_fly_away_bom"/>
+				<div name="vc_fly_away_bom">
+					<field name="vc_fly_away_bom" class="oe_inline"/>
+				</div>
+				<label for="manual_standard_price"/>
+				<div name="manual_standard_price">
+					<field name="manual_standard_price" class="oe_inline"/>
+				</div>
+				<label for="default_work_life"/>
+				<div name="default_work_life">
+				  	<field name="default_work_life" class="oe_inline"/>
+				</div>
+				<label for="kit_bags"/>
+				<div name="kit_bags">
+				  	<field name="kit_bags" class="oe_inline"/>
+				</div>
+				<label for="kit_rolls"/>
+				<div name="kit_rolls">
+				  	<field name="kit_rolls" class="oe_inline"/>
+				</div>
+				<!--AC-->
 		    
                 <label for="vc_surface_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}"/>
                 <div name="vc_surface_area" attrs="{'invisible': [('vc_is_ply', '=', False)]}">
