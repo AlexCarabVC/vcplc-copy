@@ -65,11 +65,42 @@ class ProductTemplate(models.Model):
     vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
 
     # {AC
-    vc_sales_bom = fields.Float('VC_Sales BoM')
-    vc_costed_bom = fields.Float('VC_Costed BoM')
-    vc_standard_bom = fields.Float('VC_Standard BoM')
-    vc_single_bom = fields.Float('VC_Single BoM')
-    vc_fly_away_bom = fields.Float('VC_Fly Away BoM')
+    vc_sales_bom = fields.Float(
+        string="BoM - Sales",
+        help="Customer-agreed sales pricing structure for delivered kits."
+    )
+    vc_costed_bom = fields.Float(
+        string="BoM - Costed",
+        help="Estimated cost baseline from an optimized nesting solution (legacy reference)."
+    )
+    vc_standard_bom = fields.Float(
+        string="BoM - Standard",
+        help="Benchmark derived from last year’s cutting performance; used as the realistic efficiency target."
+    )
+    vc_single_bom = fields.Float(
+        string="BoM - Single",
+        help="One-to-one material usage reference for a single kit build."
+    )
+    vc_fly_away_bom = fields.Float(
+        string="BoM - Fly-Away",
+        help="Minimum material required for the final aircraft assembly (no waste or cutting inefficiency - Ply Surface Aerea Only)."
+    )
+
+    # {AC UOM
+    # --- UoM selection for BoM fields ---
+    UOM_SELECTION = [
+        ('lm', 'Lm'),   # linear metres
+        ('lft', 'Lft'), # linear feet
+        ('lyd', 'Lyd'), # linear yards
+    ]
+    vc_bom_uom = fields.Selection(
+        UOM_SELECTION,
+        string="BoM - UoM",
+        help="BoM Unit of Measure."
+    )
+    # AC UOM}
+
+    
     manual_standard_price = fields.Float(string="Manual Standard Price")
 
     default_work_life = fields.Float(
