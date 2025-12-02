@@ -41,14 +41,16 @@ class SaleOrders(models.Model):
                             % (line.product_id.name or 'False')
                         )
 
-                    # Calculate cumulative ordered quantity across all sales orders for the same blanket sale
+                    # FIX APPLIED BELOW (added state filter)
                     total_ordered_quantity = sum(
                         so_line.product_uom_qty
-                        for so in order.search([('blanket_sale_id', '=', order.blanket_sale_id.id)])
+                        for so in order.search([
+                            ('blanket_sale_id', '=', order.blanket_sale_id.id),
+                            ('state', 'in', ['sale', 'done'])  # FIX to exclude cancelled/draft/sent
+                        ])
                         for so_line in so.order_line if so_line.product_id == line.product_id
                     )
 
-                    # Check if the new total quantity exceeds the agreed quantity
                     if total_ordered_quantity > blanket_order_line.agreed_quantity:
                         raise ValidationError(
                             "The total quantity for product %s would exceed the agreed quantity in the Blanket Sales "
@@ -69,27 +71,27 @@ class SaleOrderLines(models.Model):
     @api.onchange('product_uom_qty')
     def _onchange_product_uom_qty(self):
         for line in self:
-            # Ensure the blanket sale and product are valid before proceeding
             if not line.blanket_sale_id or not line.product_id:
                 return
 
             blanket_order_line = line.blanket_sale_id.get_product_line(line.product_id)
 
-            # If the blanket order line is not found, provide a meaningful error
             if not blanket_order_line:
                 raise ValidationError(
                     "Product %s does not exist in the Blanket Sales Order. Please check and amend the order."
                     % (line.product_id.name or 'False')
                 )
 
-            # Calculate cumulative ordered quantity across all sales orders for the same blanket sale
+            # FIX APPLIED BELOW (added state filter)
             total_ordered_quantity = sum(
                 so_line.product_uom_qty
-                for so in line.order_id.search([('blanket_sale_id', '=', line.blanket_sale_id.id)])
+                for so in line.order_id.search([
+                    ('blanket_sale_id', '=', line.blanket_sale_id.id),
+                    ('state', 'in', ['sale', 'done'])  # FIX to exclude cancelled/draft/sent
+                ])
                 for so_line in so.order_line if so_line.product_id == line.product_id
             )
 
-            # Check if the new total quantity exceeds the agreed quantity
             if total_ordered_quantity > blanket_order_line.agreed_quantity:
                 raise ValidationError(
                     "The total quantity for product %s would exceed the agreed quantity in the Blanket Sales Order "
