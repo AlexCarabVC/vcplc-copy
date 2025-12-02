@@ -235,7 +235,7 @@
                                     
                                     <!-- DESC -->
                                     <div style="margin:0; padding:0;">
-                                        <strong>Desc.:</strong> <span t-esc="o.product_id.description"/>
+                                        <strong>Desc.:</strong> <span t-esc="o.product_id.name"/>
                                     </div>
                                     
                                     <!-- CUST MASTER KIT REF -->
