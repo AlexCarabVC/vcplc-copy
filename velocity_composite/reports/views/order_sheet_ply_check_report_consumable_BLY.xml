@@ -232,11 +232,16 @@
                                     <strong>
                                         Project:</strong>&amp;nbsp;&amp;nbsp;<span
                                         t-field="o.product_id.vc_projectcode" /><br />
-                                    <div>
-                                        <strong>Cust Master Kit Ref</strong>
-                                        <div t-field="o.product_id.description_sale"
-                                             t-options="{'widget': 'barcode', 'width': 200,'height': 40 ,'quiet': 0}" />
-                                        <span t-field="o.product_id.description_sale" />
+                                    
+                                    <!-- DESC -->
+                                    <div style="margin:0; padding:0;">
+                                        <strong>Desc.:</strong> <span t-esc="o.product_id.description"/>
+                                    </div>
+                                    
+                                    <!-- CUST MASTER KIT REF -->
+                                    <div style="margin:0; padding:0;">
+                                        <strong>Cust Master Kit Ref</strong><br/>
+                                        <span t-field="o.product_id.description_sale"/>
                                     </div>
                                 </div>
                                 <div class="col-3" style="margin-top:10px;"> <!-- AC NEW -->
