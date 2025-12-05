@@ -1,6 +1,7 @@
 from odoo import fields, models, api
 from odoo.exceptions import ValidationError
 
+
 class SaleOrders(models.Model):
     _inherit = 'sale.order'
 
@@ -33,6 +34,7 @@ class SaleOrders(models.Model):
                 for line in order.order_line:
                     if not line.product_id:
                         continue
+
                     blanket_order_line = order.blanket_sale_id.get_product_line(line.product_id)
 
                     if not blanket_order_line:
@@ -41,14 +43,15 @@ class SaleOrders(models.Model):
                             % (line.product_id.name or 'False')
                         )
 
-                    # FIX APPLIED BELOW (added state filter)
+                    # ✅ FIX APPLIED HERE: exclude cancelled, keep draft/sale/done
                     total_ordered_quantity = sum(
                         so_line.product_uom_qty
                         for so in order.search([
                             ('blanket_sale_id', '=', order.blanket_sale_id.id),
-                            ('state', 'in', ['sale', 'done'])  # FIX to exclude cancelled/draft/sent
+                            ('state', 'in', ['draft', 'sale', 'done'])
                         ])
-                        for so_line in so.order_line if so_line.product_id == line.product_id
+                        for so_line in so.order_line
+                        if so_line.product_id == line.product_id
                     )
 
                     if total_ordered_quantity > blanket_order_line.agreed_quantity:
@@ -65,31 +68,40 @@ class SaleOrders(models.Model):
 class SaleOrderLines(models.Model):
     _inherit = 'sale.order.line'
 
-    blanket_sale_id = fields.Many2one("velocity_composite.blanket_sale", "Blanket Sale", related="order_id.blanket_sale_id", store=True)
+    blanket_sale_id = fields.Many2one(
+        "velocity_composite.blanket_sale",
+        "Blanket Sale",
+        related="order_id.blanket_sale_id",
+        store=True
+    )
+
     vc_line_item = fields.Char('Line Item', compute='_compute_line_item', store=True)
 
     @api.onchange('product_uom_qty')
     def _onchange_product_uom_qty(self):
         for line in self:
+            # Ensure the blanket sale and product are valid before proceeding
             if not line.blanket_sale_id or not line.product_id:
                 return
 
             blanket_order_line = line.blanket_sale_id.get_product_line(line.product_id)
 
+            # If the blanket order line is not found, provide a meaningful error
             if not blanket_order_line:
                 raise ValidationError(
                     "Product %s does not exist in the Blanket Sales Order. Please check and amend the order."
                     % (line.product_id.name or 'False')
                 )
 
-            # FIX APPLIED BELOW (added state filter)
+            # ✅ FIX APPLIED HERE: exclude cancelled, keep draft/sale/done
             total_ordered_quantity = sum(
                 so_line.product_uom_qty
                 for so in line.order_id.search([
                     ('blanket_sale_id', '=', line.blanket_sale_id.id),
-                    ('state', 'in', ['sale', 'done'])  # FIX to exclude cancelled/draft/sent
+                    ('state', 'in', ['draft', 'sale', 'done'])
                 ])
-                for so_line in so.order_line if so_line.product_id == line.product_id
+                for so_line in so.order_line
+                if so_line.product_id == line.product_id
             )
 
             if total_ordered_quantity > blanket_order_line.agreed_quantity:
@@ -126,7 +138,7 @@ class SaleOrderLines(models.Model):
             if compute_price:
                 return super(SaleOrderLines, self)._compute_price_unit()
 
-    @api.depends('sequence', 'order_id','product_id.product_tmpl_id.line_number')
+    @api.depends('sequence', 'order_id', 'product_id.product_tmpl_id.line_number')
     def _compute_line_item(self):
         for order in self.mapped('order_id'):
             sequence_number = 1
