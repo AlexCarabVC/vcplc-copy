@@ -1,0 +1,411 @@
+<odoo>
+    <template id="report_frozen_kit_page">
+        <t t-name="velocity_composite.report_frozen_kit_page">
+            <main>
+                <!-- REQUIRED LOOP WRAPPER -->
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="is_last" t-value="doc_last"/>
+                    <div>
+
+                        <table width="100%" height="100%" style="font-family:Arial; border-collapse:separate !important; border-spacing:0; table-layout:fixed;">
+            
+                            <!-- === FIXED, FULLY ALIGNED HEADER === -->
+                            <tr>
+                                <td colspan="9" style="font-size:36px; font-weight:bold; padding:10px 6px 10px 6px; border:none !important;">
+                                    Frozen Kit Material History Sheet
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td colspan="9" style="padding:0; border:none !important;">
+                                    <table style="width:100%; border-collapse:collapse; font-family:Arial;">
+                                        <tr>
+                            
+                                            <!-- LEFT COLUMN — perfectly aligned row-by-row -->
+                                            <td style="width:33%; vertical-align:top; padding-left:6px;">
+                            
+                                                <table style="font-size:16px; line-height:20px;">
+                                                    <tr>
+                                                        <td style="font-weight:bold; width:85px;">Batch no.</td>
+                                                        <td><t t-esc="extra[doc.id]['batch_no']"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="font-weight:bold;">Date</td>
+                                                        <td><t t-esc="extra[doc.id]['print_date'].strftime('%d/%m/%Y')"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="font-weight:bold;">Kit Ref.</td>
+                                                        <td><t t-esc="extra[doc.id]['kit_ref']"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="font-weight:bold;">Kit Rev.</td>
+                                                        <td><t t-esc="extra[doc.id]['kit_rev']"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td style="font-weight:bold;">Kit Desc.</td>
+                                                        <td><t t-esc="extra[doc.id]['kit_desc']"/></td>
+                                                    </tr>
+                                                </table>
+                            
+                                            </td>
+                            
+                                            <td style="width:34%; text-align:center; vertical-align:top; padding-top:10px;">
+                                                <div style="font-weight:bold; margin-bottom:4px; margin-left:80px;">
+                                                    Production Stamps
+                                                </div>
+                                            
+                                                <div style="font-size:80px; color:#c0c0c0; margin-left:80px;">
+                                                    123X
+                                                </div>
+                                            </td>
+                            
+                                            <!-- RIGHT COLUMN — aligned with top -->
+                                            <td style="width:33%; vertical-align:top; text-align:center; padding-right:12px;">
+                                                <div style="font-size:16px; font-weight:bold; margin-bottom:4px;">
+                                                    Inspected by
+                                                </div>
+                            
+                                                <div style="width:70px; height:70px; border:2px solid black; margin:auto;"></div>
+                                            </td>
+                            
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- === END FIXED HEADER === -->
+                            
+                            <!-- ROW 10 – DEFROSTING INSTRUCTIONS BOX -->
+                            <tr>
+                                <td colspan="9" style="border:none !important; padding-top:12px;">
+            
+                                    <div style="border:2px solid black; padding:10px; font-size:12px; line-height:16px;">
+                                        This sheet is used when a frozen kit of structural material is removed from the freezer and is to be delivered to the customer in
+                                        an ambient/ fully defrosted state.<br/>
+                                        During kit's full defrost cycle, the kit must be kept within a temperature controlled/monitored area (CCA/EMA).<br/><br/>
+                                    
+                                        Kit defrosting cycle is complete when there are no signs of condensation left on the kit packaging.<br/>
+                                        - NO frost forming on the outer kit packaging<br/>
+                                        - NO condensation mist forming on the kit packaging<br/><br/>
+                                    
+                                        Any water droplets left from the defrosting cycle must be wiped with a clean, dry towel and the kit must be inspected for
+                                        reformation of condensation. Approximately 10 minute interval must be allowed before reinspection of condensation.<br/><br/>
+                                    
+                                        Kit packaging must not be opened until defrosting cycle is complete.<br/>
+                                        There must be no residual water left on the kit packaging during delivery.
+                                    </div>
+            
+                                </td>
+                            </tr>
+            
+                            <!-- HISTORY TITLE -->
+                            <tr>
+                                <td colspan="9" style="font-weight:bold; font-size:24px; padding-top:20px; border:none !important;">
+                                    HISTORY
+                                </td>
+                            </tr>
+                            
+                            <!-- HISTORY GRID: Dynamic Component Rows -->
+                            <tr>
+                                <td colspan="9" style="padding:0; border:none !important;">
+                                    <table style="width:100%; font-family:Arial; border-collapse:collapse;">
+                            
+                                        <tr style="height:26px; font-weight:bold; font-size:14px;">
+                                            <td style="border:1px solid black; padding:2px 4px; text-align:center;">Material Ref</td>
+                                            <td style="border:1px solid black; padding:2px 4px; text-align:center;">Material Batch</td>
+                                            
+                                            <!-- DEBUG BLOCK -->
+                                            <!--<td style="border:1px solid black; padding:2px 4px; text-align:center;">Expiry</td>
+                                            <td style="border:1px solid black; padding:2px 4px; text-align:center;">Batch Expiry<br/>(Hrs)</td>
+                                            <td style="border:1px solid black; padding:2px 4px; text-align:center;">Expiry Delta<br/>(Hrs)</td>-->
+                                            <!-- DEBUG BLOCK -->
+
+                                            <td style="border:1px solid black; padding:2px 4px; text-align:center;">Expiry</td>
+                                        </tr>
+                            
+                                        <t t-foreach="components_by_lot[doc.id]" t-as="comp">
+                                            <tr style="height:26px;">
+                                                <!-- Material Ref -->
+                                                <td style="border:1px solid black; padding:4px;">
+                                                    <t t-esc="comp.component_lot_id.product_id.default_code"/>
+                                                </td>
+                                        
+                                                <!-- Material Batch -->
+                                                <td style="border:1px solid black; padding:4px;">
+                                                    <t t-esc="comp.component_lot_id.name"/>
+                                                </td>
+                                        
+                                                <!-- DEBUG BLOCK -->
+                                                <!--<td style="border:1px solid black; padding:4px; text-align:center;"> 
+                                                    <t t-if="expiry_by_tracker[doc.id].get(comp.id)">
+                                                        <t t-esc="expiry_by_tracker[doc.id][comp.id].strftime('%d/%m/%Y')"/>
+                                                    </t>
+                                                </td>
+                                                <td style="border:1px solid black; padding:4px; text-align:center;">
+                                                    <t t-esc="('%.2f' % comp.remaining_life)"/>
+                                                </td>
+                                                <td style="border:1px solid black; padding:4px; text-align:center;">
+                                                    <t t-esc="('%.2f' % kit_delta_by_lot[doc.id])"/>
+                                                </td>-->
+                                                <!-- DEBUG BLOCK -->
+
+                                        
+                                                <!-- New Ambient Expiry Date -->
+                                                <td style="border:1px solid black; padding:4px; text-align:center;">
+                                                    <t t-if="new_ambient_expiry_by_tracker[doc.id].get(comp.id)">
+                                                        <t t-esc="new_ambient_expiry_by_tracker[doc.id][comp.id].strftime('%d/%m/%Y')"/>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                            
+                                        <!-- PAD OUT TO 5 TOTAL ROWS -->
+                                        <t t-set="comp_count" t-value="len(components_by_lot[doc.id])"/>
+                                        <t t-foreach="range(comp_count, 5)" t-as="i">
+                                            <tr style="height:26px;">
+                                                <td style="border:1px solid black; padding:4px;"></td>
+                                                <td style="border:1px solid black; padding:4px;"></td>
+                                                <td style="border:1px solid black; padding:4px;"></td>
+
+                                                <!-- DEBUG BLOCK -->
+                                                <!--<td style="border:1px solid black; padding:4px;"></td>
+                                                <td style="border:1px solid black; padding:4px;"></td>
+                                                <td style="border:1px solid black; padding:4px;"></td>-->
+                                                <!-- DEBUG BLOCK -->
+                                            </tr>
+                                        </t>
+                            
+                                    </table>
+                                </td>
+                            </tr>
+            
+                            <!-- FOOTER START -->
+                            <tr>
+                                <td colspan="9" height="80%">
+                                    <div></div>
+                                </td>
+                            </tr>
+                                                        
+                            <!-- Dashed separator stays immediately above footer content -->
+                            <tr>
+                                <td colspan="9">
+                                    <div style="border-top:1px dashed black; margin-bottom:45px;"></div> <!--was 15-->
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <!-- LEFT SIDE -->
+                                <td colspan="4" style="vertical-align:top; position:relative; padding-left:30px;">
+                            
+                                    <!-- prepare split part number -->
+                                    <t t-set="part_list" t-value="extra[doc.id]['part_no'].split('_')"/>
+                            
+                                    <div style="display:inline-block; vertical-align:top; font-size:16px;">
+                            
+                                        <!-- BATCH + BARCODE + TEXT BELOW -->
+                                        <div style="margin-bottom:12px;">
+                                            <strong>Batch no.</strong><br/>
+                                            <!-- BARCODE WITH SPACING -->
+                                            <div style="margin-bottom:4px;">
+                                                <div t-field="doc.name"
+                                                     t-options="{'widget': 'barcode', 'width': 260, 'height': 50, 'quiet': 0}" />
+                                            </div>
+                                            <!-- TEXT BELOW -->
+                                            <span t-field="doc.name" />
+                                        </div>
+                            
+                                        <!-- DATE -->
+                                        <div style="margin-bottom:8px;">
+                                            <strong>Date</strong><br/>
+                                            <t t-esc="extra[doc.id]['print_date'].strftime('%d/%m/%Y')"/>
+                                        </div>
+                            
+                                        <!-- PART NO. with _ split -->
+                                        <!--<div style="margin-bottom:8px;">
+                                            <strong>Part no.</strong><br/>
+                                            <t t-foreach="range(0, len(part_list), 2)" t-as="i">
+                                                <t t-esc="part_list[i]"/>
+                                                <t t-if="i + 1 &lt; len(part_list)">
+                                                    <t> </t>
+                                                    <t t-esc="part_list[i + 1]"/>
+                                                </t>
+                                                <br/>
+                                            </t>
+                                        </div>-->
+                                        <!-- PART NO. with fixed vertical height -->
+                                        <div style="margin-bottom:8px;">
+                                            <strong>Part no.</strong><br/>
+                                        
+                                            <!-- render actual lines -->
+                                            <t t-set="part_lines" t-value="(len(part_list) + 1) // 2"/>
+                                            <t t-foreach="range(0, len(part_list), 2)" t-as="i">
+                                                <t t-esc="part_list[i]"/>
+                                                <t t-if="i + 1 &lt; len(part_list)">
+                                                    <t> </t>
+                                                    <t t-esc="part_list[i + 1]"/>
+                                                </t>
+                                                <br/>
+                                            </t>
+                                        
+                                            <!-- pad to fixed height (2 lines total) -->
+                                            <t t-foreach="range(part_lines, 2)" t-as="i">
+                                                <br/>
+                                            </t>
+                                        </div>
+
+                            
+                                        <!-- KIT REF + BARCODE + TEXT BELOW -->
+                                        <div style="margin-bottom:12px;">
+                                            <strong>Kit ref.</strong><br/>
+                                            <!-- BARCODE WITH SPACING -->
+                                            <div style="margin-bottom:4px;">
+                                                <div t-field="doc.product_id.description_sale"
+                                                     t-options="{'widget': 'barcode', 'width': 400, 'height': 50, 'quiet': 0}" />
+                                            </div>
+                                            <!-- TEXT BELOW -->
+                                            <span t-field="doc.product_id.description_sale" />
+                                        </div>
+                            
+                                    </div>
+                            
+                                    <!-- LEFT SIDE STAMP BOX -->
+                                    <div style="position:absolute; top:0px; left:350px; text-align:center;">
+                                        <div style="font-size:16px; margin-bottom:4px;">
+                                            <strong>Stamp</strong>
+                                        </div>
+                                        <div style="width:70px; height:70px; border:1px solid black;"></div>
+                                    </div>
+                                </td>
+                            
+                                <!-- RIGHT SIDE -->
+                                <td colspan="5" style="vertical-align:top; position:relative; padding-right:30px;">
+                            
+                                    <!-- prepare split part number again -->
+                                    <t t-set="part_list" t-value="extra[doc.id]['part_no'].split('_')"/>
+                            
+                                    <div style="position:absolute; top:0px; left:100px;">
+                                        <style>
+                                            .label-col {
+                                                display:inline-block;
+                                                width:80px;
+                                            }
+                                        </style>
+                            
+                                        <!-- BATCH -->
+                                        <div style="font-size:14px; margin-bottom:4px;">
+                                            <strong class="label-col">Batch</strong>
+                                            <t t-esc="extra[doc.id]['batch_no']"/>
+                                        </div>
+                            
+                                        <!-- KIT REF (sales description) -->
+                                        <div style="font-size:14px; margin-bottom:4px;">
+                                            <strong class="label-col">Kit ref.</strong>
+                                            <t t-esc="extra[doc.id]['sales_desc']"/>
+                                        </div>
+                            
+                                        <!-- PART NO (split, properly aligned) -->
+                                        <!--<div style="font-size:14px;">
+                                            <strong class="label-col">Part</strong>
+                                            <t t-foreach="range(0, len(part_list), 2)" t-as="i">
+                                                <t t-if="i != 0">
+                                                    <br/>
+                                                    <span class="label-col"></span>
+                                                </t>
+                                                <t t-esc="part_list[i]"/>
+                                                <t t-if="i + 1 &lt; len(part_list)">
+                                                    <t> </t>
+                                                    <t t-esc="part_list[i + 1]"/>
+                                                </t>
+                                            </t>
+                                        </div>-->
+                                        <!-- PART NO with fixed vertical height -->
+                                        <div style="font-size:14px;">
+                                            <strong class="label-col">Part</strong>
+                                        
+                                            <t t-set="part_lines" t-value="(len(part_list) + 1) // 2"/>
+                                        
+                                            <t t-foreach="range(0, len(part_list), 2)" t-as="i">
+                                                <t t-if="i != 0">
+                                                    <br/>
+                                                    <span class="label-col"></span>
+                                                </t>
+                                                <t t-esc="part_list[i]"/>
+                                                <t t-if="i + 1 &lt; len(part_list)">
+                                                    <t> </t>
+                                                    <t t-esc="part_list[i + 1]"/>
+                                                </t>
+                                            </t>
+                                        
+                                            <!-- pad missing lines -->
+                                            <t t-foreach="range(part_lines, 2)" t-as="i">
+                                                <br/>
+                                                <span class="label-col"></span>
+                                            </t>
+                                        </div>
+
+                            
+                                    </div>
+                            
+                                    <!-- table below unchanged -->
+                                    <div style="margin-top:85px; position:relative; left:80px;">
+                                        <table style="width:80%; border-collapse:collapse; font-size:13px;">
+                                            <tr style="height:22px;">
+                                                <td style="border:1px solid black; padding:4px; text-align:center; vertical-align:middle;">
+                                                    <strong>Material Ref</strong>
+                                                </td>
+                                                <td style="border:1px solid black; padding:4px; text-align:center; vertical-align:middle;">
+                                                    <strong>Material Batch</strong>
+                                                </td>
+                                                <td style="border:1px solid black; padding:4px; text-align:center; vertical-align:middle;">
+                                                    <strong>New Amb Exp</strong>
+                                                </td>
+                                            </tr>
+                                    
+                                            <!-- POPULATE FOOTER TABLE WITH COMPONENTS -->
+                                            <t t-foreach="components_by_lot[doc.id]" t-as="comp">
+                                                <tr>
+                                                    <!-- Material Ref -->
+                                                    <td style="border:1px solid black; padding:10px;">
+                                                        <t t-esc="comp.component_lot_id.product_id.default_code"/>
+                                                    </td>
+                                            
+                                                    <!-- Material Batch -->
+                                                    <td style="border:1px solid black; padding:10px;">
+                                                        <t t-esc="comp.component_lot_id.name"/>
+                                                    </td>
+                                            
+                                                    <!-- New Ambient Exp (blank for now) -->
+                                                    <td style="border:1px solid black; padding:10px; text-align:center;">
+                                                        <t t-if="new_ambient_expiry_by_tracker[doc.id].get(comp.id)">
+                                                            <t t-esc="new_ambient_expiry_by_tracker[doc.id][comp.id].strftime('%d/%m/%Y')"/>
+                                                        </t>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                    
+                                            <!-- PAD REMAINING ROWS UP TO 6 -->
+                                            <t t-set="comp_count" t-value="len(components_by_lot[doc.id])"/>
+                                            <t t-foreach="range(comp_count, 5)" t-as="i">
+                                                <tr>
+                                                    <td style="border:1px solid black; padding:10px;"></td>
+                                                    <td style="border:1px solid black; padding:10px;"></td>
+                                                    <td style="border:1px solid black; padding:10px;"></td>
+                                                </tr>
+                                            </t>
+                                        </table>
+                                    </div>
+                            
+                                </td>
+                            </tr>
+                            <!-- FOOTER END -->
+                            
+                        </table>
+                    </div> <!-- end one page for this lot -->
+
+                </t> <!-- close t-foreach -->
+            </main>
+        </t> <!-- KIT PAGE -->
+    </template>
+</odoo>
+
+
+
