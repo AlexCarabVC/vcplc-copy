@@ -1,0 +1,16 @@
+<odoo>
+<record id="action_report_frozen_kit" model="ir.actions.report">
+    <field name="name">Frozen Kit Material History Sheet</field>
+    <field name="model">stock.lot</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">velocity_composite.report_frozen_kit_page</field>
+    <field name="paperformat_id" ref="velocity_composite.paperformat_frozen_kit"/>
+    <field name="multi">True</field>
+
+    <field name="print_report_name">
+        'Frozen Kit Sheet - %s' % (object.name)
+    </field>
+</record>
+
+</odoo>
+

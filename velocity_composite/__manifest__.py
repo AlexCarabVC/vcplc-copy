@@ -106,6 +106,9 @@
         'views/res_partner_views.xml',
         'views/res_bank_views.xml',
         'reports/views/mkt_serial_label.xml',
+        'reports/views/paperformat_frozen_kit.xml',
+        'reports/views/report_frozen_kit_page.xml',
+        'reports/views/report_frozen_kit_action.xml',
     ],
     'application': True
 }
