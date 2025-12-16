@@ -2,9 +2,9 @@
 # Part of Browseinfo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Auto Generate serial/lot number from Manufacturing order in odoo',
-    'version': '16.0.1.0',
+    'version': '16.0.0.2',
     'category': 'Manufacturing',
-    "author": "BROWSEINFO",
+    "author": "BrowseInfo",
     'sequence': 15,
     'summary': 'Auto Generate lot number in manufacturing auto serial number generate serial from MO auto lot generation auto lot number create auto lot from MO auto lot create lot auto generate lot for manufacturing auto generate serial for mrp Automatic lot creation',
     'description': """ Generate serial/lot number based from MO in odoo
@@ -32,7 +32,7 @@ Manufacturing Automatic generation serial number from Manufacturing order Manufa
 
 
     """,
-    'website': 'https://www.browseinfo.com/demo-request?app=bi_mo_serial_no&version=16&edition=Community',
+    'website': 'https://www.browseinfo.in',
     'depends': ['base','mrp'],
     'data': [
                 'security/ir.model.access.csv',
@@ -54,6 +54,6 @@ Manufacturing Automatic generation serial number from Manufacturing order Manufa
     'application': True,
     "price": 19,
     "currency": 'EUR',
-    "live_test_url":'https://www.browseinfo.com/demo-request?app=bi_mo_serial_no&version=16&edition=Community',
+    "live_test_url":'https://youtu.be/4AaPBvKddss',
     "images":['static/description/Banner.gif'],
 }
