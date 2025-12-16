@@ -30,6 +30,7 @@ class Lots(models.Model):
     @api.depends('vc_remaining_life')
     def _compute_remaining_life_hrs(self):
         for record in self:
+            print(111111111111111)
             record.vc_remaining_life_hrs = record.vc_remaining_life / 60
             
     @api.depends('vc_actual_life')
@@ -47,11 +48,24 @@ class Lots(models.Model):
         quants = self.env['stock.quant'].sudo().search([('lot_id','in', lot_data.ids),
                                                         ('lot_id.product_id.vc_product_type_id.product_tracking','=',True)])
         lots = {}
+        count = len(lot_data)
+        # self.env.cr.execute("""
+        #     UPDATE stock_lot
+        #     SET vc_current_remaining_life_hrs = vc_remaining_life_hrs
+        #     WHERE id = ANY (%s)
+        # """, [lot_data.ids])
         for record in lot_data:
+            print(count)
+            count -= 1
             record.vc_current_remaining_life_hrs = record.vc_remaining_life_hrs
+
+            # record.write({'vc_current_remaining_life_hrs': record.vc_remaining_life_hrs})
             lots[record.id] = record
-            
+
+        count = len(quants)
         for quant in quants:
+            print(count)
+            count -= 1
             if not quant.location_id.vc_is_freezer and quant.location_id.usage == 'internal':
                 last_move = self.env['stock.move.line'].sudo().search(['&','&',
                                                              ('lot_id','=', quant.lot_id.id),
