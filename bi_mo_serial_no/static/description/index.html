@@ -1,1263 +1,451 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-        <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer"/>
-        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.1/js/bootstrap.min.js"></script>
-    </head>
-    <body>
-        <section>
-            <div class="bg-white mt-4">
-                <div class="position-relative overflow-hidden" style="border-radius:20px;">
-                    <img src="assets/main_background.jpg" alt="Snow" class="h-100 w-100 position-absolute" loading="lazy">
-                    <br><br>
+<section class="oe_container lead mt64">
+	<div>
+		<div class="col-md-12 mt16" style="padding:0;">
+			<div class="col-md-12" style="padding:0;">
+				<div class="panel-group mb0 mt0" role="tablist" id="priceAccordeon" style="padding:0;">
+					<div class="panel-heading mb0 mt0 collapsed" role="tab" data-toggle="collapse" data-parent="#priceAccordeon" data-target="#priceAccordeon_area" aria-expanded="false" style="margin-left:0;padding:0 0 2px 0;text-align:right;">
+						<strong>
+							<div style="background-color:#875A7B;color:white;padding:5px;margin-bottom:3px;text-align:center;border-radius:5px;white-space:nowrap;display: inline-block;">
+								<strong style="color:white;">
+									Supported :
+								</strong>
+							</div>
+							<div style="background-color:#875A7B;color:white;padding:5px;margin-bottom:3px;text-align:center;border-radius:5px;white-space:nowrap;display: inline-block;">
+								<strong style="color:white;" title="The tool is compatible with the Odoo Enterprise version">
+									<i class="fa fa-check" style="margin-left:4px;"> </i>
+									Enterprise
+								</strong>
+							</div>
+							<div style="background-color:#875A7B;padding:5px;margin-top:3px;text-align:center;border-radius:5px;white-space:nowrap;display: inline-block;">
+								<strong style="color:white;" title="The tool is compatible with the Odoo Community version">
+									<i class="fa fa-check" style="margin-left:4px;"> </i>
+									Community
+								</strong>
+							</div>
+							<div style="background-color:#875A7B;color:white;padding:5px;margin-bottom:3px;text-align:center;border-radius:5px;white-space:nowrap;display: inline-block;">
+								<strong style="color:white;" title="The tool might be installed to Odoo.sh if you have a linked private git repository">
+									<i class="fa fa-check" style="margin-left:4px;"> </i>
+									Odoo.sh
+								</strong>
+							</div>
+						</strong>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
 
-                    <!-- Header Logo -->
-                    <div style="text-align: center;">
-                        <div class="position-relative">
-                            <img src="assets/bi_header_logo.png" alt="Odoo Gold Partner" style="width: 85%;"/>
-                            <img src="assets/best_partner.png" alt="Odoo Best Partner" class="position-absolute" style="width: 25%; margin-left: -53%;"/>
-                        </div>
-                        <div class="row">
-                            <div class="col-6 zn-0 position-relative" style="margin-left: 20px;">
-                                <img src="assets/in_flag.gif" style="width: 4%;"/>
-                                <span style="font-size: 1.4vw;">India&#160;&#160;&#160;|&#160;</span>
-                                <img src="assets/ml_flag.gif" style="width: 4%;"/>
-                                <span style="font-size: 1.4vw;">Malaysia</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="text-center position-relative justify-content-center d-flex mt-5">
-                            <div class="col-6">
-                                <span style="font-size: 3.2vw;">
-                                    <b>"Ensure your Odoo system's reliability by using apps from Browseinfo"</b>
-                                    <img src="assets/yoyo.png" style="width: 7%;"/>
-                                </span>
-                            </div>
-                        </div>
-                        <img src="assets/Header_Banner.png" class="position-relative mb-3 d-block" alt="Browseinfo" style="margin:0px auto; width: 40%;"/>
-                    </div>
-                    <div class="container position-relative" style="width: 70%;">
-                        <div class="row p-lg-5 p-md-3 p-sm-1 pt-0">
-                            <div class="col-4 zn-1">
-                                <img class="w-100" src="assets/1.png">
-                            </div>
-                            <div class="col-4 zn-1">
-                                <img class="w-100" src="assets/2.svg">
-                            </div>
-                            <div class="col-4 zn-1">
-                                <img class="w-100" src="assets/3.svg">
-                            </div>
-                        </div>
-                        <div class="text-center pb-lg-4 pb-md-2 pb-sm-1">
-                            <span class="p-1 text-white" style="font-size: 1.4vw; border-radius: 15px; background-color: #714B67; padding: 0.5% 3% 0.5% 3% !important;">
-                                <b>Best Odoo Gold Partner in India 2024 - Trusted Expertise</b>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="row position-relative pt-lg-3 pb-lg-3 px-lg-5 p-md-4 d-flex w-100 gx-0">
-                        <section class="bg-transparent">
-                            <div class="container mt-3 px-3">
-                                <div class="row shadow gx-0" style="border-radius: 35px;">
-                                    <div style="border-radius: 20px; padding: 1%; background-color:#fff;">
-                                        <img src="assets/web_icon.png" alt="Browseinfo" class="mt-3" style="margin-left: 1%; width: 40px;">
+<section class="oe_container lead bi_title_box">
+	<div >
+		<div >
+			<h2 class="oe_slogan bi_title" style="color:#5082c4;">
+				<b> Generate serial/lot number based from MO-Manufacturing Odoo Apps </b>
+			</h2>
+			<p class="oe_slogan">
+				This odoo apps helps to generate serial number and lot number from MO, It is very useful to generate custom serial no for manufacturing order by user.This odoo apps generate automatic serial number and lot number from manufacturing order or from the workorder when manufacturing order finished/done with Manufacturing produce option or done from the workorder. This serial/lot number sequence comes with prefix and sequence defined on the configuration settings.
+			</p>
+		</div>
+	</div>
+</section>
 
-                                        <!-- App Description -->
-                                        <div class="mt-lg-4 text-center">
-                                            <div class="row px-lg-5 px-2">
-                                                <div class="col-12 pb-lg-5 pb-3 d-flex justify-content-center">
-                                                    <div class="d-flex justify-content-center" style="width: 45%;">
-                                                        <div class="text-center p-1" style="border:1px solid #008596; font-size: 1.4vw; color:#fff; margin:0 3px; border-radius: 20px; background-color: #008596;">
-                                                            <span>Community</span>
-                                                        </div>
-                                                        <div class="text-center p-1" style="border:1px solid #FFC107; font-size: 1.4vw; color:#fff; margin:0 3px; border-radius: 20px; background-color: #FFC107;">
-                                                            <span>Enterprise</span>
-                                                        </div>
-                                                        <div class="text-center p-1" style="border:1px solid #5082c4; font-size: 1.4vw; color:#fff; margin: 0 3px; border-radius: 20px; background-color: #5082c4;">
-                                                            <span>Odoo.sh</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-12">
-                                                    <h1 class="text-center mb-4" style="font-size: clamp(14px, 6vw, 40px); color: #5082c4; font-weight: bold;">
-                                                        Generate serial/lot number based from MO-Manufacturing Odoo Apps 
-                                                    </h1>
-                                                </div>
-                                                <div class="row gx-0 pb-3">
-                                                    <div class="col-lg-8 col-12 align-content-center">
-                                                        <div>
-                                                            <h2 class="m-2 opacity-50" style="font-size: clamp(14px, 4vw, 23px);"><b>
-                                                                Import Serial Numbers in Bulk via XLS
-                                                            </b></h2>
-                                                            <h2 class="m-2 opacity-50" style="font-size: clamp(14px, 4vw, 23px);"><b>
-                                                                Flexible Configuration with Prefix and Digit Settings
-                                                            </b></h2>
-                                                            <h3 class="m-2 opacity-50" style="font-size: clamp(14px, 4vw, 23px);"><b>
-                                                                Validate and Prevent Duplicate Serial/Lot Number Entries
-                                                            </b></h3>
-                                                            <h3 class="m-2 opacity-50" style="font-size: clamp(14px, 4vw, 23px);"><b>
-                                                                Automatic Serial/Lot Number Generation from Manufacturing Orders
-                                                            </b></h3>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-4 col-12">
-                                                        <img class="w-50" src="assets/wherehouse.gif" alt="Browseinfo">
-                                                    </div>
-                                                </div>
-                                                <p style="font-family:Inter; font-weight:normal; font-size:18px; text-align: left;">
-                                                    This odoo apps helps to generate serial number and lot number from MO, It is very useful to generate custom serial no for manufacturing order by user.This odoo apps generate automatic serial number and lot number from manufacturing order or from the workorder when manufacturing order finished/done with Manufacturing produce option or done from the workorder. This serial/lot number sequence comes with prefix and sequence defined on the configuration settings. Also easy to import serial/lot number sequence from XLS file.
-                                                </p>
+<section class="oe_container lead bi_features">
+	<div >
+		<div>
+			<h3 class="oe_slogan" style="opacity:1;background: linear-gradient(to right, #86bcf2 0%, #e2f2f8 100%);padding: 10px 0px;color: ##201111;letter-spacing: 0.2em;text-transform: uppercase;text-shadow: 0.1em .04em 0.1em #7d8c88;"><b>Features</b></h3>
+		</div>
+		<div class="row">
+			<div class="col" style="margin: 10px;">
+				<div class="row">
+					<div class="col-md-3 text-center">
+						<img class="img img-responsive" style="max-width:100%;" src="features/mo11.png"/>
+					</div>
+					<div class="col-md-9">
+					  <h4><b> User can set digits. </b></h4>
+					  <span class="oe_slogan"> You can set number of digits for serial no. </span>
+					</div>
+				</div>
+			</div>
+			<div class="col" style="margin: 10px;">
+				<div class="row">
+					<div class="col-md-3 text-center">
+						<img class="img img-responsive" style="max-width:100%;" src="features/limit12.png"/>
+					</div>
+					<div class="col-md-9">
+						<h4><b> User can set prefix. </b></h4>
+						<span class="oe_slogan"> You can set number prefix as you wish for serial no. </span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col" style="margin: 10px;">
+				<div class="row">
+					<div class="col-md-3 text-center">
+						<img class="img img-responsive" style="max-width:100%;" src="features/mo1.png"/>
+					</div>
+					<div class="col-md-9">
+					  <h4><b> Helps to make serial/lot number. </b></h4>
+					  <span class="oe_slogan"> You don't have to create serial/lot number manually. </span>
+					</div>
+				</div>
+			</div>
+			<div class="col" style="margin: 10px;">
+				<div class="row">
+					<div class="col-md-3 text-center">
+						<img class="img img-responsive" style="max-width:100%;" src="features/mo12.png"/>
+					</div>
+					<div class="col-md-9">
+						<h4><b> Users don't need to create serial/lot number </b></h4>
+						<span class="oe_slogan"> It will create new serial/lot number for the product in manufacturing order as per your input. </span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
 
-                                                <!-- <h3 class="text-center mt-4" style="font-weight:bold; font-size:15px">
-                                                    <span class="fa fa-info-circle text-primary" style="font-size:22px"/>
-                                                    <span class="oe_slogan" style="color:#49a3fe; font-size:22px; font-style:normal; font-weight:bolder">
-                                                        Looking for Portal Features of Customer Statement and Overdue Payment Reports Odoo Apps,please check below module link
-                                                        <br><br>
-                                                        <strong>
-                                                            <a href="https://apps.odoo.com/apps/modules/18.0/bi_website_customer_overdue_statement/" target="_blank">
-                                                                Website Customer Statement and Overdue Payment Reports.
-                                                            </a>
-                                                        </strong>
-                                                    </span>
-                                                </h3>
+<section class="oe_container lead mt64">
+	<div >
+		<div class="oe_slogan oe_spaced text-center">
+			<a class="btn mt8 mr8" title="Demo Request" style="background-color: #2875aa;color: #FFFFFF !important;font-size: 20px;font-weight: bold;border-radius: 7px;" href="mailto:sales@browseinfo.in?Subject=Demo Request for Generate serial/lot number based from MO-Manufacturing Odoo Apps" target="_top"> Demo Request </a>
+			<a class="btn mt8 ml8" title="Video Tutorial" style="background-color: #2875aa;color: #FFFFFF !important;font-size: 20px;font-weight: bold;border-radius: 7px;" href="https://youtu.be/4AaPBvKddss" target="_blank"> Video Tutorial</a>
+		</div>
+	</div>
+</section>
 
-                                                <br><br>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> MO Serial Number Configuration </p>
+			<p class="oe_slogan"> Under Manufacturing > Configuration > Settings menu you can see serial no configurations. </p>
+			<p class="oe_slogan"> You have options to set MO Serial Number. </p>
+			<p class="oe_slogan"> 1. Global Option : </p>
+			<p class="oe_slogan"> If you select "Global" option then in MO, Product lot/serial number is set based on global digit and prefix. </p>
+			<p class="oe_slogan"> 2. Product Wise Option : </p>
+			<p class="oe_slogan"> If you select "Product Wise" option then in MO, Product lot/serial number is set based on particular product digit and prefix. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no1.png">
+		</div>
+	</div>
+</section>
 
-                                                <h3 class="text-center" style="font-weight:bold; font-size:15px">
-                                                    <span class="fa fa-info-circle text-primary" style="font-size:22px"/>
-                                                    <span class="oe_slogan" style="color:#49a3fe; font-size:22px; font-style:normal; font-weight:bolder">
-                                                        looking for customer account payment follow up Odoo App, please check below module link
-                                                        <br><br>
-                                                        <strong>
-                                                            <a href="https://apps.odoo.com/apps/modules/18.0/customer_account_payment_followup/" target="_blank">
-                                                                Customer Account Payment follow up Odoo Apps.
-                                                            </a>
-                                                        </strong>
-                                                    </span>
-                                                </h3>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Enable "Lots & Serial Numbers" </p>
+			<p class="oe_slogan"> Make sure that in settings of Inventory "Lots & Serial Numbers" is enable </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no2.png">
+		</div>
+	</div>
+</section>
 
-                                                <br><br>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Tracking as "By Unique Serial Number" </p>
+			<p class="oe_slogan"> In product select Tracking as "By Unique Serial Number" And create Bill of Materials for the product. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no3.png">
+		</div>
+	</div>
+</section>
 
-                                                <h3 class="text-center" style="font-weight:bold; font-size:15px">
-                                                    <span class="fa fa-info-circle text-primary" style="font-size:22px"/>
-                                                    <span class="oe_slogan" style="color:#49a3fe; font-size:22px; font-style:normal; font-weight:bolder">
-                                                        Looking for only customer account statements Odoo Apps,please check below module link
-                                                        <br><br>
-                                                        <strong>
-                                                            <a href="https://apps.odoo.com/apps/modules/18.0/account_statement/" target="_blank">
-                                                                Customer Account Statements Odoo Apps.
-                                                            </a>
-                                                        </strong>
-                                                    </span>
-                                                </h3> -->
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Create Bill of Materials </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no4.png">
+		</div>
+	</div>
+</section>
 
-                                                <!-- Demo & Video Button -->
-                                                <div class="row">
-                                                    <div class="col-6 text-lg-end p-lg-5 px-lg-2 pt-3 pb-3">
-                                                        <a class="button shadow p-lg-3 p-2" target="_blank" href="mailto:sales@browseinfo.co.in?subject=Demo Request for Generate serial/lot number based from MO-Manufacturing Odoo Apps" style="border-radius:15px; font-weight:bold; color:#fff; background-color: #5082c4; font-size: clamp(10px, 1vw, 25px);">
-                                                                DEMO REQUEST
-                                                        </a>
-                                                    </div>
-                                                    <div class="col-6 text-lg-start p-lg-5 px-lg-2 pt-3 pb-3">
-                                                        <a class="button shadow p-lg-3 p-2" target="_blank" href="https://youtu.be/4AaPBvKddss" style="border-radius:15px; font-weight:bold; color:#fff; background-color: #5082c4; font-size: clamp(10px, 1vw, 25px);">
-                                                                VIDEO TUTORIAL
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Create Manufacturing Order </p>
+			<p class="oe_slogan"> Now you have to click one time produce button and use create batch serial no button in produce wizard. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no5.png">
+		</div>
+	</div>
+</section>
 
-                        <!-- Menu Bar -->
-                        <section class="container mt-5 bg-transparent text-center">
-                            <ul role="tablist" class="nav nav-tabs justify-content-around p-2 align-items-center" data-tabs="tabs" style="border:none; background-color: #3f8ebacf; border-radius: 35px; margin:0 auto;">
-                                <li class="nav-item" style="width: max(100px, 15vw);">
-                                    <a href="#feature_tab" data-bs-toggle="tab" aria-expanded="true" class="show nav-link active" style="font-size: clamp(14px, 4vw, 20px); border-radius:25px; color:#000; border:1px solid transparent">Features</a>
-                                </li>
-                                <li class="nav-item" style="width: max(100px, 15vw);">
-                                    <a href="#release_note_tab" data-bs-toggle="tab" aria-expanded="true" class="show nav-link" style="font-size: clamp(14px, 4vw, 20px); border-radius:25px; color:#000; border:1px solid transparent">Release Note</a>
-                                </li>
-                                <li class="nav-item" style="width: max(100px, 15vw);">
-                                    <a href="#faq_tab" data-bs-toggle="tab" aria-expanded="true" class="show nav-link" style="font-size: clamp(14px, 4vw, 20px); border-radius:25px; color:#000; border:1px solid transparent">FAQs</a>
-                                </li>
-                            </ul>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Produce Wizard </p>
+			<p class="oe_slogan"> Click on Create Batch Serial No button at once to produce given quantity of product with serial/lot number in sequence. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no6.png">
+		</div>
+	</div>
+</section>
 
-                            <div class="tab-content">
-                                <!-- Features -->
-                                <div id="feature_tab" class="tab-pane active">
-                                    
-                                    <!-- 1-2 -->
-                                    <div class="row justify-content-between d-inline-flex ms-3 ms-md-0" style="width: 95%;">
-                                        <div class="col-lg-6 col-sm-12 p-0 bg-white shadow-lg row" style="margin-top: 5%; border-radius: 15vw;">
-                                            <div class="shadow-lg col-2 d-flex align-items-center justify-content-center gx-0" style="background-color: #E91E63; border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
-                                                <img src="features/mo11.png" style="width: 60%;"/>
-                                            </div>
-                                            <div class="col-1 p-0 shadow-lg" style="background-color: #B0174B; width: 3%;">
-                                            </div>
-                                            <div class="col-6 d-grid align-items-center" style="padding: 10px; width: 63%;">
-                                                <h2 style="color: #2A2C32; margin: 0; font-size: 1.4em;">
-                                                    User can set digits 
-                                                </h2>
-                                                <p style="margin: 10px 0 0 0; color: #666; font-size: 1em;">
-                                                    You can set number of digits for serial no.
-                                                </p>
-                                            </div>
-                                            <div class="col-2 d-flex align-items-center shadow-lg" style="border-radius: 0px 150px 150px 0; background-color: #CF1B58; margin: 2% 0%; width: 15%;">
-                                                <div class="circle1s shadow-lg" style="height: 70%; width: 85%; border-radius: 0px 100px 100px 0; background-color: #E91E63;"></div>
-                                            </div>
-                                        </div>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan"> You can see the finished products with global serial/lot no. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no7.png">
+		</div>
+	</div>
+</section>
 
-                                        <div class="col-lg-6 col-sm-12 p-0 bg-white shadow-lg row d-inline-flex" style="margin-top: 5%; border-radius: 15vw;">
-                                            <div class="shadow-lg col-2 d-flex align-items-center justify-content-center gx-0" style="background-color: #2196F3; border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
-                                                <img src="features/limit12.png" style="width: 60%;"/>
-                                            </div>
-                                            <div class="col-1 p-0 shadow-lg" style="background-color: #3A7EB6; width: 3%;">
-                                            </div>
-                                            <div class="col-6 d-grid align-items-center" style="padding: 10px; width: 63%;">
-                                                <h2 style="color: #2A2C32; margin: 0; font-size: 1.4em;">
-                                                    User can set prefix
-                                                </h2>
-                                                <p style="margin: 10px 0 0 0; color: #666; font-size: 1em;">
-                                                    You can set number prefix as you wish for serial no.
-                                                </p>
-                                            </div>
-                                            <div class="col-2 d-flex align-items-center shadow-lg" style="border-radius: 0px 150px 150px 0; background-color: #1F89DD; margin: 2% 0%; width: 15%;">
-                                                <div class="circle1s shadow-lg" style="height: 70%; width: 85%; border-radius: 0px 100px 100px 0; background-color: #2196F3;"></div>
-                                            </div>
-                                        </div>
-                                    </div>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Product Wise MO Serial Number </p>
+			<p class="oe_slogan"> Under Manufacturing > Configuration > Settings menu you can see serial no, Select Product Wise option. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no8.png">
+		</div>
+	</div>
+</section>
 
-                                    <!-- 3-4 -->
-                                    
-                                    <div class="row justify-content-between d-inline-flex ms-3 ms-md-0"  style="width: 95%;">
-                                        <div class="col-lg-6 col-sm-12 p-0 bg-white shadow-lg row d-inline-flex" style="margin-top: 5%; border-radius: 15vw;">
-                                            <div class="shadow-lg col-2 d-flex align-items-center justify-content-center" style="background-color: #009688; border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
-                                                <img src="features/mo1.png" style="width: 90%;"/>
-                                            </div>
-                                            <div class="col-1 p-0 shadow-lg" style="background-color: #016057; width: 3%;">
-                                            </div>
-                                            <div class="col-6 d-grid align-items-center" style="padding: 10px; width: 63%;">
-                                                <h2 style="color: #2A2C32; margin: 0; font-size: 1.4em;">
-                                                    Helps to make serial/lot number
-                                                </h2>
-                                                <p style="margin: 10px 0 0 0; color: #666; font-size: 1em;">
-                                                    You don't have to create serial/lot number manually.
-                                                </p>
-                                            </div>
-                                            <div class="col-2 d-flex align-items-center shadow-lg" style="border-radius: 0px 150px 150px 0; background-color: #008A7D; margin: 2% 0%; width: 15%;">
-                                                <div class="circle1s shadow-lg" style="height: 70%; width: 85%; border-radius: 0px 100px 100px 0; background-color: #009688;"></div>
-                                            </div>
-                                        </div>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Set Product Digit and Prefix </p>
+			<p class="oe_slogan"> Set product digit and prefix under inventory tab. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no9.png">
+		</div>
+	</div>
+</section>
 
-                                        <div class="col-lg-6 col-sm-12 p-0 bg-white shadow-lg row d-inline-flex" style="margin-top: 5%; border-radius: 15vw;">
-                                            <div class="shadow-lg col-2 d-flex align-items-center justify-content-center" style="background-color: #FF7643; border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
-                                                <img src="features/mo12.png" style="width: 90%;"/>
-                                            </div>
-                                            <div class="col-1 p-0 shadow-lg" style="background-color: #AC5536; width: 3%;">
-                                            </div>
-                                            <div class="col-6 d-grid align-items-center" style="padding: 10px; width: 63%;">
-                                                <h2 style="color: #2A2C32; margin: 0; font-size: 1.4em;">
-                                                    Users don't need to create serial/lot number
-                                                </h2>
-                                                <p style="margin: 10px 0 0 0; color: #666; font-size: 1em;">
-                                                    It will create new serial/lot number for the product in manufacturing order as per your input.
-                                                </p>
-                                            </div>
-                                            <div class="col-2 d-flex align-items-center shadow-lg" style="border-radius: 0px 150px 150px 0; background-color: #E96C3E; margin: 2% 0%; width: 15%;">
-                                                <div class="circle1s shadow-lg" style="height: 70%; width: 85%; border-radius: 0px 100px 100px 0; background-color: #FF7643;"></div>
-                                            </div>
-                                        </div>
-                                    </div>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Create Manufacturing Order </p>
+			<p class="oe_slogan"> Now you have to click one time produce button and use create batch serial no button in produce wizard. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no10.png">
+		</div>
+	</div>
+</section>
 
-                                    <!-- 5-6 -->
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Produce Wizard </p>
+			<p class="oe_slogan"> Click on Create Batch Serial No button at once to produce given quantity of product with serial/lot number in sequence. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no11.png">
+		</div>
+	</div>
+</section>
 
-                                    <div class="row justify-content-between d-inline-flex ms-3 ms-md-0"  style="width: 95%;">
-                                        <div class="col-lg-6 col-sm-12 p-0 bg-white shadow-lg row d-inline-flex" style="margin-top: 5%; border-radius: 15vw;">
-                                            <div class="shadow-lg col-2 d-flex align-items-center justify-content-center" style="background-color: #E1CC61; border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
-                                                <img src="features/import.png" style="width: 90%;"/>
-                                            </div>
-                                            <div class="col-1 p-0 shadow-lg" style="background-color: #AC972B; width: 3%;">
-                                            </div>
-                                            <div class="col-6 d-grid align-items-center" style="padding: 10px; width: 63%;">
-                                                <h2 style="color: #2A2C32; margin: 0; font-size: 1.4em;">
-                                                    Import Serial Number
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan"> You can see the finished products with product wise serial/lot no. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no12.png">
+		</div>
+	</div>
+</section>
 
-                                                </h2>
-                                                <p style="margin: 10px 0 0 0; color: #666; font-size: 1em;">
-                                                    User have option to imported mass serial number from XLS file.
-                                                </p>
-                                            </div>
-                                            <div class="col-2 d-flex align-items-center shadow-lg" style="border-radius: 0px 150px 150px 0; background-color: #D2BF5B; margin: 2% 0%; width: 15%;">
-                                                <div class="circle1s shadow-lg" style="height: 70%; width: 85%; border-radius: 0px 100px 100px 0; background-color: #E1CC61;"></div>
-                                            </div>
-                                        </div>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Configurations </p>
+			<p class="oe_slogan"> User have to select "Serial Number Apply Method" and enter digits and prefix for serial no. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no13.png">
+		</div>
+	</div>
+</section>
 
-                                        <div class="col-lg-6 col-sm-12 p-0 bg-white shadow-lg row d-inline-flex" style="margin-top: 5%; border-radius: 15vw;">
-                                            <div class="shadow-lg col-2 d-flex align-items-center justify-content-center" style="background-color: #9A7AE0; border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
-                                                <img src="features/warning.png" style="width: 90%;"/>
-                                            </div>
-                                            <div class="col-1 p-0 shadow-lg" style="background-color: #6847B1; width: 3%;">
-                                            </div>
-                                            <div class="col-6 d-grid align-items-center" style="padding: 10px; width: 63%;">
-                                                <h2 style="color: #2A2C32; margin: 0; font-size: 1.4em;">
-                                                    Warning / Validation for Duplicate Serial Number
-                                                </h2>
-                                                <p style="margin: 10px 0 0 0; color: #666; font-size: 1em;">
-                                                    When user enter or import duplicate serial number, Warning raised.
-                                                </p>
-                                            </div>
-                                            <div class="col-2 d-flex align-items-center shadow-lg" style="border-radius: 0px 150px 150px 0; background-color: #9072D1; margin: 2% 0%; width: 15%;">
-                                                <div class="circle1s shadow-lg" style="height: 70%; width: 85%; border-radius: 0px 100px 100px 0; background-color: #9A7AE0;"></div>
-                                            </div>
-                                        </div>
-                                    </div>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Tracking as "By Unique Serial Number" in Work Order </p>
+			<p class="oe_slogan"> Select product tracking as "By Unique Serial Number" under Traceability. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no14.png">
+		</div>
+	</div>
+</section>
 
-                                    <!-- 7-8 -->
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Bill of Materials </p>
+			<p class="oe_slogan"> Create and select "Routing" on bill of materials. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no15.png">
+		</div>
+	</div>
+</section>
 
-                                    <!-- <div class="row justify-content-between d-inline-flex ms-3 ms-md-0"  style="width: 95%;">
-                                        <div class="col-lg-6 col-sm-12 p-0 bg-white shadow-lg row d-inline-flex" style="margin-top: 5%; border-radius: 15vw;">
-                                            <div class="shadow-lg col-2 d-flex align-items-center justify-content-center" style="background-color: #FF6AE4; border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
-                                                <img src="features/add-document.png" style="width: 90%;"/>
-                                            </div>
-                                            <div class="col-1 p-0 shadow-lg" style="background-color: #B24A9F; width: 3%;">
-                                            </div>
-                                            <div class="col-6 d-grid align-items-center" style="padding: 10px; width: 63%;">
-                                                <h2 style="color: #2A2C32; margin: 0; font-size: 1.4em;">
-                                                    FEATURE_TITLE
-                                                </h2>
-                                                <p style="margin: 10px 0 0 0; color: #666; font-size: 1em;">
-                                                    FEATURE_CONTENT
-                                                </p>
-                                            </div>
-                                            <div class="col-2 d-flex align-items-center shadow-lg" style="border-radius: 0px 150px 150px 0; background-color: #F462D9; margin: 2% 0%; width: 15%;">
-                                                <div class="circle1s shadow-lg" style="height: 70%; width: 85%; border-radius: 0px 100px 100px 0; background-color: #FF6AE4;"></div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-6 col-sm-12 p-0 bg-white shadow-lg row d-inline-flex" style="margin-top: 5%; border-radius: 15vw;">
-                                            <div class="shadow-lg col-2 d-flex align-items-center justify-content-center" style="background-color: #4FA9CF; border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
-                                                <img src="features/add-user.png" style="width: 90%;"/>
-                                            </div>
-                                            <div class="col-1 p-0 shadow-lg" style="background-color: #39729B; width: 3%;">
-                                            </div>
-                                            <div class="col-6 d-grid align-items-center" style="padding: 10px; width: 63%;">
-                                                <h2 style="color: #2A2C32; margin: 0; font-size: 1.4em;">
-                                                    FEATURE_TITLE
-                                                </h2>
-                                                <p style="margin: 10px 0 0 0; color: #666; font-size: 1em;">
-                                                    FEATURE_CONTENT
-                                                </p>
-                                            </div>
-                                            <div class="col-2 d-flex align-items-center shadow-lg" style="border-radius: 0px 150px 150px 0; background-color: #499BBE; margin: 2% 0%; width: 15%;">
-                                                <div class="circle1s shadow-lg" style="height: 70%; width: 85%; border-radius: 0px 100px 100px 0; background-color: #4FA9CF;"></div>
-                                            </div>
-                                        </div>
-                                    </div> -->
-
-                                    <div class="row text-dark mt-5">
-                                        <!-- 1 -->
-                                        <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b>MO Serial Number Configuration</b>
-                                                </h2>
-                                                
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> Under Manufacturing > Configuration > Settings menu you can see serial no configurations.  </p>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> You have options to set MO Serial Number. </p>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> 1. Global Option : </p>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> If you select "Global" option then in MO, Product lot/serial number is set based on global digit and prefix. </p>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> 2. Product Wise Option : </p>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> If you select "Product Wise" option then in MO, Product lot/serial number is set based on particular product digit and prefix. </p>
-                                                            
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no1.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 2 -->
-                                        <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b>Configuration for Operation Merging Internal Transfer</b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">
-                                                    Here you can select a button for merge with the same partner or merge with different partners for merge picking.
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no2.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 3 -->
-                                         <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Tracking as "By Unique Serial Number" </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  In product select Tracking as "By Unique Serial Number" And create Bill of Materials for the product.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no3.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 4 -->
-                                         <div class="col-12 mt-3">
-                                            <div>
-                                                <h2>
-                                                    <b> Create Bill of Materials </b>
-                                                </h2>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no4.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 5 -->
-                                        <div class="col-12 mt-3">
-                                            <div>
-                                                <h2>
-                                                    <b> Create Manufacturing Order </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> Now you have to click one time produce button and use create batch serial no button in produce wizard.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no5.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 7 -->
-                                         <div class="col-12 mt-3">
-                                            <div>
-                                                <h2>
-                                                    <b>  Produce Wizard </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> Click on Create Batch Serial No button at once to produce given quantity of product with serial/lot number in sequence. </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no_6.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 8 -->
-                                        <div class="col-12 mt-3">
-                                            <div>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  You can see the finished products with global serial/lot no.   </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no7.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 9 -->
-                                         <div class="col-12 mt-3">
-                                            <div>
-                                                <h2>
-                                                    <b>  XLS File Format  </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> This is the file format you need to follow to import mass serial number data. </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="global_xls.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 10 -->
-                                        <div class="col-12 mt-3">
-                                            <div>
-                                                <h2>
-                                                    <b> Produce Wizard  </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  If user select 'File to Import' option, Select XLS file and click on 'IMPORT' button.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="1_mo_xls.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 11 -->
-                                         <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b>  Imported Mass Serial Number  </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  You can see the finished products with imported global serial/lot no.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="2_mo_xls.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 12 -->
-                                        <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Product Wise MO Serial Number </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  Under Manufacturing > Configuration > Settings menu you can see serial no, Select Product Wise option.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no8.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 13 -->
-                                         <div class="col-12 mt-3">
-                                            <div>
-                                                <h2>
-                                                    <b>  Set Product Digit and Prefix  </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> Set product digit and prefix under inventory tab.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no9.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 14 -->
-                                        <div class="col-12 mt-3">
-                                            <div>
-                                                <h2>
-                                                    <b>  Create Manufacturing Order </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  Now you have to click one time produce button and use create batch serial no button in produce wizard.   </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no10.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 15 -->
-                                         <div class="col-12 mt-3">
-                                            <div>
-                                                <h2>
-                                                    <b> Produce Wizard  </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> Click on Create Batch Serial No button at once to produce given quantity of product with serial/lot number in sequence.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no_11.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 16 -->
-                                        <div class="col-12 mt-3">
-                                            <div>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  You can see the finished products with product wise serial/lot no.   </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no12.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 17 -->
-                                         <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b>  XLS File Format  </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  This is the file format you need to follow to import mass serial number data.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="product_xls.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 18 -->
-                                        <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Produce Wizard </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  If user select 'File to Import' option, Select XLS file and click on 'IMPORT' button.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="3_mo_xls.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 19 -->
-                                         <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Imported Mass Serial Number   </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  You can see the finished products with imported global serial/lot no. </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="4_mo_xls.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 20 -->
-                                        <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Configurations </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  User have to select "Serial Number Apply Method" and enter digits and prefix for serial no.   </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no13.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 21 -->
-                                         <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b>  Tracking as "By Unique Serial Number" in Work Order  </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> Select product tracking as "By Unique Serial Number" under Traceability. </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no14.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 22 -->
-                                        <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Bill of Materials   </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> Create and select "Routing" on bill of materials. </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no15.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 23 -->
-                                         <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Manufacturing Order </b>
-                                                </h2>
-                                                
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no16.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 24 -->
-                                        <div class="col-12 mt-3">
-                                            <div>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> User can see created work order in tree view for manufacturing order. </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no17.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                            <!-- 24 -->
-                                            <div class="col-12 mt-5">
-                                                <div>
-                                                    <h2>
-                                                        <b> Auto Generated Serial Number for each Quantity </b>
-                                                    </h2>
-                                                    <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> User can see auto generated serial number for produced quantity of both work order.   </p>
-                                                </div>
-                                            </div>
-                                            <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                                <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no18.png" style="border-radius: 20px;">
-                                            </div>
-                                            <hr class="d-lg-none">
-    
-                                            <!-- 25 -->
-                                            <div class="col-12 mt-3">
-                                                <div>
-                                                    
-                                                </div>
-                                            </div>
-                                            <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                                <img src="bi_mo_serial_no19.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                            </div>
-                                            <hr class="d-lg-none">
-
-                                        <!-- 26 -->
-                                         <div class="col-12 mt-3">
-                                            <div>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> User can see auto created serial number for manufacturing product under "Finished Product" tab on MO.   </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no20.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 27 -->
-                                        <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Tracking as "By Lots"   </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  User have to select "By Lots" in product tracking under traceability. . </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no21.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 28 -->
-                                        <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b>  Manufacturing Order  </b>
-                                                </h2>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img class="w-100 p-lg-0 p-3" src="bi_mo_serial_no22.png" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                        <!-- 29 -->
-                                        <div class="col-12 mt-3">
-                                            <div>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;">  User can see create work order in tree view for manufacturing order. </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no25.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 30 -->
-                                         <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Auto Generated Lots </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> User can see auto generated lots number for produced quantity both work order.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no23.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 31 -->
-                                         <div class="col-12 mt-3">
-                                            <div>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> User can see auto generated lots number for finished product.   </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="bi_mo_serial_no24.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-
-                                         <!-- 32 -->
-                                         <div class="col-12 mt-5">
-                                            <div>
-                                                <h2>
-                                                    <b> Warning / Validation </b>
-                                                </h2>
-                                                <p class="mt-4 h4" style="font-size: larger; font-weight: 300;"> If user create or import duplicate serial number, Warning raised.  </p>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3 mb-5 d-flex justify-content-center">
-                                            <img src="warning.png" class="w-100 p-lg-0 p-3" style="border-radius: 20px;">
-                                        </div>
-                                        <hr class="d-lg-none">
-                                    </div>
-                                </div>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Manufacturing Order </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no16.png">
+			<p class="oe_slogan"> User can see created work order in tree view for manufacturing order. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no17.png">
+		</div>
+	</div>
+</section>
 
 
-                                <!-- Release Note -->
-                                <div id="release_note_tab" class="container tab-pane fade">
-                                    <div class="" style="margin-top: 30px; border-radius: 20px;">
-                                        <div class="col-12 px-0 pb-lg-5 position-relative overflow-hidden" style="border-radius: 20px;">
-                                            <div class="row position-relative pt-lg-5 px-lg-5 pb-lg-3 p-md-4 p-3 mx-auto d-flex align-items-center" style="color: #333333; font-weight: 500; font-size: 16px; width: 95%;">
-                                                <div class="container" style="max-width: 1320px;">
-                                                    <div class="row" style="display: flex; flex-wrap: wrap; padding: 35px 35px;">
-                                                        <!-- Version Start -->
-                                                        <div class="row mb-3 pt-3 pb-3 text-center">
-                                                            <div class="col-md-6 themed-grid-col">
-                                                                <h3 class="mbr-section-subtitle mbr-fonts-style display-5" style="line-height: 139%; font-size: 1.5rem; word-break: break-word; word-wrap: break-word; font-weight: 400;">
-                                                                    <strong style="font-weight: bold; line-height: 139%;"> Version : 
-                                                                        <code style="font-size: 1.3rem; color: red;">
-                                                                            16.0.0.0 
-                                                                        </code>
-                                                                    </strong>
-                                                                    <br>
-                                                                    <span class="font-italic" style="font-style: italic;">
-                                                                        02 November 2022
-                                                                    </span>
-                                                                </h3>
-                                                            </div>
-                                                            <div class="col-md-6 themed-grid-col">
-                                                                <p style="font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; text-align:center; color:#000000">
-                                                                    Initial release of the app.
-                                                                </p>
-                                                            </div>
-                                                            <hr style="height: 0.3rem; width: 90%; color: black; margin-left: 75px;">
-                                                        </div>
-                                                        <!-- Version End -->
-                                                        <div class="row mb-3 pt-3 pb-3 text-center">
-                                                            <div class="col-md-6 themed-grid-col">
-                                                                <h3 class="mbr-section-subtitle mbr-fonts-style display-5" style="line-height: 139%; font-size: 1.5rem; word-break: break-word; word-wrap: break-word; font-weight: 400;">
-                                                                    <strong style="font-weight: bold; line-height: 139%;"> Version : 
-                                                                        <code style="font-size: 1.3rem; color: red;">
-                                                                            16.0.0.8
-                                                                        </code>
-                                                                    </strong>
-                                                                    <br>
-                                                                    <span class="font-italic" style="font-style: italic;">
-                                                                        12 June 2024
-                                                                    </span>
-                                                                </h3>
-                                                            </div>
-                                                            <div class="col-md-6 themed-grid-col">
-                                                                <p style="font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; text-align:center; color:#000000">
-                                                                    Minor Bug Fixes.
-                                                                </p>
-                                                            </div>
-                                                            <hr style="height: 0.3rem; width: 90%; color: black; margin-left: 75px;">
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Auto Generated Serial Number for each Quantity </p>
+			<p class="oe_slogan"> User can see auto generated serial number for produced quantity of both work order. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no18.png">
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no19.png">
+		</div>
+	</div>
+</section>
 
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan"> User can see auto created serial number for manufacturing product under "Finished Product" tab on MO. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no20.png">
+		</div>
+	</div>
+</section>
 
-                                <!-- FAQs -->
-                                <div id="faq_tab" class="container tab-pane fade">
-                                    <div id="faq" style="margin-top:40px; border-radius:20px">
-                                        <div class="col-12 px-0 pb-lg-5 position-relative overflow-hidden" style="border-radius:20px;">
-                                            <div class="row position-relative px-lg-5 pb-lg-3 p-md-4 p-3 mx-auto d-flex align-items-center" style="color:#333333; font-weight:500; font-size:16px; width:95%">
-                                                <div class="container" style="max-width: 1320px;">
-                                                    <div class="m-4">
-                                                        <div class="accordion" id="bi_faq">
-                                                            <div class="accordion-item" style="background-color: transparent; border: none;">
-                                                                <h2 class="accordion-header" id="faq_one">
-                                                                    <a class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq_one_ans" aria-expanded="false" aria-controls="faq_one_ans" style="background-color: transparent;text-decoration: none !important;">
-                                                                        <span style="font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; text-align:center; color:#000000"> Can I Use this module with Odoo Online ? </span>
-                                                                    </a>
-                                                                </h2>
-                                                                <div id="faq_one_ans" class="accordion-collapse collapse" data-parent="#accordion" aria-labelledby="faq_one">
-                                                                    <div class="accordion-body" style=" font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; color:#000000; background: #ffff;text-align: left;"> This Odoo app can not be used with Odoo Online (SaaS). </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="accordion-item" style="background-color: transparent;     border: none;">
-                                                                <h2 class="accordion-header" id="faq_two">
-                                                                    <a class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq_two_ans" aria-expanded="false" aria-controls="faq_two_ans" style="background-color: transparent !important; text-decoration: none !important;">
-                                                                        <span style="font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; text-align:center; color:#000000">Do I got free support when I buy an App ? </span>
-                                                                    </a>
-                                                                </h2>
-                                                                <div id="faq_two_ans" class="accordion-collapse collapse" data-parent="#accordion" aria-labelledby="faq_two">
-                                                                    <div class="accordion-body" style=" font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; color:#000000; background: #ffff;text-align: left;"> Yes, <strong> 60 Days Free Support</strong> Is provided with module in case any bug or issue with module. </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="accordion-item" style="background-color: transparent;     border: none;">
-                                                                <h2 class="accordion-header" id="faq_three">
-                                                                    <a class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq_three_ans" aria-expanded="false" aria-controls="faq_three_ans" style="background-color: transparent !important; text-decoration: none !important;">
-                                                                        <span style="font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; text-align:center; color:#000000"> Do I have to buy module for each version ? </span>
-                                                                    </a>
-                                                                </h2>
-                                                                <div id="faq_three_ans" class="accordion-collapse collapse" data-parent="#accordion" aria-labelledby="faq_three">
-                                                                    <div class="accordion-body" style=" font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; color:#000000; background: #ffff; text-align: left;">
-                                                                        <strong>Yes,</strong> Starting version 13.0, Every version of the module is sold separately.
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="accordion-item" style="background-color: transparent;     border: none;">
-                                                                <h2 class="accordion-header" id="faq_four">
-                                                                    <a class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq_four_ans" aria-expanded="false" aria-controls="faq_four_ans" style="    background-color: transparent !important; text-decoration: none !important;">
-                                                                        <span style="font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; text-align:center; color:#000000"> How can I install the module I bought ? </span>
-                                                                    </a>
-                                                                </h2>
-                                                                <div id="faq_four_ans" class="accordion-collapse collapse" data-parent="#accordion" aria-labelledby="faq_four">
-                                                                    <div class="accordion-body" style=" font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; color:#000000; background: #ffff; text-align: left;"> You need to copy paste the module that is inside the zip file to your addons folder. If you are installing the module into an existing database, you need to enable the Technical Features to click on Apps > Update Modules List. Your new module will now appear in the list of modules that you can install. </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="accordion-item" style="    background-color: transparent; border: none;">
-                                                                <h2 class="accordion-header" id="faq_five">
-                                                                    <a class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq_five_ans" aria-expanded="false" aria-controls="faq_five_ans" style="    background-color: transparent !important; text-decoration: none !important;">
-                                                                        <span style="font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; text-align:center; color:#000000"> The module I bought doesn't work, What should I do ? </span>
-                                                                    </a>
-                                                                </h2>
-                                                                <div id="faq_five_ans" class="accordion-collapse collapse" data-parent="#accordion" aria-labelledby="faq_five">
-                                                                    <div class="accordion-body" style="font-style:normal; font-weight:normal; font-size:18px; line-height:162.5%; color:#000000; background: #ffff; text-align: left;"> Please raise your ticket to use on <a href="mailto:ticket@browseinfo.co.in" style="color:blue;">
-                                                                            <strong>ticket@browseinfo.co.in</strong>
-                                                                        </a> We will back to you shortly. </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Tracking as "By Lots" </p>
+			<p class="oe_slogan"> User have to select "By Lots" in product tracking under traceability. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no21.png">
+		</div>
+	</div>
+</section>
 
-                        <!-- Support -->
-                        <section class="mt-5 bg-transparent">
-                            <div class="container">
-                                <div class="gx-0 row shadow mt-5 bg-white" style="border-radius: 20px;">
-                                    <div class="col-lg-6 col-sm-12 ps-5" style="text-align: left;">
-                                        <div class="mt-5">
-                                            <img src="assets/best_partner.png" style="width: 60%;">
-                                        </div>
-                                        <div class="row mt-5">
-                                            <div class="rectangle" style="text-align: right; height: 14px; width: 2px; background-color: #3497DB; margin-top: 10px; margin-left: 21px;"></div>
-                                            <div class="col-10 mb-3">
-                                                <h2 class="text-left" style="text-align: left; font-size: 30px; color: #111827; margin-left: -6px;">Get Support, For Free! </h2>
-                                            </div>
-                                        </div>
-                                        <h2 class="text-left" style="font-weight: bold; font-size: 35px; color: #111827;"> 60 Days Free Support </h2>
-                                        <br />
-                                        <p class="detail-box lh-base" style="font-size: 20px; color: #111827;">In case any bugs or issue (Except data recovery)</p>
-                                        <p class="detail-box lh-base" style="font-size: 16px; color: #111827;"> At Browseinfo we offer end to end solution for Odoo services. Which includes analysis & consultation on the workflows and integration part. </p>
-                                        <div class="container mt-5 ps-0">
-                                            <div class="row">
-                                                <div class="col-2">
-                                                    <img src="assets/call.png" width="50" height="50">
-                                                </div>
-                                                <div class="col-8" style="text-align: left;">
-                                                    <h4 style="font-size: 18px;font-weight: 700;margin: 0 0 10px 0; color: #7D7D7D;">Have Any Question ?</h4>
-                                                    <p style="color: black;">+91-6351620270</p>
-                                                </div>
-                                            </div>
-                                            <div class="row mt-5 mb-5">
-                                                <div class="col-2">
-                                                    <img src="assets/mail.png" width="50" height="50">
-                                                </div>
-                                                <div class="col-8" style="text-align: left;">
-                                                    <h4 style="font-size: 18px;font-weight: 700;margin: 0 0 10px 0; color: #7D7D7D;">Write Email</h4>
-                                                    <p style="color: black;"> Sales : sales@browseinfo.co.in <br /> Support : ticket@browseinfo.co.in </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-6 col-lg-6 text-center pb-5">
-                                        <img src="assets/support_image.gif" style="width: 75%;">
-                                        <br />
-                                        <div class="row align-items-center mt-3">
-                                            <div class="col-8">
-                                                <span style="color: black; font-size: 18px;">Need Functional Help? Scan Here!</span>
-                                            </div>
-                                            <div class="col-4">
-                                                <img src="assets/Functional_QR.svg" class="float-start h-auto img-fluid w-auto" style="">
-                                            </div>
-                                            <div class="w-100"></div>
-                                            <div class="col-8">
-                                                <span style="color: black; font-size: 18px;">Create Support Ticket</span>
-                                            </div>
-                                            <div class="col-4 mt-4">
-                                                <img src="assets/Support_QR.svg" class="float-start h-auto img-fluid w-auto" style="">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Manufacturing Order </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no22.png">
+			<p class="oe_slogan"> User can see create work order in tree view for manufacturing order. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no25.png">
+		</div>
+	</div>
+</section>
 
-                        <!-- Our Services -->
-                        <section class="bg-transparent">
-                            <div class="container">
-                                <div class="row align-items-center shadow bg-white mt-5" style="border-radius: 20px; ">
-                                    <img src="assets/BI_services.gif" alt="Snow" style="width:100%;">
-                                    <div class="centered position-absolute d-lg-inline d-none" style="margin-bottom: 15%; color: black; text-wrap: balance; width: 90%; margin-left: 6%;">
-                                        Explore comprehensive Odoo solutions with our expert team at Browseinfo. As your trusted Odoo Gold Partner, we provide top-tier services including Odoo customization, development, migration, implementation, training, and ongoing support.
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan" style="color: #49a3fe;font-size: 35px;font-style: italic;font-weight:bolder;"> Auto Generated Lots </p>
+			<p class="oe_slogan"> User can see auto generated lots number for produced quantity both work order. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no23.png">
+		</div>
+	</div>
+</section>
 
+<section class="oe_container lead">
+	<div>
+		<div>
+			<p class="oe_slogan"> User can see auto generated lots number for finished product. </p>
+			<img class="img-border img-responsive thumbnail mb16" style="border: 3px solid black;" src="bi_mo_serial_no24.png">
+		</div>
+	</div>
+</section>
 
-                        <!-- Must Have Apps -->
-                        <section class="container shadow bg-transparent" style="background-color: #fafbff; padding: 15px; border-radius: 20px; margin-top: 40px !important;">
-                            <br>
-                            <br>
-                            <div class="container align-items-center" style="margin-bottom:10px; margin-top: 10px;">
-                                <h2 class="text-center" style="font-weight:bold; font-size:calc(1.1rem + 1vw); color:#4F9ACF;">
-                                    Must-Have
-                                    <span style="color:#000000; font-weight:600; font-size:calc(1.1rem + 1vw)">
-                                        Apps
-                                    </span>
-                                </h2>
-                                <div class="divider-custom justify-content-center d-flex w-100">
-                                    <div class="divider-custom-line" style="width: 100%; max-width: 7rem; height: 0.25rem; background-color: #000000; border-radius: 1rem; border-color: #000000;"></div>
-                                    <div style="font-size: 2rem; margin-top:-22px;" class="divider-custom-icon">
-                                        <span style="display: inline-block; height: 1em; overflow: visible; vertical-align: -0.125em; padding-left: 25px; padding-right: 25px; color:black;" class="fa fa-plus-circle"></span>
-                                    </div>
-                                    <div style=" width: 100%; max-width: 7rem;height: 0.25rem; background-color: #000000;border-radius: 1rem; border-color: #000000;" class="divider-custom-line"></div>
-                                </div>
-                            </div>
-                            <div id="RelatedAppCarouselOne" class="row carousel slide mt64 mb32" data-bs-ride="carousel" data-interval="80000">
-                                <div class="carousel-inner text-center">
-                                    <div class="carousel-item active">
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_advance_product_low_stock_notification/" target="_blank">
-                                                <img src="related/bi_advance_product_low_stock_notification.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_all_in_one_stock_backdate/" target="_blank">
-                                                <img src="related/bi_all_in_one_stock_backdate.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_inventory_coverage_report/" target="_blank">
-                                                <img src="related/bi_inventory_coverage_report.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="carousel-item">
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_picking_lot_no/" target="_blank">
-                                                <img src="related/bi_picking_lot_no.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_picking_serial_no/" target="_blank">
-                                                <img src="related/bi_picking_serial_no.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/v9_sale_invoice_serial/" target="_blank">
-                                                <img src="related/v9_sale_invoice_serial.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <a class="carousel-control-prev" href="#RelatedAppCarouselOne" data-bs-slide="prev" style="width:35px;">
-                                        <span class="">
-                                            <i class="fa fa-chevron-left" style="font-size:24px"></i>
-                                        </span>
-                                    </a>
-                                    <a class="carousel-control-next" href="#RelatedAppCarouselOne" data-bs-slide="next" style="width:35px;">
-                                        <span class="">
-                                            <i class="fa fa-chevron-right" style="font-size:24px"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                                <ol class="carousel-indicators position-relative" style="margin: 1% 0%;">
-                                    <li data-bs-target="#RelatedAppCarouselOne" data-bs-slide-to="0" class="active" style="background-color: #000; width: 10px; border-radius: 15px; height: 10px; border-top: 0px; border-bottom: 0px;"></li>
-                                    <li data-bs-target="#RelatedAppCarouselOne" data-bs-slide-to="1" style="background-color: #000; width: 10px; border-radius: 15px; height: 10px; border-top: 0px; border-bottom: 0px;"></li>
-                                </ol>
-                            </div>
-                            <div id="RelatedAppCarouselTwo" class="row carousel slide mt64 mb32" data-bs-ride="carousel" data-interval="80000">
-                                <div class="carousel-inner text-center">
-                                    <div class="carousel-item active">
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_product_low_stock_notification/" target="_blank">
-                                                <img src="related/bi_product_low_stock_notification.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_sale_stock_check/" target="_blank">
-                                                <img src="related/bi_sale_stock_check.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_stop_auto_lot/" target="_blank">
-                                                <img src="related/bi_stop_auto_lot.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="carousel-item">
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/stock_landed_cost_automate/" target="_blank">
-                                                <img src="related/stock_landed_cost_automate.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/stock_move_cancel/" target="_blank">
-                                                <img src="related/stock_move_cancel.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_sale_invoice_mail_button_disable/" target="_blank">
-                                                <img src="related/stock_picking_cancel_extended.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <a class="carousel-control-prev" href="#RelatedAppCarouselTwo" data-bs-slide="prev" style="width:35px;">
-                                        <span class="">
-                                            <i class="fa fa-chevron-left" style="font-size:24px"></i>
-                                        </span>
-                                    </a>
-                                    <a class="carousel-control-next" href="#RelatedAppCarouselTwo" data-bs-slide="next" style="width:35px;">
-                                        <span class="">
-                                            <i class="fa fa-chevron-right" style="font-size:24px"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                                <ol class="carousel-indicators position-relative" style="margin: 1% 0%;">
-                                    <li data-bs-target="#RelatedAppCarouselTwo" data-bs-slide-to="0" class="active" style="background-color: #000; width: 10px; border-radius: 15px; height:10px; border-top: 0px; border-bottom: 0px;"></li>
-                                    <li data-bs-target="#RelatedAppCarouselTwo" data-bs-slide-to="1" style="background-color: #000; width: 10px; border-radius: 15px; height:10px; border-top: 0px; border-bottom: 0px;"></li>
-                                </ol>
-                            </div>
-                        </section>
+<section class="oe_container oe_dark" style="min-width: 110%;margin-left: -5%;">
+	<div>
+		<div class="row">
+			<div class="col-sm-4" style="margin: auto;">
+				<p class="oe_slogan" style="font-size: 35px;color: #5082c4;font-style: italic;font-weight: bold;">Apps May You Like</p>
+			</div>
+		</div>
+		<div class="row col-sm-12" style="margin-left: 1%;padding: 1% 8%;">
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/stock_landed_cost_automate/">
+					<img class="img img-responsive" src="related/stock_landed_cost_automate.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/barcode/">
+					<img class="img img-responsive" src="related/barcode.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/account_statement/">
+					<img class="img img-responsive" src="related/account_statement.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/bi_auto_invoice/">
+					<img class="img img-responsive" src="related/bi_auto_invoice.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/bi_account_flow_statement/">
+					<img class="img img-responsive" src="related/bi_account_flow_statement.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/bi_generate_product_ean13/">
+					<img class="img img-responsive" src="related/bi_generate_product_ean13.png" style="width: 100%;"/>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
 
+<section class="oe_container oe_dark" style="min-width: 110%;margin-left: -5%;">
+	<div>
+		<div class="row">
+			<div class="col-sm-4" style="margin: auto;">
+				<p class="oe_slogan" style="font-size: 35px;color: #5082c4;font-style: italic;font-weight: bold;">Most Demanded Apps</p>
+			</div>
+		</div>
+		<div class="row col-sm-12" style="margin-left: 1%;padding: 1% 8%;">
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/pos_orders_all/">
+					<img class="img img-responsive" src="demanded/all_in_one_pos.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/bi_customer_overdue_statement/">
+					<img class="img img-responsive" src="demanded/customer_overdue.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/generic_excel_reports/">
+					<img class="img img-responsive" src="demanded/generic_excel_reports.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/sales_commission_generic/">
+					<img class="img img-responsive" src="demanded/sale_commision.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/bi_generic_import/">
+					<img class="img img-responsive" src="demanded/bi_generic_import.png" style="width: 100%;"/>
+				</a>
+			</div>
+			<div class="col-sm-4" style="padding: 5px;padding-right: 10px;">
+				<a href="https://apps.odoo.com/apps/modules/16.0/branch/">
+					<img class="img img-responsive" src="demanded/branch.png" style="width: 100%;"/>
+				</a>
+			</div>
+		</div>	
+	</div>
+</section>
 
-                        <!-- Best of the best Apps -->
-                        <section class="container shadow bg-transparent" style="background-color: #fafbff; padding: 15px; border-radius: 20px; margin-top: 40px !important;">
-                            <br>
-                            <br>
-                            <div class="container align-items-center" style="margin-bottom:10px;">
-                                <h2 class="text-center" style="font-weight:bold; font-size:calc(1.1rem + 1vw); color:#4F9ACF;">
-                                    Best of the
-                                    <span style="color:#000000; font-weight:600; font-size:calc(1.1rem + 1vw)">
-                                        Best Apps
-                                    </span>
-                                </h2>
-                                <div class="divider-custom d-flex justify-content-center w-100">
-                                    <div class="divider-custom-line" style=" width: 100%; max-width: 7rem; height: 0.25rem; background-color: #000000; border-radius: 1rem; border-color: #000000;"></div>
-                                    <div style="font-size: 2rem; margin-top:-22px;" class="divider-custom-icon">
-                                        <span style="display: inline-block; height: 1em; overflow: visible; vertical-align: -0.125em; padding-left: 25px; padding-right: 25px; color:black;" class="fa fa-check-square"></span>
-                                    </div>
-                                    <div style=" width: 100%; max-width: 7rem;height: 0.25rem; background-color: #000000;border-radius: 1rem; border-color: #000000;" class="divider-custom-line"></div>
-                                </div>
-                            </div>
-                            <div id="DemandedAppCarouselOne" class="row carousel slide mt64 mb32" data-bs-ride="carousel" data-interval="80000">
-                                <div class="carousel-inner text-center">
-                                    <div class="carousel-item active">
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/pos_orders_all/" target="_blank">
-                                                <img src="demanded/pos_orders_all.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_customer_overdue_statement/" target="_blank">
-                                                <img src="demanded/bi_customer_overdue_statement.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/generic_excel_reports/" target="_blank">
-                                                <img src="demanded/generic_excel_reports.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="carousel-item">
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/product_bundle_all/" target="_blank">
-                                                <img src="demanded/product_bundle_all.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/car_repair_industry/" target="_blank">
-                                                <img src="demanded/car_repair_industry.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/odoo_website_wallet/" target="_blank">
-                                                <img src="demanded/odoo_website_wallet.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <a class="carousel-control-prev" href="#DemandedAppCarouselOne" data-bs-slide="prev" style="width:35px;">
-                                        <span class="">
-                                            <i class="fa fa-chevron-left" style="font-size:24px"></i>
-                                        </span>
-                                    </a>
-                                    <a class="carousel-control-next" href="#DemandedAppCarouselOne" data-bs-slide="next" style="width:35px;">
-                                        <span class="">
-                                            <i class="fa fa-chevron-right" style="font-size:24px"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                                <ol class="carousel-indicators position-relative" style="margin: 1% 0%;">
-                                    <li data-bs-target="#DemandedAppCarouselOne" data-bs-slide-to="0" class="active" style="background-color: #000; width: 10px; border-radius: 15px; height:10px; border-top: 0px; border-bottom: 0px;"></li>
-                                    <li data-bs-target="#DemandedAppCarouselOne" data-bs-slide-to="1" style="background-color: #000; width: 10px; border-radius: 15px; height:10px; border-top: 0px; border-bottom: 0px;"></li>
-                                </ol>
-                            </div>
-                            <div id="DemandedAppCarouselTwo" class="row carousel slide mt64 mb32" data-bs-ride="carousel" data-interval="80000">
-                                <div class="carousel-inner text-center">
-                                    <div class="carousel-item active">
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/sales_commission_generic/" target="_blank">
-                                                <img src="demanded/sales_commission_generic.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_generic_import/" target="_blank">
-                                                <img src="demanded/bi_generic_import.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/branch/" target="_blank">
-                                                <img src="demanded/branch.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="carousel-item">
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_inter_company_transfer/" target="_blank">
-                                                <img src="demanded/bi_inter_company_transfer.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/bi_loyalty_generic/" target="_blank">
-                                                <img src="demanded/bi_loyalty_generic.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-4 col-md-4 mb16 mt16" style="float:left">
-                                            <a href="https://apps.odoo.com/apps/modules/16.0/margin/" target="_blank">
-                                                <img src="demanded/margin.gif" style="width: 90%;">
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <a class="carousel-control-prev" href="#DemandedAppCarouselTwo" data-bs-slide="prev" style="width:35px;">
-                                        <span class="">
-                                            <i class="fa fa-chevron-left" style="font-size:24px"></i>
-                                        </span>
-                                    </a>
-                                    <a class="carousel-control-next" href="#DemandedAppCarouselTwo" data-bs-slide="next" style="width:35px;">
-                                        <span class="">
-                                            <i class="fa fa-chevron-right" style="font-size:24px"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                                <ol class="carousel-indicators position-relative" style="margin: 1% 0%;">
-                                    <li data-bs-target="#DemandedAppCarouselTwo" data-bs-slide-to="0" class="active" style="background-color: #000; width: 10px; border-radius: 15px; height:10px; border-top: 0px; border-bottom: 0px;"></li>
-                                    <li data-bs-target="#DemandedAppCarouselTwo" data-bs-slide-to="1" style="background-color: #000; width: 10px; border-radius: 15px; height:10px; border-top: 0px; border-bottom: 0px;"></li>
-                                </ol>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </body>
-</html>
+<section class="oe_container">
+	<div >
+		<div >
+			<h2 class="oe_slogan">Free Support</h2>
+			<h3 class="oe_slogan" style="font-size: 21px; color: #000000 !important;">You will get 90 Days free support incase any bugs or issue (Except data recovery).</h3>
+			<p class="oe_slogan" style="font-size: 18px; ">
+		At BrowseInfo we offer  end to end solution for Odoo services. Which includes analysis &amp; consultation on the workflows and integration part.  Please note that You're not allowed to distribute this module after purchase! Incase of any question regarding this module feel free to email us on <a href="mailto:ticket@browseinfo.in">ticket@browseinfo.in</a> or raise a ticket on support.
+			</p>
+		</div>
+	</div>
+</section>
+
+<section class="oe_container lead">
+	<div >
+		<div >
+			<div class="img img-responsive text-center">
+				<a href="http://www.browseinfo.in" target="new" style="display: grid;">
+					<img src="bi_logo.png" style="margin: auto;max-width: 350px;">
+				</a>
+			</div>
+		</div>
+		<div class="oe_slogan oe_spaced text-center">
+			<a class="btn mt8" title="Query and Demo" style="background-color: #3497db;color: #FFFFFF !important;font-size: 20px;font-weight: bold;" href="mailto:sales@browseinfo.in?Subject=Demo Request for Generate serial/lot number based from MO-Manufacturing Odoo Apps" target="_blank"> Query and Demo </a>
+			<a class="btn mt8" title="Email on Support" style="background-color: #3497db;color: #FFFFFF !important;font-size: 20px;font-weight: bold;" href="mailto:ticket@browseinfo.in?Subject=Support Request for Generate serial/lot number based from MO-Manufacturing Odoo Apps" target="_blank"> Support Request </a>
+		</div>
+	</div>
+</section>
