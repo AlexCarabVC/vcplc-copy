@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 import base64
 from io import BytesIO 
 
@@ -36,7 +37,18 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
         from xml.sax.saxutils import escape as x
     
         self.ensure_one()
-    
+
+        missing = []
+        if not self.vc_departure_time:
+            missing.append("Departure Time")
+        if not self.temp_log_id:
+            missing.append("Temp Log ID")
+        
+        if missing:
+            raise UserError(
+                "The following required fields are missing:\n• " + "\n• ".join(missing)
+            )
+        
         _logger = logging.getLogger(__name__)
         _logger.info(">>>>>> action_delivery_pdf CALLED for record(s): %s", self.ids)
     
@@ -461,7 +473,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
             all_subkit_frz_dates = []       # for the global "-18 Expiry" (min)
             all_tack_life_hours = []        # for the global "Tack Life (hrs)" (min)
             all_working_life_hours = []     # <<< NEW: collect subkit working life values
-
+            tack_life_violations = []
         
             for move_line in picking.move_line_ids:  # LOOP OVER MKT
                 _logger.warning("")
@@ -477,7 +489,8 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                 tmpl = move_line.product_id.product_tmpl_id
                 mkt_bags = tmpl.kit_bags if tmpl.kit_bags is not None else 0
                 mkt_rolls = tmpl.kit_rolls if tmpl.kit_rolls is not None else 0
-
+                
+                delivery_hours = float(getattr(move_line.product_id, "vc_delivery_hours", 0.0))
         
                 _logger.warning(f"AC TEST: {mkt_batch=}")
                 _logger.warning(f"AC TEST: {mkt_cust_ref=}")
@@ -532,7 +545,14 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                             all_tack_life_hours.append(float(kit_amb_exp))
                         except Exception:
                             pass
-        
+    
+                        if kit_amb_exp and delivery_hours and float(kit_amb_exp) < delivery_hours:
+                            tack_life_violations.append(
+                                f"Kit '{move_line.product_id.display_name}' "
+                                f"has Tack Life {int(kit_amb_exp)} hrs, below required Delivery Hours "
+                                f"{int(delivery_hours)} hrs."
+                            )
+                        
                         # ---- 2-col row (kit batch + "kit_ref\nkit_desc")
                         rows2.append([
                             str(kit_batch),
@@ -626,7 +646,13 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                 },
                 'logo_path': get_module_resource('velocity_composite', 'static/description', 'icon.png'),
             }
-    
+            
+        if tack_life_violations and not self.env.user.has_group('velocity_composite.group_kit_passport_user'):
+            raise UserError(
+                "Cannot generate Delivery PDF due to Tack Life validation failure:\n\n"
+                + "\n".join(f"- {msg}" for msg in tack_life_violations)
+            )
+        
         # ── Render to memory + attach
         buffer = BytesIO()
         draw_header._data = data
