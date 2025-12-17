@@ -536,8 +536,8 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
             all_subkit_frz_dates = []       # for the global "-18 Expiry" (min)
             all_tack_life_hours = []        # for the global "Tack Life (hrs)" (min)
             all_working_life_hours = []     # collect subkit working life values
-        
             products_data = []
+            kit_life_violations = []        # min life violation
         
             from reportlab.platypus import Table, TableStyle, Paragraph
             from reportlab.lib.styles import ParagraphStyle
@@ -562,6 +562,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                     mkt_product = move_line.product_id
             
                     min_kit_life_hours = float(getattr(mkt_product, "vc_delivery_hours", 0.0))
+                    min_kit_life_days = int(round(min_kit_life_hours / 24))
             
                     # --- Find MO for this Masterkit
                     production = move_line.move_id.production_id or self.env["mrp.production"].search([
@@ -751,6 +752,16 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                     
                                     # Use Remaining Life (Hrs) instead of Actual Life (Hrs)
                                     remaining_life_hrs = float(getattr(comp, "remaining_life", 0.0))
+                                    remaining_life_days = int(round(remaining_life_hrs / 24))
+                                    
+                                    if remaining_life_days < min_kit_life_days:
+                                        kit_life_violations.append(
+                                            f"Master Kit '{mkt_product.display_name}' / Subkit '{subkit.name}' "
+                                            f"has material batch '{comp.component_lot_id.name}' with "
+                                            f"remaining life {remaining_life_days} days, below Min Kit Life "
+                                            f"{min_kit_life_days} days."
+                                        )
+
                                     expiry_date = ""
                                     if departure_dt and remaining_life_hrs:
                                         from datetime import timedelta
@@ -787,6 +798,8 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                         customer_part_no = "<br/>".join(parts)
                 
                     min_kit_life_hours = float(getattr(product, "vc_delivery_hours", 0.0))
+                    min_kit_life_days = int(round(min_kit_life_hours / 24))
+
                     departure_dt = picking.vc_departure_time
                     components = move_line.lot_id.vc_components
                 
@@ -879,6 +892,14 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                             supplier_batch = comp.component_lot_id.name or ""
                             mat_product = comp.component_lot_id.product_id
                             mat_ref = mat_product.default_code or ""
+
+                            remaining_life_days = int(round(subkit_remaining_life_hrs / 24))
+                            if remaining_life_days < min_kit_life_days:
+                                kit_life_violations.append(
+                                    f"Kit '{product.display_name}' (Batch {lot_serial}) has material batch "
+                                    f"'{comp.component_lot_id.name}' with remaining life {remaining_life_days} days, "
+                                    f"below Min Kit Life {min_kit_life_days} days."
+                                )                           
 
                             expiry_date = ""
                             if departure_dt and subkit_remaining_life_hrs:
@@ -1092,7 +1113,20 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                 'logo_path': get_module_resource('velocity_composite', 'static/description', 'icon.png'),
             }
 
-    
+
+        #if kit_life_violations:
+        #    raise UserError(
+        #        "Cannot generate SAF Delivery PDF due to Min Kit Life violations:\n\n"
+        #        + "\n".join(f"- {msg}" for msg in kit_life_violations)
+        #    )
+        if kit_life_violations and not self.user_has_groups('velocity_composite.group_kit_passport_user'):
+            raise UserError(
+                "Min Kit Life validation failed.\n\n"
+                "Only Kit Passport Managers are allowed to print with expired materials:\n\n"
+                + "\n".join(f"- {msg}" for msg in kit_life_violations)
+            )
+
+        
         # ── Render to memory + attach
         buffer = BytesIO()
         draw_header._data = data
