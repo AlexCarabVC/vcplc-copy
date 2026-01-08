@@ -115,76 +115,76 @@ class MRPProduction(models.Model):
                 mo.lot_producing_id.expiration_date = data_to_update.get('expiration_date')
         return res
 
-        '''def get_ply_ref(self):
-            self.ensure_one()
-            ply_list = self.product_id.vc_ply_ids
+    '''def get_ply_ref(self):
+        self.ensure_one()
+        ply_list = self.product_id.vc_ply_ids
     
-            ply_ref = []
-            part_number = []
-            ply_ids = []
-            if ply_list:
-                for ply in ply_list:
-                    new_list = ply.name.default_code.split('_',2)
-                    if new_list and len(new_list) >= 1:
-                        ply_ref.append(new_list[0][:3])
-                    if new_list and len(new_list) >= 2:
-                        part_number.append(new_list[1])
-                    if new_list and len(new_list) >= 3:
-                        ply_ids.append((ply.vc_rolled_flag, new_list[2]))
-            ply_ref = set(list(filter(None, ply_ref)))
-            part_number = set(list(filter(None, part_number)))
-            ply_ids = list(filter(None, ply_ids))
-    
-            return {
-                'ply_ref': ply_ref,
-                'part_number': part_number,
-                'ply_ids': ply_ids,
-            }'''
-        
-        '''AC - JobSheet Ply Sequencing Code. 
-        Old get_ply_ref orders ply check sheet based on sequencing only.
-        New get_ply_ref groups by Rolled/Flat and then orders based on sequencing.'''
-        def get_ply_ref(self):
-            self.ensure_one()
-            ply_list = self.product_id.vc_ply_ids
-        
-            def parse_flag(flag):
-                s = (flag or '').strip().upper()
-                m = re.match(r'^([A-Z]+)(\d+)?$', s)
-                if not m:
-                    return (s, None)
-                prefix = m.group(1)
-                num = int(m.group(2)) if m.group(2) else None
-                return (prefix, num)
-        
-            def sort_key(p):
-                prefix, num = parse_flag(p.vc_rolled_flag)
-                return (
-                    prefix,            # alphabetical category
-                    num is None,       # numeric before non-numeric
-                    num or 0,          # numeric ordering
-                    p.sequence or 0,   # your sequence field
-                    p.id               # stable tie-breaker
-                )
-        
-            ply_list = ply_list.sorted(key=sort_key)
-        
-            ply_ref, part_number, ply_ids = [], [], []
+        ply_ref = []
+        part_number = []
+        ply_ids = []
+        if ply_list:
             for ply in ply_list:
-                default_code = ply.name.default_code or ''
-                parts = default_code.split('_', 2)
+                new_list = ply.name.default_code.split('_',2)
+                if new_list and len(new_list) >= 1:
+                    ply_ref.append(new_list[0][:3])
+                if new_list and len(new_list) >= 2:
+                    part_number.append(new_list[1])
+                if new_list and len(new_list) >= 3:
+                    ply_ids.append((ply.vc_rolled_flag, new_list[2]))
+        ply_ref = set(list(filter(None, ply_ref)))
+        part_number = set(list(filter(None, part_number)))
+        ply_ids = list(filter(None, ply_ids))
+    
+        return {
+            'ply_ref': ply_ref,
+            'part_number': part_number,
+            'ply_ids': ply_ids,
+        }'''
         
-                if len(parts) >= 1 and parts[0]:
-                    ply_ref.append(parts[0][:3])
-                if len(parts) >= 2 and parts[1]:
-                    part_number.append(parts[1])
-                if len(parts) >= 3 and parts[2]:
-                    ply_ids.append((ply.vc_rolled_flag, parts[2]))
-        
-            ply_ref = sorted(set(filter(None, ply_ref)))
-            part_number = sorted(set(filter(None, part_number)))
-        
-            return {'ply_ref': ply_ref, 'part_number': part_number, 'ply_ids': ply_ids}
+    '''AC - JobSheet Ply Sequencing Code. 
+    Old get_ply_ref orders ply check sheet based on sequencing only.
+    New get_ply_ref groups by Rolled/Flat and then orders based on sequencing.'''
+    def get_ply_ref(self):
+        self.ensure_one()
+        ply_list = self.product_id.vc_ply_ids
+    
+        def parse_flag(flag):
+            s = (flag or '').strip().upper()
+            m = re.match(r'^([A-Z]+)(\d+)?$', s)
+            if not m:
+                return (s, None)
+            prefix = m.group(1)
+            num = int(m.group(2)) if m.group(2) else None
+            return (prefix, num)
+    
+        def sort_key(p):
+            prefix, num = parse_flag(p.vc_rolled_flag)
+            return (
+                prefix,            # alphabetical category
+                num is None,       # numeric before non-numeric
+                num or 0,          # numeric ordering
+                p.sequence or 0,   # your sequence field
+                p.id               # stable tie-breaker
+            )
+    
+        ply_list = ply_list.sorted(key=sort_key)
+    
+        ply_ref, part_number, ply_ids = [], [], []
+        for ply in ply_list:
+            default_code = ply.name.default_code or ''
+            parts = default_code.split('_', 2)
+    
+            if len(parts) >= 1 and parts[0]:
+                ply_ref.append(parts[0][:3])
+            if len(parts) >= 2 and parts[1]:
+                part_number.append(parts[1])
+            if len(parts) >= 3 and parts[2]:
+                ply_ids.append((ply.vc_rolled_flag, parts[2]))
+    
+        ply_ref = sorted(set(filter(None, ply_ref)))
+        part_number = sorted(set(filter(None, part_number)))
+    
+        return {'ply_ref': ply_ref, 'part_number': part_number, 'ply_ids': ply_ids}
 
 
     # { /AC REPLACEMENT }
