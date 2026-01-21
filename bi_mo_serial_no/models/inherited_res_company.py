@@ -71,42 +71,6 @@ class MrpProductionInherit(models.Model):
             else:
                 return super(MrpProductionInherit, self)._button_mark_done_sanity_checks()
 
-    def _post_inventory(self, cancel_backorder=False):
-        moves_to_do, moves_not_to_do = set(), set()
-        for move in self.move_raw_ids:
-            if move.state == 'done':
-                moves_not_to_do.add(move.id)
-            elif move.state != 'cancel':
-                moves_to_do.add(move.id)
-                if move.product_qty == 0.0 and move.quantity_done > 0:
-                    move.product_uom_qty = move.quantity_done
-        self.env['stock.move'].browse(moves_to_do)._action_done(cancel_backorder=cancel_backorder)
-        moves_to_do = self.move_raw_ids.filtered(lambda x: x.state == 'done') - self.env['stock.move'].browse(
-            moves_not_to_do)
-        # Create a dict to avoid calling filtered inside for loops.
-        moves_to_do_by_order = defaultdict(lambda: self.env['stock.move'], [
-            (key, self.env['stock.move'].concat(*values))
-            for key, values in tools_groupby(moves_to_do, key=lambda m: m.raw_material_production_id.id)
-        ])
-        for order in self:
-            finish_moves = order.move_finished_ids.filtered(
-                lambda m: m.product_id == order.product_id and m.state not in ('done', 'cancel'))
-            # the finish move can already be completed by the workorder.
-            if finish_moves and not finish_moves.quantity_done:
-                finish_moves._set_quantity_done(float_round(order.qty_producing - order.qty_produced,
-                                                            precision_rounding=order.product_uom_id.rounding,
-                                                            rounding_method='HALF-UP'))
-                finish_moves.move_line_ids.lot_id = order.lot_producing_id
-            order._cal_price(moves_to_do_by_order[order.id])
-        moves_to_finish = self.move_finished_ids.filtered(lambda x: x.state not in ('done', 'cancel'))
-        if self.product_qty != self.producing_quantity and not self.workorder_ids:
-            moves_to_finish = moves_to_finish._action_done(cancel_backorder=cancel_backorder)
-        self.action_assign()
-        for order in self:
-            consume_move_lines = moves_to_do_by_order[order.id].mapped('move_line_ids')
-            order.move_finished_ids.move_line_ids.consume_line_ids = [(6, 0, consume_move_lines.ids)]
-        return True
-
     @api.model
     def create(self, values):
         res = super(MrpProductionInherit, self).create(values)
@@ -254,89 +218,6 @@ class MrpWorkorder(models.Model):
             if self.date_planned_finished and self.date_planned_finished < start_date:
                 vals['date_planned_finished'] = start_date
             return self.write(vals)
-
-    def _update_finished_move(self):
-        """ Update the finished move & move lines in order to set the finished
-        product lot on it as well as the produced quantity. This method get the
-        information either from the last workorder or from the Produce wizard."""
-        if self.production_id.product_id.tracking == 'serial':
-            for workorders in self.production_id.workorder_ids:
-                workorder_id = workorders
-            if workorder_id.id == self.id:
-                company = self.env.company
-                result = self.env['res.config.settings'].sudo().search([], order="id desc", limit=1)
-
-                if result.apply_method == "global":
-                    digit = result.digits_serial_no
-                    prefix = result.prefix_serial_no
-                else:
-                    digit = self.product_id.digits_serial_no
-                    prefix = self.product_id.prefix_serial_no
-
-                if self.production_id.qty_produced != 0:
-                    serial_no = company.serial_no + 1
-                else:
-                    serial_no = company.serial_no
-                serial_no_digit = len(str(company.serial_no))
-
-                diffrence = abs(serial_no_digit - digit)
-                if diffrence > 0:
-                    no = "0"
-                    for i in range(diffrence - 1):
-                        no = no + "0"
-                else:
-                    no = ""
-
-                if prefix != False:
-                    lot_no = prefix + no + str(serial_no)
-                else:
-                    lot_no = str(serial_no)
-                lot_id = self.production_id.lot_producing_id
-                company.sudo().update({'serial_no': serial_no})
-                if self.production_id.qty_produced == 0:
-                    lot_serial_no = self.production_id.lot_producing_id
-                else:
-                    lot_serial_no = self.env['stock.lot'].sudo().create(
-                        {'name': lot_no, 'product_id': self.product_id.id, 'company_id': self.env.company.id})
-            production_move = self.production_id.move_finished_ids.filtered(
-                lambda move: move.product_id == self.product_id and
-                             move.state not in ('done', 'cancel')
-            )
-            if not production_move:
-                return
-            if production_move.product_id.tracking != 'none':
-                if not self.finished_lot_id:
-                    self.finished_lot_id = lot_serial_no
-                    raise UserError(_('You need to provide a lot for the finished product.'))
-                move_line = production_move.move_line_ids.filtered(
-                    lambda line: line.lot_id.id == self.finished_lot_id.id
-                )
-                # if move_line:
-                #     if self.product_id.tracking == 'serial':
-                #         raise UserError(_('You cannot produce the same serial number twice.'))
-                #     move_line.reserved_uom_qty += self.qty_producing
-                #     move_line.qty_done += self.qty_producing
-                # else:
-                location_dest_id = production_move.location_dest_id._get_putaway_strategy(self.product_id).id or production_move.location_dest_id.id
-                if workorder_id.id == self.id:
-                    move_line.sudo().create({
-                        'move_id': production_move.id,
-                        'product_id': production_move.product_id.id,
-                        'lot_id': lot_serial_no.id,
-                        'reserved_uom_qty': self.qty_producing,
-                        'product_uom_id': self.product_uom_id.id,
-                        'qty_done': 1,
-                        'location_id': production_move.location_id.id,
-                        'location_dest_id': location_dest_id,
-                    })
-            else:
-                rounding = production_move.product_uom.rounding
-                production_move._set_quantity_done(
-                    float_round(self.qty_producing, precision_digits=rounding)
-                )
-        else:
-            res = super(MrpWorkorder, self)._update_finished_move()
-            return res
 
     def button_finish(self):
         end_date = datetime.now()

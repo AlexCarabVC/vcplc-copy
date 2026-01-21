@@ -8,10 +8,13 @@
                 <form string="Produce">
                     <group>
                         <group>
+                            <field name="to_serial_number_generator" widget="radio"/>
                             <field name="serial" invisible="1"/>
                             <field name="company_id" invisible="1"/>
                             <field name="production_id" invisible="1"/>
                             <field name="product_id" readonly="1"/>
+                            <field name="actual_product_qty" invisible="1"/>
+                            <field name="count_qty_producing" invisible="1"/>
                             <field name="is_lot" invisible="1"/>
                             <field name="is_pending_production" invisible="1"/>
                             <label for="qty_producing" string="Quantity"/>
@@ -19,6 +22,9 @@
                                 <field name="qty_producing" attrs="{'readonly': [('serial', '=', True)]}"/>
                                 <field name="product_uom_id" readonly="1" groups="uom.group_uom"/>
                             </div>
+                            <field name="import_file" filename="file_name" attrs="{'invisible': [('to_serial_number_generator', '!=', 'import_file')]}"/>
+                            <field name="file_name" invisible = "1" attrs="{'invisible': [('to_serial_number_generator', '!=', 'import_file')]}"/> 
+                            <button name="import_xls_file" type="object" string="Import" class="oe_highlight" attrs="{'invisible': [('to_serial_number_generator', '!=', 'import_file')]}"/>
                             <field name="product_tracking" invisible="1"/>
                             <label for="finished_lot_id"  invisible="1" attrs="{'invisible': [('product_tracking', '=', 'none')]}"/>
                             <div class="o_row">
@@ -58,13 +64,13 @@
                             </tree>
                         </field>
                     </group>
-                    <footer>
+                    <footer attrs="{'invisible': [('to_serial_number_generator', '!=', 'batch')]}">
                         <button name="create_all_qty" type="object"
-                                attrs="{'invisible':[('is_lot', '!=', False)]}"
-                                string="Create Batch Serial No" class="btn-primary"/>
-                        <button name="continue_production" attrs="{'invisible':[('is_pending_production', '=', False)]}" type="object" string="Continue" class="btn-primary"/>
+                            attrs="{'invisible':['|',('to_serial_number_generator', '!=', 'batch'),('count_qty_producing','>',1)]}"
+                            string="Create Batch Serial No" class="btn-primary"/>
+                        <!-- <button name="continue_production" attrs="{'invisible':[('is_pending_production', '=', False)]}" type="object" string="Continue" class="btn-primary"/> -->
                         <button name="do_produce" type="object" string="Save" class="btn-default btn-secondary" attrs="{'invisible':[('is_pending_production', '=', False)]}"/>
-                        <button name="do_produce" type="object" string="Save" class="btn-primary" attrs="{'invisible':[('is_pending_production', '=', True)]}"/>
+                        <button name="do_produce" type="object" string="Save" class="btn-primary" attrs="{'invisible':['|',('is_pending_production', '=', True),('count_qty_producing','=',1)]}"/>
                         <button string="Discard" class="btn-default btn-secondary" special="cancel"/>
                     </footer>
                 </form>
