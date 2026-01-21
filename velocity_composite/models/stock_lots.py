@@ -25,6 +25,7 @@ class Lots(models.Model):
     vc_thaw_time = fields.Float("Thaw Time", tracking="1")
     vc_current_remaining_life_hrs = fields.Float("Current Ambient Expiry(Hrs)")
     vc_quality_alert_id = fields.Many2one("quality.alert", string="QA Reference")
+    x_cert_of_conformity_ref = fields.Char(string="Certificate of Conformity Ref")
     
     @api.depends('vc_remaining_life')
     def _compute_remaining_life_hrs(self):
@@ -110,3 +111,7 @@ class Lots(models.Model):
                 error_message_lines.append(_("Serial Number: %s", rec['name']))
         if error_message_lines:
             raise ValidationError(_('The serial number must be unique across a company.\nFollowing are duplicates:\n') + '\n'.join(error_message_lines))
+
+    # NEW FIELDS ADDED HERE
+    vc_pnumber = fields.Char("PNumber")
+    vc_inspector_stamp = fields.Char("Inspector Stamp")
