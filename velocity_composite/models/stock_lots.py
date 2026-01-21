@@ -25,11 +25,11 @@ class Lots(models.Model):
     vc_thaw_time = fields.Float("Thaw Time", tracking="1")
     vc_current_remaining_life_hrs = fields.Float("Current Ambient Expiry(Hrs)")
     vc_quality_alert_id = fields.Many2one("quality.alert", string="QA Reference")
-    x_cert_of_conformity_ref = fields.Char(string="Certificate of Conformity Ref")
     
     @api.depends('vc_remaining_life')
     def _compute_remaining_life_hrs(self):
         for record in self:
+            print(111111111111111)
             record.vc_remaining_life_hrs = record.vc_remaining_life / 60
             
     @api.depends('vc_actual_life')
@@ -47,11 +47,24 @@ class Lots(models.Model):
         quants = self.env['stock.quant'].sudo().search([('lot_id','in', lot_data.ids),
                                                         ('lot_id.product_id.vc_product_type_id.product_tracking','=',True)])
         lots = {}
+        count = len(lot_data)
+        # self.env.cr.execute("""
+        #     UPDATE stock_lot
+        #     SET vc_current_remaining_life_hrs = vc_remaining_life_hrs
+        #     WHERE id = ANY (%s)
+        # """, [lot_data.ids])
         for record in lot_data:
+            print(count)
+            count -= 1
             record.vc_current_remaining_life_hrs = record.vc_remaining_life_hrs
+
+            # record.write({'vc_current_remaining_life_hrs': record.vc_remaining_life_hrs})
             lots[record.id] = record
-            
+
+        count = len(quants)
         for quant in quants:
+            print(count)
+            count -= 1
             if not quant.location_id.vc_is_freezer and quant.location_id.usage == 'internal':
                 last_move = self.env['stock.move.line'].sudo().search(['&','&',
                                                              ('lot_id','=', quant.lot_id.id),
@@ -68,6 +81,11 @@ class Lots(models.Model):
                     delta = start_date - end_date 
                     sec = delta.total_seconds()
                     lots[quant.lot_id.id].vc_current_remaining_life_hrs = lots[quant.lot_id.id].vc_remaining_life_hrs - (sec / (60 * 60))
+                
+                
+                     
+                
+                
     
     @api.model
     def create(self, vals):
@@ -92,7 +110,3 @@ class Lots(models.Model):
                 error_message_lines.append(_("Serial Number: %s", rec['name']))
         if error_message_lines:
             raise ValidationError(_('The serial number must be unique across a company.\nFollowing are duplicates:\n') + '\n'.join(error_message_lines))
-
-    # NEW FIELDS ADDED HERE
-    vc_pnumber = fields.Char("PNumber")
-    vc_inspector_stamp = fields.Char("Inspector Stamp")
