@@ -109,6 +109,10 @@
         'reports/views/paperformat_frozen_kit.xml',
         'reports/views/report_frozen_kit_page.xml',
         'reports/views/report_frozen_kit_action.xml',
+        "reports/views/rolled_ply_label.xml",
+        "reports/views/masterkit_label.xml",
+        "reports/views/finished_goods_delivery_label.xml",
+        "reports/views/subkit_label_bag_count.xml",
     ],
     'application': True
 }

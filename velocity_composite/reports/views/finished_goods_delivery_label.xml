@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- REPORT ACTION -->
+    <record id="finished_goods_delivery_label_report" model="ir.actions.report">
+        <field name="name">Finished Goods Delivery Label</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">velocity_composite.fg_deliv_lbl</field>
+        <field name="report_file">velocity_composite.fg_deliv_lbl</field>
+        <field name="paperformat_id" ref="velocity_composite.paperformat_custom_dymo_label_sheet"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Finished Goods Delivery - %s' % (object.name)</field>
+    </record>
+
+    <!-- SINGLE LABEL PAGE -->
+    <template id="fg_deliv_lbl_doc">
+        <div class="page">
+
+            <!-- Blank label -->
+            <t t-if="label.get('type') == 'blank'">
+                <div class="row">
+                    <div class="col">
+                        <span>&#160;</span>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Normal label -->
+            <t t-else="">
+                <!-- Lot / Serial -->
+                <div class="row">
+                    <div class="col">
+                        <span t-esc="label.get('lot_name')"/>
+                    </div>
+                </div>
+
+                <!-- Default Code -->
+                <div class="row">
+                    <div class="col">
+                        <span t-esc="label.get('default_code')"/>
+                    </div>
+                </div>
+
+                <!-- Sales Description -->
+                <div class="row">
+                    <div class="col">
+                        <span t-esc="label.get('description_sale')"/>
+                    </div>
+                </div>
+
+                <!-- Barcode -->
+                <div class="row">
+                    <div class="col">
+                        <span t-esc="label.get('barcode_value')"
+                              t-options="{'widget': 'barcode', 'width': 220, 'height': 45, 'quiet': 0}"/>
+                    </div>
+                </div>
+
+                <!-- Product Name (constrained) -->
+                <div class="row">
+                    <div class="col vc-product-name">
+                        <span t-esc="label.get('product_name')"/>
+                    </div>
+                </div>
+            </t>
+
+        </div>
+    </template>
+
+    <!-- REPORT TEMPLATE -->
+    <template id="fg_deliv_lbl" name="Finished Goods Delivery Label">
+        <t t-call="web.basic_layout">
+
+            <!-- CSS added here -->
+            <style type="text/css">
+                .vc-product-name {
+                    font-size: 8pt !important;
+                    line-height: 1.0 !important;
+                    white-space: nowrap !important;
+                    overflow: hidden !important;
+                    text-overflow: ellipsis !important;
+                    width: 100% !important;
+                }
+                .vc-product-name span { display: block !important; }
+            </style>
+
+            <t t-foreach="labels" t-as="label">
+                <t t-call="velocity_composite.fg_deliv_lbl_doc"/>
+                <p style="page-break-after: always;"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>
