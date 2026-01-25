@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <template id="subkit_bag_count_document">
+    <div class="page vc-label">
+      <div class="vc-shift">
+        <span class="vc-count" t-esc="'%s of %s' % (label.get('x'), label.get('y'))"/>
+      </div>
+    </div>
+  </template>
+
+  <template id="subkit_bag_count" name="Subkit Label - Bag Count">
+    <t t-call="web.basic_layout">
+
+      <style type="text/css">
+        .vc-label { text-align:center !important; padding:0.6mm 0.8mm 0 0.8mm !important; margin:0 !important; }
+        .vc-shift { width:100% !important; margin-left:-1.0mm !important; } /* tune: - = left, + = right */
+        .vc-count { display:block !important; font-weight:800 !important; line-height:1 !important; white-space:nowrap !important; font-size:88pt !important; }
+      </style>
+
+      <t t-foreach="labels[:-1]" t-as="label">
+        <t t-call="velocity_composite.subkit_bag_count_document"/>
+        <p style="page-break-after: always; margin:0; padding:0;"/>
+      </t>
+
+      <t t-if="labels">
+        <t t-set="label" t-value="labels[-1]"/>
+        <t t-call="velocity_composite.subkit_bag_count_document"/>
+      </t>
+
+    </t>
+  </template>
+
+  <record id="subkit_label_bag_count_report" model="ir.actions.report">
+    <field name="name">Subkit Label - Bag Count</field>
+    <field name="model">mrp.production</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">velocity_composite.subkit_bag_count</field>
+    <field name="report_file">velocity_composite.subkit_bag_count</field>
+    <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+    <field name="binding_view_types">form,list</field>
+    <field name="paperformat_id" ref="velocity_composite.paperformat_custom_dymo_label_sheet"/>
+  </record>
+
+</odoo>

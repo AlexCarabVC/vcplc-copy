@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <template id="rolled_ply_label_document">
+    <div class="page vc-label">
+
+      <div class="vc-line vc-one-line">
+        <span t-esc="label.get('cutting_programme') or ''"/>
+      </div>
+
+      <div class="vc-line vc-one-line">
+        <span t-esc="label.get('sales_desc') or ''"/>
+      </div>
+ 
+      <!-- Material ref: MUST NEVER CLIP -->
+      <div class="vc-line vc-mat-ref" t-if="label.get('internal_notes')">
+        <span t-esc="label.get('internal_notes')"/>
+      </div>
+
+      <!-- Header now includes Core X of Y and must be tight to previous line -->
+      <div class="vc-line vc-bold vc-header">
+        <span t-if="label.get('core_total')"
+              t-esc="'ROLLED PLY - Core %s of %s' % (label.get('core_index'), label.get('core_total'))"/>
+        <span t-if="not label.get('core_total')">ROLLED PLY</span>
+      </div>
+
+      <!-- Ply IDs: wrap + smaller font -->
+      <div class="vc-line vc-ply-ids">
+        <span t-esc="label.get('ply_ids_csv') or ''"/>
+      </div>
+
+      <!-- Removed: old bottom "Core X of Y" line -->
+
+    </div>
+  </template>
+
+  <template id="rolled_ply_label_template" name="Rolled Ply Dymo Label">
+    <t t-call="web.basic_layout">
+
+      <style type="text/css">
+        .vc-label {
+          text-align: center !important;
+          font-size: 11pt !important;
+          line-height: 1.00 !important;
+          padding: 0.6mm 0.8mm 0 0.8mm !important;
+          margin: 0 !important;
+        }
+
+        .vc-label, .vc-label * {
+          border: 0 !important;
+          outline: 0 !important;
+          box-shadow: none !important;
+          background: transparent !important;
+        }
+
+        /* Removes baseline/leading quirks that present as "mystery gaps" */
+        .vc-label span { display: block !important; }
+
+        .vc-line { margin: 0 !important; padding: 0 !important; display: block !important; }
+        .vc-bold { font-weight: 700 !important; }
+
+        .vc-one-line {
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+          width: 100% !important;
+        }
+
+        /* Material ref: allow wrap so it NEVER clips off the side */
+        .vc-mat-ref {
+          font-size: 10pt !important;          /* slightly smaller than header */
+          line-height: 1.00 !important;
+          white-space: normal !important;
+          overflow: visible !important;
+          text-overflow: clip !important;
+          word-break: break-word !important;
+        }
+
+        /* Header must sit tight to the material ref */
+        .vc-header {
+          margin-top: 0 !important;
+          padding-top: 0 !important;
+          line-height: 1.00 !important;
+        }
+
+        /* Ply IDs MUST fit: wrap + smaller font */
+        .vc-ply-ids {
+          font-size: 9pt !important;
+          line-height: 1.00 !important;
+          white-space: normal !important;
+          overflow: visible !important;
+          text-overflow: clip !important;
+          word-break: break-word !important;
+        }
+      </style>
+
+      <t t-foreach="labels" t-as="label">
+        <t t-call="velocity_composite.rolled_ply_label_document"/>
+        <p style="page-break-after: always; margin:0 !important; padding:0 !important;"/>
+      </t>
+
+    </t>
+  </template>
+
+  <record id="action_report_rolled_ply_label" model="ir.actions.report">
+    <field name="name">Subkit Label - Rolled Plies</field>
+    <field name="model">mrp.production</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">velocity_composite.rolled_ply_label_template</field>
+    <field name="print_report_name">(object.name or 'MO') + ' - Rolled Ply'</field>
+    <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+    <field name="binding_view_types">form,list</field>
+    <field name="paperformat_id" ref="velocity_composite.paperformat_custom_dymo_label_sheet"/>
+  </record>
+
+</odoo>
