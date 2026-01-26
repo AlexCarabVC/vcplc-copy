@@ -89,17 +89,9 @@ class ReportRolledPlyLabel(models.AbstractModel):
                         "core_total": core_total,
                     })
 
-            # safety: if no R-cores exist, still print a single label
+            # If no R-cores exist, do not print any label for this product
             if not groups:
-                labels.append({
-                    "doc": doc,
-                    "cutting_programme": cutting_programme,
-                    "sales_desc": sales_desc,
-                    "internal_notes": internal_notes,
-                    "ply_ids_csv": "",
-                    "core_index": 0,
-                    "core_total": 0,
-                })
+                continue
 
         return {
             "doc_ids": docids,
