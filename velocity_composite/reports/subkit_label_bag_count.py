@@ -1,4 +1,5 @@
-# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*- 
+import re
 from odoo import api, models
 
 
@@ -16,7 +17,23 @@ class ReportSubkitLabelBagCount(models.AbstractModel):
         labels = []
 
         for mo in productions:
-            total = self._get_label_outputs(mo.product_id)
+            product = mo.product_id
+            plies = getattr(product, "vc_ply_ids", self.env["velocity_composite.ply"])
+        
+            has_r = False
+            for ply in plies:
+                flag = (getattr(ply, "vc_rolled_flag", "") or "").strip()
+                if not flag.startswith("R"):
+                    continue
+                if re.match(r"^R(\d+)$", flag):
+                    has_r = True
+                    break
+        
+            # If no qualifying R plies exist, do not print any labels for this product
+            if not has_r:
+                continue
+        
+            total = self._get_label_outputs(product)
             for idx in range(1, total + 1):
                 labels.append({
                     "x": idx,
