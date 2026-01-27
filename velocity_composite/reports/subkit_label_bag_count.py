@@ -32,8 +32,13 @@ class ReportSubkitLabelBagCount(models.AbstractModel):
             # If no qualifying R plies exist, do not print any labels for this product
             if not has_r:
                 continue
-        
+
             total = self._get_label_outputs(product)
+
+            # Only suppress the "1 of 1" scenario (do NOT change other behavior)
+            if total <= 1:
+                continue
+            
             for idx in range(1, total + 1):
                 labels.append({
                     "x": idx,
