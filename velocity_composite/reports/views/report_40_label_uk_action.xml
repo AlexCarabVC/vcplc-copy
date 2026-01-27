@@ -1,12 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-  <report 
+
+  <record id="paperformat_40_label_uk" model="report.paperformat">
+    <field name="name">LL40 (45.7x25.4) - 40 per A4</field>
+    <field name="default" eval="False"/>
+    <field name="format">A4</field>
+    <field name="orientation">Portrait</field>
+
+    <!-- Hard zero margins: we control offsets inside the template in mm -->
+    <field name="margin_top">0</field>
+    <field name="margin_bottom">0</field>
+    <field name="margin_left">0</field>
+    <field name="margin_right">0</field>
+
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+
+    <!-- Critical for label accuracy in wkhtmltopdf -->
+    <field name="disable_shrinking" eval="True"/>
+
+    <!-- DPI can stay default; mm positioning + no shrinking is what matters -->
+    <field name="dpi">96</field>
+  </record>
+
+  <report
     id="action_report_40_label_uk"
     model="stock.lot"
-    string="Print 40 Labels (UK Format)"
+    string="40 Labels (UK Format)"
     report_type="qweb-pdf"
     name="velocity_composite.report_40_label_uk"
     file="velocity_composite.report_40_label_uk"
-    paperformat="__custom__.velocity_composite.paperformat_40_label_uk"
-    print_report_name="'Labels - %s' % (object.name)"
+    paperformat="velocity_composite.paperformat_40_label_uk"
+    print_report_name="'Labels - %s' % (object.name or '')"
   />
+
 </odoo>
