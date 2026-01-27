@@ -1,45 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-  <template id="report_40_label_uk" name="40 Label UK">
-    <main>
+
+  <template id="report_40_label_uk" name="40 Label UK (LL40)">
+    <t t-call="web.html_container">
       <t t-foreach="docs" t-as="lot" t-foreach-index="lot_index">
-        <t t-set="move_lines" t-value="lot.product_id.mapped('stock_move_ids.move_line_ids').filtered(lambda x:x.lot_id == lot and x.vc_required_process_time).sorted(key=lambda x:x.date, reverse=True)"/>
-        <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x:x.location_id.vc_is_freezer)"/>
+
+        <t t-set="move_lines"
+           t-value="lot.product_id.mapped('stock_move_ids.move_line_ids')
+             .filtered(lambda x: x.lot_id == lot and x.vc_required_process_time)
+             .sorted(key=lambda x: x.date, reverse=True)"/>
+        <t t-set="freezer_out_move_lines" t-value="move_lines.filtered(lambda x: x.location_id.vc_is_freezer)"/>
         <t t-set="last_freezer_out_move_line" t-value="freezer_out_move_lines and freezer_out_move_lines[0]"/>
 
-        <div class="page" style="margin: 0; padding: 0;">
-          <table style="border-collapse: collapse; margin: 0;" cellspacing="0" cellpadding="0">
-            <t t-foreach="range(0, 10)" t-as="row">
-              <tr>
-                <t t-foreach="range(0, 4)" t-as="col">
-                  <td style="
-                      width: 45.7mm;
-                      height: 25.4mm;
-                      padding: 1mm;
-                      box-sizing: border-box;
-                      vertical-align: top;
-                      font-size: 5pt;
-                      line-height: 1.1;
-                    ">
-                    <strong>Product:</strong><br/>
-                    <t t-esc="lot.product_id.default_code"/><br/>
-                    <strong>Lot/Serial:</strong><br/>
-                    <t t-esc="lot.name"/><br/>
-                    <strong>Frozen Exp:</strong><br/>
-                    <t t-esc="lot.expiration_date.strftime('%d/%m/%Y')"/><br/>
-                    <strong>Ambient Exp:</strong><br/>
-                    <t t-if="last_freezer_out_move_line and lot.vc_remaining_life_hrs"
-                       t-esc="(last_freezer_out_move_line.date + datetime.timedelta(hours=lot.vc_remaining_life_hrs)).strftime('%d/%m/%Y')"/>
-                    <t t-else="">N/A</t>
-                  </td>
-                </t>
-              </tr>
+        <!-- LL40 constants (mm) -->
+        <t t-set="label_w" t-value="45.7"/>
+        <t t-set="label_h" t-value="25.4"/>
+
+        <!-- Offsets / pitch (mm) -->
+        <t t-set="margin_left" t-value="9.7"/>
+        <t t-set="margin_top"  t-value="21.37"/>
+        
+        <!-- FIXED pitch values -->
+        <t t-set="pitch_x" t-value="50.8"/>
+        <t t-set="pitch_y" t-value="26.4"/>
+
+        <style>
+          @page {
+            size: A4;
+            margin: 0;
+          }
+
+          /* Hard reset: Odoo wrappers can introduce padding/margins and trigger shrink */
+          html, body,
+          .o_report_layout, .o_report_layout_standard,
+          .article, .page {
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+
+          /* Ensure no hidden width constraints */
+          .o_report_layout_standard .page,
+          .o_report_layout .page {
+            width: 210mm !important;
+          }
+
+          .ll40_page {
+            position: relative;
+            width: 210mm;
+            height: 297mm;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden;
+          }
+
+          .ll40_label {
+            position: absolute;
+            width: 45.7mm;
+            height: 25.4mm;
+            padding: 1mm;
+            box-sizing: border-box;
+            overflow: hidden;
+            font-size: 5pt;
+            line-height: 1.1;
+            white-space: normal;
+          }
+        </style>
+
+        <div class="page ll40_page">
+          <t t-foreach="range(0, 10)" t-as="row">
+            <t t-foreach="range(0, 4)" t-as="col">
+              <div class="ll40_label"
+                   t-att-style="'left: %0.2fmm; top: %0.2fmm;' % (margin_left + (col * pitch_x), margin_top + (row * pitch_y))">
+
+                <strong>Product:</strong><br/>
+                <t t-esc="lot.product_id.default_code or ''"/><br/>
+
+                <strong>Lot/Serial:</strong><br/>
+                <t t-esc="lot.name or ''"/><br/>
+
+                <strong>Frozen Exp:</strong><br/>
+                <t t-if="lot.expiration_date" t-esc="lot.expiration_date.strftime('%d/%m/%Y')"/>
+                <t t-else="">N/A</t>
+                <br/>
+
+                <strong>Ambient Exp:</strong><br/>
+                <t t-if="last_freezer_out_move_line and lot.vc_remaining_life_hrs"
+                   t-esc="(last_freezer_out_move_line.date + datetime.timedelta(hours=lot.vc_remaining_life_hrs)).strftime('%d/%m/%Y')"/>
+                <t t-else="">N/A</t>
+
+              </div>
             </t>
-          </table>
+          </t>
         </div>
+
         <t t-if="lot_index + 1 &lt; len(docs)">
           <div style="page-break-after: always;"></div>
         </t>
+
       </t>
-    </main>
+    </t>
   </template>
+
 </odoo>
