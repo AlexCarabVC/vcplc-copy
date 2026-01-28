@@ -2,7 +2,11 @@ from datetime import timedelta
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
-class LotTracker(models.Model):
+
+
+
+# {AC NEW - added new MKT component column ambient life delta - 28-01-2026
+'''class LotTracker(models.Model):
     _name = 'velocity_composite.lot_tracker'
     _description = 'Lot Tracker'
     
@@ -11,8 +15,84 @@ class LotTracker(models.Model):
     remaining_life = fields.Float("Remaning Life(Hrs)")
     actual_life = fields.Float("Actual Life(Hrs)")
     production_id = fields.Many2one("mrp.production","Production Order")
+    expiration_date = fields.Datetime("Expiration Date")'''
+
+class LotTracker(models.Model):
+    _name = 'velocity_composite.lot_tracker'
+    _description = 'Lot Tracker'
+
+    lot_id = fields.Many2one("stock.lot", "Lot", ondelete="restrict")
+    component_lot_id = fields.Many2one("stock.lot","Component", ondelete="restrict")
+    remaining_life = fields.Float("Remaning Life(Hrs)")
+    actual_life = fields.Float("Actual Life(Hrs)")
+    production_id = fields.Many2one("mrp.production","Production Order")
     expiration_date = fields.Datetime("Expiration Date")
-    
+
+    # NEW: helper flag -> True when this line points at a subkit lot (i.e. the component has its own components)
+    vc_is_subkit_line = fields.Boolean(
+        string="Is Subkit Line",
+        compute="_compute_vc_is_subkit_line",
+        store=False,
+    )
+
+    # NEW: the delta column you want
+    vc_remaining_life_delta = fields.Float(
+        string="Remaining Life (Hrs) Delta",
+        compute="_compute_vc_remaining_life_delta",
+        store=False,
+    )
+
+    @api.depends("component_lot_id", "component_lot_id.vc_components")
+    def _compute_vc_is_subkit_line(self):
+        for rec in self:
+            rec.vc_is_subkit_line = bool(rec.component_lot_id and rec.component_lot_id.vc_components)
+
+    @api.depends(
+        "remaining_life",
+        "component_lot_id",
+        "component_lot_id.vc_components",
+        "component_lot_id.vc_components.remaining_life",
+        "component_lot_id.vc_components.component_lot_id",
+        "component_lot_id.vc_components.component_lot_id.product_id.default_code",
+    )
+    def _compute_vc_remaining_life_delta(self):
+        LIFLESS_CODE = "TWH10BS3"
+
+        for rec in self:
+            # default
+            rec.vc_remaining_life_delta = 0.0
+
+            subkit_lot = rec.component_lot_id
+            if not subkit_lot or not subkit_lot.vc_components:
+                # not a "master -> subkit" line, so hide/zero
+                continue
+
+            # subkit remaining life is the value on THIS line
+            subkit_remaining = float(rec.remaining_life or 0.0)
+
+            # find min material remaining life under the subkit (exclude lifeless)
+            candidates = []
+            for ml in subkit_lot.vc_components:
+                mat_lot = ml.component_lot_id
+                if not mat_lot:
+                    continue
+                mat_code = (mat_lot.product_id.default_code or "").strip().upper()
+                if mat_code == LIFLESS_CODE:
+                    continue
+                if ml.remaining_life is None:
+                    continue
+                candidates.append(float(ml.remaining_life))
+
+            if not candidates:
+                # no valid materials => keep 0
+                continue
+
+            min_material = min(candidates)
+            rec.vc_remaining_life_delta = float(min_material) - subkit_remaining
+# AC NEW - added new MKT component column ambient life delta - 28-01-2026}
+
+
+
 class Lots(models.Model):
     _inherit = 'stock.lot'
     
