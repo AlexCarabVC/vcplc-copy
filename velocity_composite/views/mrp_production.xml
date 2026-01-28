@@ -45,6 +45,8 @@
         </field>
     </record>
 
+    <!--{AC Search bar fix in Velocioty Module - update dependant on mrp_nest_views.xml-->
+    <!--
     <record model="ir.actions.act_window" id="action_mrp_production_nest">
       <field name="name">Manufacturing Orders</field>
       <field name="res_model">mrp.production</field>
@@ -52,6 +54,16 @@
       <field name="domain">[('vc_nest_id','=',active_id)]</field>
       <field name="context">{'default_vc_nest_id': active_id}</field>
     </record>
-
+    -->
+    <record model="ir.actions.act_window" id="action_mrp_production_nest">
+        <field name="name">Manufacturing Orders</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">tree,form</field>
+        <!-- keep defaulting nest when creating MOs from this view -->
+        <field name="context">{'default_vc_nest_id': active_id}</field>
+        <!-- safer: domain uses the context key, not raw active_id -->
+        <field name="domain">[('vc_nest_id', '=', context.get('default_vc_nest_id'))]</field>
+    </record>
+    <!--AC Search bar fix in Velocioty Module - update dependant on mrp_nest_views.xml}-->
 
 </odoo>
