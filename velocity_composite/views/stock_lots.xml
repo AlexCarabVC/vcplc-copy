@@ -18,6 +18,8 @@
             </xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="components" string="Components" attrs="{'invisible':[('vc_components','=',False)]}">
+                    <!--{AC NEW 28-01-2026 - NEW MKT Component column for ambient life-->
+                    <!--
                     <field name="vc_components">
                         <tree create="0" edit="0" delete="0">
                             <field name="lot_id" invisible="1"/>
@@ -27,6 +29,26 @@
                             <field name="expiration_date" />
                         </tree>
                     </field>
+                    -->
+                    <field name="vc_components">
+                        <tree create="0" edit="0" delete="0">
+                            <field name="lot_id" invisible="1"/>
+                            <field name="component_lot_id"/>
+                    
+                            <!-- ADD THIS LINE (required for attrs to work) -->
+                            <field name="vc_is_subkit_line" invisible="1"/>
+                    
+                            <!-- Your delta column -->
+                            <field name="vc_remaining_life_delta"
+                                   string="Remaining Life (Hrs) Delta"
+                                   attrs="{'invisible':[('vc_is_subkit_line','=',False)]}"/>
+                    
+                            <field name="remaining_life"/>
+                            <field name="actual_life"/>
+                            <field name="expiration_date"/>
+                        </tree>
+                    </field>
+                    <!--AC NEW 28-01-2026 - NEW MKT Component column for ambient life}-->
                 </page>
             
             </xpath>

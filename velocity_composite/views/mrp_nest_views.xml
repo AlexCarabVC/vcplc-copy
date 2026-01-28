@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_velocity_mrp_nest_search" model="ir.ui.view">
+        <field name="name">velocity.mrp.nest.search</field>
+        <field name="model">velocity_composite.mrp_nest</field>
+        <field name="arch" type="xml">
+            <search string="Manufacturing Nest">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="state"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state','=','confirmed')]"/>
+                <filter string="Closed" name="closed" domain="[('state','=','closed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="velocity_composite.action_mrp_nest" model="ir.actions.act_window">
+        <field name="search_view_id" ref="view_velocity_mrp_nest_search"/>
+    </record>
+</odoo>

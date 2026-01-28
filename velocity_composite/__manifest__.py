@@ -70,6 +70,7 @@
         'views/res_users.xml',
         'views/res_company.xml',
         'views/operation_master.xml',
+        'views/mrp_nest_views.xml',
         
         'wizards/views/mrp_order_selection_view.xml',
         'wizards/views/nest_closure.xml',
