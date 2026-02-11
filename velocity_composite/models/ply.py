@@ -19,32 +19,20 @@ class Ply(models.Model):
     vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area',digits=(15, 5))
     vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
     vc_ply_qty = fields.Integer('Ply Qty')
-    vc_rolled_flag = fields.Selection([('F', 'F'),
-                                       ('F1', 'F1'),
-                                       ('F2', 'F2'),
-                                       ('F3', 'F3'),
-                                       ('F4', 'F4'),
-                                       ('F5', 'F5'),
-                                       ('F6', 'F6'),
-                                       ('R', 'R'),
-                                       ('R1', 'R1'),
-                                       ('R2', 'R2'),
-                                       ('R3', 'R3'),
-                                       ('R4', 'R4'),
-                                       ('R5', 'R5'),
-                                       ('R6', 'R6'),
-                                       ('R7', 'R7'),
-                                       ('R8', 'R8'),
-                                       ('R9', 'R9'),
-                                       ('R10', 'R10'),
-                                       ('R11', 'R11'),
-                                       ('R12', 'R12'),
-                                       ('R13', 'R13'),
-                                       ('R14', 'R14'),
-                                       ('R15', 'R15'),
-                                       ('R16', 'R16'),
-                                       ('R17', 'R17'),
-                                       ('TP1', 'TP1')], string="Rolled/Flat")
+    def _get_vc_rolled_flag_selection(self):
+        selection = [('F', 'F'), ('R', 'R')]
+    
+        selection += [(f'F{i}', f'F{i}') for i in range(1, 17)]
+        selection += [(f'R{i}', f'R{i}') for i in range(1, 18)]
+    
+        selection += [('TP1', 'TP1'), ('TP2', 'TP2')]
+    
+        selection += [(f'F1-F{i}', f'F1-F{i}') for i in range(1, 11)]
+        return selection
+    
+    vc_rolled_flag = fields.Selection(
+        selection=_get_vc_rolled_flag_selection,
+        string="Rolled/Flat")
 
     @api.onchange('name')
     def onchange_product(self):
