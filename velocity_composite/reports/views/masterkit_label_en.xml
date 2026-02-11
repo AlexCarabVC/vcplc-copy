@@ -2,38 +2,23 @@
 <odoo>
   <data>
 
-    <record id="paperformat_masterkit_dymo_4x6" model="report.paperformat">
-      <field name="name">DYMO 4x6 (Masterkit)</field>
-      <field name="default" eval="False"/>
-      <field name="format">custom</field>
-
-      <field name="page_width" eval="152.4"/>
-      <field name="page_height" eval="101.6"/>
-
-      <!-- Keep what works in your environment -->
-      <field name="orientation">Portrait</field>
-
-      <field name="margin_top">0</field>
-      <field name="margin_bottom">0</field>
-      <field name="margin_left">0</field>
-      <field name="margin_right">0</field>
-
-      <field name="disable_shrinking" eval="True"/>
-      <field name="dpi">110</field>
-    </record>
-
-    <record id="action_report_masterkit_label" model="ir.actions.report">
-      <field name="name">Masterkit Label - Delivery (Box)</field>
+    <!-- EN report action (Print dropdown entry) -->
+    <record id="action_report_masterkit_label_en" model="ir.actions.report">
+      <field name="name">Masterkit Label - Delivery (Box) (EN)</field>
       <field name="model">mrp.production</field>
       <field name="report_type">qweb-pdf</field>
-      <field name="report_name">velocity_composite.masterkit_label</field>
-      <field name="report_file">velocity_composite.masterkit_label</field>
+
+      <!-- IMPORTANT: EN report_name is NEW -->
+      <field name="report_name">velocity_composite.masterkit_label_en</field>
+      <field name="report_file">velocity_composite.masterkit_label_en</field>
+
       <field name="paperformat_id" ref="velocity_composite.paperformat_masterkit_dymo_4x6"/>
       <field name="binding_model_id" ref="mrp.model_mrp_production"/>
       <field name="binding_type">report</field>
     </record>
 
-    <template id="masterkit_label" name="Masterkit Dymo Label">
+    <!-- EN template (English headers) -->
+    <template id="masterkit_label_en" name="Masterkit Dymo Label (EN)">
       <t t-call="web.html_container">
 
         <meta charset="UTF-8"/>
@@ -95,7 +80,6 @@
           .vc_grid {
             width: 100% !important;
             margin: 0.8mm 0 0 0 !important;
-            /* Use more of the available label height */
             line-height: 1.28;
           }
 
@@ -140,19 +124,16 @@
             vertical-align: middle !important;
             height: 16mm !important;
 
-            /* header text styling */
             font-weight: 700;
             font-size: 11pt;
             line-height: 1.1;
 
-            /* headers WRAP and do not ellipsize */
             white-space: normal !important;
             overflow: visible !important;
             text-overflow: clip !important;
             overflow-wrap: anywhere !important;
             word-break: normal !important;
 
-            /* remove vertical padding so centering is true */
             padding-top: 0 !important;
             padding-bottom: 0 !important;
           }
@@ -162,7 +143,7 @@
           .vc_row_header .col-refmat {
             text-align: center !important;
           }
-          
+
           /* DATA rows: Sub-Kit + Material must stay single-line */
           .vc_grid .vc_row:not(.vc_row_header) .col-subkit,
           .vc_grid .vc_row:not(.vc_row_header) .col-refmat {
@@ -170,25 +151,24 @@
             overflow: hidden !important;
             text-overflow: ellipsis !important;
           }
-          
+
           /* DATA rows: table layout so all columns share a single row box and align vertically */
           .vc_grid .vc_row:not(.vc_row_header) {
             display: table !important;
             width: 100% !important;
             table-layout: fixed !important;
           }
-          
+
           /* DATA row cells: true vertical centering (wkhtml-safe) */
           .vc_grid .vc_row:not(.vc_row_header) .vc_cell {
             float: none !important;
             display: table-cell !important;
             vertical-align: middle !important;
-          
-            /* restore the missing line spacing (table-safe) */
+
             padding-top: 0.8mm !important;
             padding-bottom: 0.8mm !important;
           }
-          
+
           /* Clear div is not needed in table rows; hide it to avoid wkhtml table artifacts */
           .vc_grid .vc_row .vc_clear {
             display: none !important;
@@ -218,21 +198,22 @@
               <div class="vc_row vc_row_header">
                 <div class="vc_cell col-subkit">Sub-Kit</div>
                 <div class="vc_cell col-refmat">Material</div>
-                <div class="vc_cell col-total">N&#186; Piezas</div>
-                <div class="vc_cell col-flat">N&#186; Bolsas (Plano)</div>
-                <div class="vc_cell col-roll">N&#186; Bolsas (Rollo)</div>
+                <div class="vc_cell col-total">Plies</div>
+                <div class="vc_cell col-flat">Flats</div>
+                <div class="vc_cell col-roll">Rolls</div>
                 <div class="vc_clear"></div>
               </div>
 
               <t t-foreach="lines" t-as="l">
                 <div class="vc_row">
-                <div class="vc_cell col-subkit"
-                     t-att-style="'font-size:%spt;' % (l.get('subkit_pt') or 7.0)"
-                     t-esc="l.get('subkit')"/>
-                
-                <div class="vc_cell col-refmat"
-                     t-att-style="'font-size:%spt;' % (l.get('material_pt') or 7.0)"
-                     t-esc="l.get('material')"/>
+
+                  <div class="vc_cell col-subkit"
+                       t-att-style="'font-size:%spt;' % (l.get('subkit_pt') or 7.0)"
+                       t-esc="l.get('subkit')"/>
+
+                  <div class="vc_cell col-refmat"
+                       t-att-style="'font-size:%spt;' % (l.get('material_pt') or 7.0)"
+                       t-esc="l.get('material')"/>
 
                   <div class="vc_cell col-total"  t-esc="l.get('num_piezas')"/>
                   <div class="vc_cell col-flat"   t-esc="l.get('bolsas_plano')"/>

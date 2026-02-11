@@ -2,13 +2,15 @@
 from odoo import api, models
 
 
-class ReportMasterkitLabel(models.AbstractModel):
-    _name = "report.velocity_composite.masterkit_label"
-    _description = "Masterkit Label Report"
+class MasterkitLabelLogic:
+    """
+    Plain Python mixin (NOT an Odoo model).
+    Safe: no _name, no registry registration, just shared methods.
+    """
 
-    # ------------------------------------------------------------------
+    # ------------------------------------------------------------
     # Helpers: layout sizing
-    # ------------------------------------------------------------------
+    # ------------------------------------------------------------
     def _hdr_size_for_code(self, mk_code):
         l = len(mk_code or "")
         if l <= 16:
@@ -28,15 +30,10 @@ class ReportMasterkitLabel(models.AbstractModel):
             return "6.4pt"
         return "5.9pt"
 
-    # ------------------------------------------------------------------
-    # Helpers: font fitting (deterministic, wkhtml-safe)
-    # ------------------------------------------------------------------
+    # ------------------------------------------------------------
+    # Helpers: font fitting
+    # ------------------------------------------------------------
     def _fit_pt(self, text, base_pt, min_pt, hard_limit_chars):
-        """
-        Deterministic shrink-to-fit for single-line cells.
-        - Up to hard_limit_chars: base_pt
-        - After that: shrink linearly down to min_pt
-        """
         s = (text or "").strip()
         n = len(s)
         if n <= hard_limit_chars:
@@ -47,18 +44,10 @@ class ReportMasterkitLabel(models.AbstractModel):
         pt = base_pt - (base_pt - min_pt) * min(1.0, overflow / span)
         return max(min_pt, round(pt, 2))
 
-    # ------------------------------------------------------------------
-    # Helpers: ply access (RELATIONAL, per component product template)
-    # ------------------------------------------------------------------
+    # ------------------------------------------------------------
+    # Helpers: ply access
+    # ------------------------------------------------------------
     def _get_component_ply_lines(self, component_product):
-        """
-        Confirmed by your export panel:
-          product.template.vc_ply_ids/name
-          product.template.vc_ply_ids/vc_rolled_flag
-
-        So the ply list lives on the COMPONENT'S product template:
-          component_product.product_tmpl_id.vc_ply_ids
-        """
         Ply = self.env["velocity_composite.ply"]
 
         if not component_product or not component_product.product_tmpl_id:
@@ -66,20 +55,13 @@ class ReportMasterkitLabel(models.AbstractModel):
 
         return component_product.product_tmpl_id.vc_ply_ids or Ply.browse([])
 
-    # ------------------------------------------------------------------
-    # Helpers: Rolled/Flat parsing (use vc_rolled_flag as source of truth)
-    # ------------------------------------------------------------------
+    # ------------------------------------------------------------
+    # Helpers: Rolled / Flat parsing
+    # ------------------------------------------------------------
     def _rf_code(self, ply_rec):
         return (getattr(ply_rec, "vc_rolled_flag", "") or "").strip()
 
     def _compute_roll_flat_metrics(self, ply_lines):
-        """
-        Returns:
-          num_piezas = total ply records
-          max_flat   = max F#
-          max_roll   = max R#
-        TP ignored.
-        """
         max_roll = 0
         max_flat = 0
 
@@ -91,26 +73,20 @@ class ReportMasterkitLabel(models.AbstractModel):
             if code.startswith("R"):
                 n = code[1:]
                 if n.isdigit():
-                    v = int(n)
-                    if v > max_roll:
-                        max_roll = v
+                    max_roll = max(max_roll, int(n))
                 continue
 
             if code.startswith("F"):
                 n = code[1:]
                 if n.isdigit():
-                    v = int(n)
-                    if v > max_flat:
-                        max_flat = v
+                    max_flat = max(max_flat, int(n))
                 continue
-
-            # TP ignored
 
         return len(ply_lines), max_flat, max_roll
 
-    # ------------------------------------------------------------------
+    # ------------------------------------------------------------
     # Main
-    # ------------------------------------------------------------------
+    # ------------------------------------------------------------
     @api.model
     def _get_report_values(self, docids, data=None):
         docs = self.env["mrp.production"].browse(docids).exists()
@@ -121,34 +97,23 @@ class ReportMasterkitLabel(models.AbstractModel):
             hdr_size = self._hdr_size_for_code(mk_code)
 
             moves = doc.move_raw_ids
-            row_count = len(moves)
-            tbl_size = self._tbl_size_for_rows(row_count)
+            tbl_size = self._tbl_size_for_rows(len(moves))
 
             lines = []
             for mv in moves:
                 prod = mv.product_id
                 tmpl = prod.product_tmpl_id if prod else False
 
-                subkit = (prod.vc_cutting_programme or "") if prod else ""
+                subkit = prod.vc_cutting_programme or ""
+                material = tmpl.description.strip() if tmpl and tmpl.description else ""
 
-                # MATERIAL = Internal Notes (product template description)
-                material = ""
-                if tmpl and tmpl.description:
-                    material = tmpl.description.strip()
-
-                # PLY METRICS PER COMPONENT (this matches your UI path)
                 ply_lines = self._get_component_ply_lines(prod)
                 num_piezas, bolsas_plano, bolsas_rollo = self._compute_roll_flat_metrics(ply_lines)
 
-                # Font fit values for SINGLE-LINE cells in the label
-                # Use the table font size as the base so Sub-Kit/Material can grow when there's room.
                 try:
-                    tbl_base_pt = float((tbl_size or "7.0pt").replace("pt", ""))
+                    tbl_base_pt = float(tbl_size.replace("pt", ""))
                 except Exception:
                     tbl_base_pt = 7.0
-                
-                subkit_pt = self._fit_pt(subkit, base_pt=tbl_base_pt, min_pt=4.8, hard_limit_chars=16)
-                material_pt = self._fit_pt(material, base_pt=tbl_base_pt, min_pt=5.6, hard_limit_chars=20)
 
                 lines.append({
                     "subkit": subkit,
@@ -156,8 +121,8 @@ class ReportMasterkitLabel(models.AbstractModel):
                     "num_piezas": num_piezas,
                     "bolsas_plano": bolsas_plano,
                     "bolsas_rollo": bolsas_rollo,
-                    "subkit_pt": subkit_pt,
-                    "material_pt": material_pt,
+                    "subkit_pt": self._fit_pt(subkit, tbl_base_pt, 4.8, 16),
+                    "material_pt": self._fit_pt(material, tbl_base_pt, 5.6, 20),
                 })
 
             doc_data[doc.id] = {
@@ -173,3 +138,19 @@ class ReportMasterkitLabel(models.AbstractModel):
             "docs": docs,
             "doc_data": doc_data,
         }
+
+
+# ============================================================
+# SP REPORT (required: unique _name matching report_name)
+# ============================================================
+class ReportMasterkitLabelSP(models.AbstractModel, MasterkitLabelLogic):
+    _name = "report.velocity_composite.masterkit_label_sp"
+    _description = "Masterkit Label Report (SP)"
+
+
+# ============================================================
+# EN REPORT (required: unique _name matching report_name)
+# ============================================================
+class ReportMasterkitLabelEN(models.AbstractModel, MasterkitLabelLogic):
+    _name = "report.velocity_composite.masterkit_label_en"
+    _description = "Masterkit Label Report (EN)"
