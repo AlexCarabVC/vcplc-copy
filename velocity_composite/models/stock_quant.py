@@ -103,7 +103,6 @@ class StockQuant(models.Model):
         stock_quants = self.env[model].sudo().search([
             ("location_id.usage", "=", "internal"),
             ("company_id", "=", company.id),
-            ("active", "=", True)
         ])
 
         # Export data
