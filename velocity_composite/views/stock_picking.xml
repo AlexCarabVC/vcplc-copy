@@ -72,6 +72,14 @@
                         attrs="{'invisible': [('picking_type_code', '!=', 'outgoing')]}"/>
             </xpath>
             
+            <!-- Add RLC Delivery Docs Report Button in Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_generate_rlc_delivery_pdf"
+                        string="Generate RLC Delivery PDF"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': [('picking_type_code', '!=', 'outgoing')]}"/>
+            </xpath>
         </field>
     </record>
 </odoo>
