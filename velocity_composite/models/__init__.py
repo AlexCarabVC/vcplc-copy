@@ -17,6 +17,7 @@ from . import mrp_production
 from . import stock_picking
 from . import stock_picking_saf_delivery_doc
 from . import stock_picking_bcl_delivery_doc
+from . import stock_picking_rlc_delivery_doc
 from . import stock_picking_delivery_doc
 from . import stock_picking_hal_qad_doc
 from . import purchase_orders
