@@ -89,8 +89,8 @@ class StockQuant(models.Model):
         :param company_ref: Reference string to identify the company ('UK' or 'US').
         """
         company_dict = {
-            "UK": self.sudo().env.ref("__export__.res_company_2_0ef5fe62"),
-            "US": self.sudo().env.ref("__export__.res_company_3_1f149d8f")
+            "UK": self.sudo().env.ref("__export__.res_company_3_1f149d8f"),
+            "US": self.sudo().env.ref("__export__.res_company_2_0ef5fe62"),
         }
         company = company_dict.get(company_ref)
 
