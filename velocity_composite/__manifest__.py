@@ -42,6 +42,7 @@
         'data/ir_sequence.xml',
         'data/base_automation.xml',
         'data/server_actions.xml',
+        'data/ir_crons.xml',
         
         'security/security_groups.xml',
         'security/ir.model.access.csv',
@@ -106,6 +107,7 @@
         'views/menu_items.xml',
         'views/res_partner_views.xml',
         'views/res_bank_views.xml',
+        'views/monthly_inventory_report_mail_templates.xml',
         'reports/views/mkt_serial_label.xml',
         'reports/views/paperformat_frozen_kit.xml',
         'reports/views/report_frozen_kit_page.xml',

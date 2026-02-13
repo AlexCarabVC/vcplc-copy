@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_inventory_month_end_report" model="mail.template">
+            <field name="name">Inventory: Month End Report</field>
+            <field name="model_id" ref="stock.model_stock_quant"/>
+            <field name="subject">{{ ctx.get('company_name') }} Inventory Month End Report - {{ ctx.get('date_today') }}</field>
+            <field name="email_to">accounts@velocity-composites.com,quality@velocity-composites.com</field>
+            <field name="description">Monthly UK Inventory report email with CSV attachment.</field>
+            <field name="body_html" type="html">
+<div>
+    Dear Team,<br/><br/>
+
+    This is an automatic message to inform you that the <strong>Inventory Month End Report</strong> has been generated for the company <b><t t-out="ctx.get('company_name')"/></b> and is attached to this email.
+    <br/><br/>
+
+    Thank you.<br/>
+    Kind regards,<br/><br/>
+    <t t-out="user.name"/>
+</div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+            <field name="lang">{{ user.lang }}</field>
+        </record>
+    </data>
+</odoo>
