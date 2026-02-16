@@ -51,83 +51,143 @@ class StockBatchPicking(models.Model):
             picking.shipment_number_barcode = self._get_formatted_shipment_number(picking)
 
     def action_create_asn_manifest(self):
-        """ Generates ASN Manifest CSV for selected delivery orders """
+        """Generates HAL ASN Manifest CSV for selected delivery orders."""
         # Ensure only Delivery Order type operations
         if any(picking.picking_type_id.code != 'outgoing' for picking in self):
             raise UserError(_("ASN Manifest can only be created for Delivery Orders."))
-
+    
         # Ensure all selected records belong to the same customer
         customers = self.mapped('partner_id')
         if len(customers) > 1:
             raise UserError(_("Select records for the same customer."))
-
-        customer = customers[0]  # Single customer
+    
+        # Ensure Departure Time exists (needed for GRNDATE)
+        missing_departure = self.filtered(lambda p: not p.vc_departure_time)
+        if missing_departure:
+            raise UserError(_(
+                "Departure Time is required to generate the ASN Manifest (GRN Date). "
+                "Missing on: %s"
+            ) % ", ".join(missing_departure.mapped("name")))
+    
+        customer = customers[0]
         velocity_supplier_code = customer.velocity_supplier_code or "Not Set"
-
+    
         # CSV File Name Format: "Velocity Supplier Code/yyyyMMdd_HHmm.csv"
         timestamp = datetime.now().strftime("%Y%m%d_%H%M")
         file_name = f"{velocity_supplier_code}/{timestamp}.csv"
+    
+        def _delivery_note_last5(picking):
+            """
+            Last 5 digits of the delivery order reference.
+            Example: FHM/OUT/00049 -> 00049
+            """
+            last_part = (picking.name or "").split("/")[-1]
+            # Keep only digits if present; otherwise use last_part as-is
+            digits = "".join(ch for ch in last_part if ch.isdigit())
+            value = digits if digits else last_part
+            return value[-5:].zfill(5) if value else ""
+    
+        def _fmt_grn_date(dt):
+            """GRNDATE: DD-MM-YY (delivery date)"""
+            if not dt:
+                return ""
+            return dt.strftime("%d-%m-%y")
+        
+        def _fmt_expiry_date(d):
+            """GRNCOMMENT: DD/MM/YYYY (shelf life expiry)"""
+            if not d:
+                return ""
+            return d.strftime("%d/%m/%Y")
 
+    
         # CSV Data
         csv_data = io.StringIO()
-        csv_writer = csv.writer(csv_data, delimiter=',', quotechar='"', quoting=csv.QUOTE_MINIMAL)
-
-        # Header Row
+        csv_writer = csv.writer(csv_data, delimiter=",", quotechar='"', quoting=csv.QUOTE_MINIMAL)
+    
+        # Header Row (exact names requested)
         csv_writer.writerow([
-            "Item Unique Identifier", "Shipment Number", "Customer PO Number",
-            "Customer PO Line Number", "Customer Part Number", "Quantity Delivered",
-            "C of C Reference", "Batch Number"
+            "HAL Purchase Order No\n(PORDNOENT)",
+            "HAL Purchase Order line No\n(PORDITM-GRN)",
+            "Qty Delivered\n(GRNADVISE)",
+            "Velocity Delivery Note\n(GRNELADV)",
+            "Velocity Batch Number\n(GRNRELEASE)",
+            "HAL Printer\n(REPORTDEST)",
+            "Onsite default location\n(ONSITELOC)",
+            "GRN comment (Shelf Life Expiry Date)\n(GRNCOMMENT)",
+            "GRN Date (Delivery Date)\n(GRNDATE)",
         ])
-
+    
+        REPORTDEST = "ARP384"
+        ONSITELOC = "DB"
+    
         for picking in self:
-            shipment_number = self._get_formatted_shipment_number(picking)
-            cof_c_reference = picking.name.split('/')[-1]
-
+            # Column mappings
+            pordnoent = picking.sale_id.client_order_ref or "Not Set"
+            grneladv = _delivery_note_last5(picking)
+            grndate = _fmt_grn_date(picking.vc_departure_time)
+    
             for move in picking.move_ids:
-                if not move.product_id.product_tmpl_id.line_number:
+                product = move.product_id
+                line_number = product.product_tmpl_id.line_number
+    
+                if not line_number:
                     raise UserError(_(
                         "Missing Line Number on product '%s' in delivery order '%s'. "
                         "ASN generation requires all products to have a Line Number."
-                    ) % (move.product_id.display_name, picking.name))
-                    
-                product = move.product_id
-                line_number = product.product_tmpl_id.line_number or "Not Set"
-                sales_description = product.product_tmpl_id.description_sale or "Not Set"
-                customer_po_number = picking.sale_id.client_order_ref or "Not Set"
-
-                if move.product_id.tracking == 'none':
+                    ) % (product.display_name, picking.name))
+    
+                # If no tracking, write one line with no batch/expiry
+                if product.tracking == "none":
                     csv_writer.writerow([
-                        f"{customer_po_number}_{line_number}_NO_TRACK",
-                        shipment_number, customer_po_number, line_number,
-                        sales_description, move.quantity_done, cof_c_reference, "N/A"
+                        pordnoent,                          # PORDNOENT
+                        line_number,                        # PORDITM-GRN
+                        move.quantity_done,                 # GRNADVISE
+                        grneladv,                           # GRNELADV
+                        "",                                 # GRNRELEASE (no batch)
+                        REPORTDEST,                         # REPORTDEST
+                        ONSITELOC,                          # ONSITELOC
+                        "",                                 # GRNCOMMENT (no lot => no expiry)
+                        grndate,                            # GRNDATE
                     ])
-                else:
-                    for move_line in move.move_line_ids:
-                        batch_number = move_line.lot_id.name or "N/A"
-                        unique_id = f"{customer_po_number}_{line_number}_{batch_number}"
-                        csv_writer.writerow([
-                            unique_id, shipment_number, customer_po_number,
-                            line_number, sales_description, move_line.qty_done,
-                            cof_c_reference, batch_number
-                        ])
-
+                    continue
+    
+                # Tracked: one row per move line (batch/lot)
+                for move_line in move.move_line_ids:
+                    lot = move_line.lot_id
+                    batch_number = lot.name if lot else ""
+                    # Pull Expiration Date from the lot/serial
+                    expiry = lot.expiration_date if lot else False
+                    grncomment = _fmt_expiry_date(expiry) if expiry else ""
+    
+                    csv_writer.writerow([
+                        pordnoent,                          # PORDNOENT
+                        line_number,                        # PORDITM-GRN
+                        move_line.qty_done,                 # GRNADVISE
+                        grneladv,                           # GRNELADV
+                        batch_number,                       # GRNRELEASE
+                        REPORTDEST,                         # REPORTDEST
+                        ONSITELOC,                          # ONSITELOC
+                        grncomment,                         # GRNCOMMENT (Shelf Life Expiry Date)
+                        grndate,                            # GRNDATE (Delivery Date)
+                    ])
+    
         # Convert to Base64 to store as an attachment
         csv_data.seek(0)
         csv_content = base64.b64encode(csv_data.getvalue().encode())
-
-        attachment = self.env['ir.attachment'].create({
-            'name': file_name,
-            'type': 'binary',
-            'datas': csv_content,
-            'store_fname': file_name,
-            'mimetype': 'text/csv'
+    
+        attachment = self.env["ir.attachment"].create({
+            "name": file_name,
+            "type": "binary",
+            "datas": csv_content,
+            "store_fname": file_name,
+            "mimetype": "text/csv",
         })
-
+    
         return {
-            'type': 'ir.actions.act_url',
-            'url': f'/web/content/{attachment.id}?download=true',
-            'target': 'new',
-            'nodestroy': False,
+            "type": "ir.actions.act_url",
+            "url": f"/web/content/{attachment.id}?download=true",
+            "target": "new",
+            "nodestroy": False,
         }
     
    
