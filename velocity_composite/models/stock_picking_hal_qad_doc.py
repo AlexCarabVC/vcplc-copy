@@ -300,7 +300,7 @@ class StockBatchPicking(models.Model):
                 draw_cell_text("Order No.", "Helvetica-Bold", 10, x, y, col_widths[0], block_height)
                 draw_cell_text("Velocity Batch Ref.", "Helvetica-Bold", 7, col2_x, y, col_widths[1], narrow)
                 draw_cell_text("Kit Stage", "Helvetica-Bold", 7, col2_x + col_widths[1], y, col_widths[2], narrow)
-                draw_cell_text("Velocity Batch (Job) Ref. Barcode", "Helvetica-Bold", 7, col4_x, y, col_widths[3], narrow)
+                draw_cell_text("Velocity Batch Ref. Barcode", "Helvetica-Bold", 7, col4_x, y, col_widths[3], narrow)
                 
                 # Row 2 data
                 y -= narrow
