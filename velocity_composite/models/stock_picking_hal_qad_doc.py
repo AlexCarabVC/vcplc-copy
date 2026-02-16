@@ -29,7 +29,7 @@ class StockBatchPicking(models.Model):
         left_margin = 47.635
         right_margin = 47.635
 
-        qad_issue = "Issue 28"
+        qad_issue = "Issue 29"
         
         # per-serial page counter
         def draw_footer(serial_page, job_ref=""):
@@ -50,6 +50,10 @@ class StockBatchPicking(models.Model):
             c.setFont(footer_font_secondary, footer_size_secondary)
             c.drawCentredString(width / 2, footer_y - 9, "Aeronova Group confidential information. Limited use on a need-to-know basis. All rights reserved.")
 
+        # Lifeless materials must not influence expiry/ambient calculations
+        def is_lifeless_material(material_code: str) -> bool:
+            return (material_code or "").strip().upper() == "TWH10BS3"
+
 
         for picking in self:
             for move_line in picking.move_line_ids:
@@ -61,112 +65,172 @@ class StockBatchPicking(models.Model):
                 width, height = A4
                 lot = move_line.lot_id
                 job = lot.name or 'N/A'
+                hal_route_card_ref = job  # use master lot serial for HAL Route Card Ref
                 kit_stage = move_line.product_id.vc_kit_stage or 'N/A'
                 program_variant = move_line.product_id.name or 'N/A'
                 hal_master_kit_no = move_line.product_id.description_sale or 'N/A'
                 supplier_master_kit_no = move_line.product_id.default_code or 'N/A'
                 ahl_reference = move_line.product_id.description_pickingout or 'N/A'
     
-                pnumber = 'N/A'
-                production = self.env['mrp.production'].search([
-                    ('lot_producing_id.name', '=', lot.name)
-                ], limit=1)
-                if production:
-                    pnumber = production.vc_pnumber or 'N/A'
-    
+                # --- NEW: build MSUM + expiry data from Lot → Components UI route (master lot → subkits → materials) ---
+                
+                # Inspector stamp stays as-is (uses picking.write_uid)
                 inspector_stamp = picking.write_uid.vc_inspector_stamp or picking.write_uid.name or 'N/A'
-    
+                
                 shortest_ambient_hours = 'N/A'
                 earliest_expiration_date = 'N/A'
-    
-                component_ambient_hours = []
-                component_expiration_dates = []
-
-                if production:
-                    subkit_lots = production.move_raw_ids.mapped('lot_ids')
-                    msum_data = {
-                        "Subkit Job": [],
-                        "Subkit Kit Ref.": [],
-                        "Material Ref.": [],
-                        "Material Spec.": [],
-                        "Material Batch": [],
-                        "Material C. of C.": [],
-                        #"-18 Expiry Component": [], # NEW 30/07
-                        "-18 Expiry Kit": [], # NEW 30/07
-                        "Ambient Expiry": [],
-                        "D/N": [],
-                        "GE Master Kit No.": [],
-                        #"remaining_life_hrs": [], # NEW 30/07
-                        "remaining_life_hrs_kit": [] # NEW 30/07
-                    }
-
-                    for subkit in subkit_lots:                      
-                        subkit_kit_ref = subkit.product_id.default_code
-                        subkit_job = subkit.name
-                        subkit_desc = subkit.product_id.description_sale
-                        subkit_hours = subkit.vc_remaining_life_hrs
-                        
-                        if subkit_hours is not None:
-                            component_ambient_hours.append(subkit_hours)
-                        if subkit.expiration_date:
-                            component_expiration_dates.append(subkit.expiration_date)
-                        
-                        for component in subkit.vc_components:
-                            lot = component.component_lot_id
-                            product = lot.product_id
-                            msum_data["Subkit Kit Ref."].append(subkit_kit_ref)
-                            msum_data["Subkit Job"].append(subkit_job)
-                            msum_data["Material Batch"].append(lot.name)
-                            msum_data["Material C. of C."].append(lot.x_cert_of_conformity_ref)
-                            msum_data["Material Ref."].append(product.default_code)
-                            mat_spec = product.description_purchase or ""
-                            mat_spec = mat_spec.split("[", 1)[-1].split("]", 1)[0].strip() if "[" in mat_spec and "]" in mat_spec else mat_spec
-                            msum_data["Material Spec."].append(mat_spec)
-                            
-                            #msum_data["-18 Expiry Component"].append(lot.expiration_date.strftime("%d/%m/%Y") if isinstance(lot.expiration_date, datetime) else None) # NEW 30/07 Comment out
-                            
-                            remaining_hrs = component.remaining_life
-                            departure_dt = datetime.strptime(picking.vc_departure_time.strftime("%d/%m/%Y"), "%d/%m/%Y")
-                            expiry_dt = picking.vc_departure_time + timedelta(hours=remaining_hrs)
-                            msum_data["Ambient Expiry"].append(expiry_dt.strftime("%d/%m/%Y %H:%M"))
-                            msum_data["D/N"].append(picking.name)
-                            msum_data["GE Master Kit No."].append(subkit_desc)
-                            #msum_data["remaining_life_hrs"].append(remaining_hrs)
-
-                            # Append -18 expiry for each subkit - this affect calculation for Cure By and Additional Kit Information calculations
-                            formatted = [d.strftime("%d/%m/%Y") for d in component_expiration_dates if isinstance(d, datetime)]  # NEW 30/07
-                            msum_data["-18 Expiry Kit"].append(formatted[-1]) if formatted else msum_data["-18 Expiry Kit"].append(None)  # FIXED
-
-                            msum_data["remaining_life_hrs_kit"].append(subkit_hours)
                 
-                            #_logger.warning(f"AAA - subkit job {subkit_job} with remaining hrs: {remaining_hrs} ({timedelta(hours=remaining_hrs)}) (Cut with {lot.name} exp. {lot.vc_current_remaining_life_hrs}) -> Leaving at {picking.vc_departure_time} will expire on {expiry_dt}")
+                # These will drive main-page calculations (consistent dataset)
+                material_remaining_hours = []     # float hours remaining (ambient life)
+                material_expiration_dates = []    # datetime/date expiration dates for -18
+                
+                # MSUM dataset (same keys you later render on the landscape page)
+                msum_data = {
+                    "Subkit Job": [],
+                    "Subkit Kit Ref.": [],
+                    "Material Ref.": [],
+                    "Material Spec.": [],
+                    "Material Batch": [],
+                    "Material C. of C.": [],
+                    "-18 Expiry Kit": [],         # now: expiry of the MATERIAL lot (freezer shelf expiry)
+                    "Ambient Expiry": [],         # now: departure + MATERIAL remaining hours
+                    "D/N": [],
+                    "GE Master Kit No.": [],
+                    "remaining_life_hrs_kit": []  # now: MATERIAL remaining hours (used for red colouring logic)
+                }
+                
+                master_lot = move_line.lot_id  # the serial/lot on the OUT
+                
+                # First level: Master lot → Subkits (Components tab on master lot)
+                for subkit_line in master_lot.vc_components:
+                    subkit_lot = subkit_line.component_lot_id
+                    if not subkit_lot:
+                        continue
+                
+                    subkit_job = subkit_lot.name or ''
+                    subkit_kit_ref = subkit_lot.product_id.default_code or ''
+                    subkit_desc = subkit_lot.product_id.description_sale or ''
+                
+                    # 1) subkit remaining life (what we are aligning to)
+                    subkit_remaining_hrs = subkit_line.remaining_life
+                    if subkit_remaining_hrs is None:
+                        subkit_remaining_hrs = 0.0
+                    subkit_remaining_hrs = float(subkit_remaining_hrs)
+                
+                    # 2) compute min material remaining life for THIS subkit (exclude lifeless + missing)
+                    material_candidates = []
+                    for ml in subkit_lot.vc_components:
+                        mat_lot = ml.component_lot_id
+                        if not mat_lot:
+                            continue
+                        mat_code = (mat_lot.product_id.default_code or "")
+                        if is_lifeless_material(mat_code):
+                            continue
+                        ml_rem = ml.remaining_life
+                        if ml_rem is None:
+                            continue
+                        material_candidates.append(float(ml_rem))
+                
+                    min_material_remaining_hrs = min(material_candidates) if material_candidates else None
+                
+                    # 3) delta = min_material - subkit_remaining
+                    delta = 0.0
+                    if min_material_remaining_hrs is not None:
+                        delta = float(min_material_remaining_hrs) - subkit_remaining_hrs
+                
+                    # 4) now build MSUM rows with adjusted remaining life
+                    for material_line in subkit_lot.vc_components:
+                        material_lot = material_line.component_lot_id
+                        if not material_lot:
+                            continue
+                
+                        material_product = material_lot.product_id
+                        material_code = material_product.default_code or ""
+                        lifeless = is_lifeless_material(material_code)
+                
+                        remaining_hrs = material_line.remaining_life
+                        if remaining_hrs is None:
+                            remaining_hrs = 0.0
+                        remaining_hrs = float(remaining_hrs)
+                
+                        # Expiration Date shown in the Components tab is on the tracker line, not the stock.lot
+                        exp_dt = material_line.expiration_date  # datetime (velocity_composite.lot_tracker)
+                
+                        # Apply adjustment (skip lifeless)
+                        adjusted_remaining_hrs = 0.0
+                        if not lifeless:
+                            adjusted_remaining_hrs = remaining_hrs - delta
+                            if adjusted_remaining_hrs < 0:
+                                adjusted_remaining_hrs = 0.0
+                
+                        # Ambient expiry = departure + adjusted remaining hours
+                        ambient_expiry_dt = None
+                        if picking.vc_departure_time and not lifeless:
+                            ambient_expiry_dt = picking.vc_departure_time + timedelta(hours=adjusted_remaining_hrs)
+                
+                        # Main-page summaries (using adjusted)
+                        if not lifeless:
+                            material_remaining_hours.append(adjusted_remaining_hrs)
+                            if exp_dt:
+                                material_expiration_dates.append(exp_dt)
+                
+                        # Fill MSUM row (one row per MATERIAL)
+                        msum_data["Subkit Kit Ref."].append(subkit_kit_ref)
+                        msum_data["Subkit Job"].append(subkit_job)
+                
+                        msum_data["Material Batch"].append(material_lot.name or "")
+                        msum_data["Material C. of C."].append(material_lot.x_cert_of_conformity_ref or "")
+                        msum_data["Material Ref."].append(material_code)
+                
+                        mat_spec = material_product.description_purchase or ""
+                        mat_spec = mat_spec.split("[", 1)[-1].split("]", 1)[0].strip() if "[" in mat_spec and "]" in mat_spec else mat_spec
+                        msum_data["Material Spec."].append(mat_spec)
+                
+                        msum_data["D/N"].append(picking.name or "")
+                        msum_data["GE Master Kit No."].append(subkit_desc or "")
+                
+                        if lifeless:
+                            msum_data["-18 Expiry Kit"].append("")
+                            msum_data["Ambient Expiry"].append("")
+                            msum_data["remaining_life_hrs_kit"].append(0.0)
+                        else:
+                            msum_data["-18 Expiry Kit"].append(exp_dt.strftime("%d/%m/%Y") if exp_dt else "")
+                            msum_data["Ambient Expiry"].append(ambient_expiry_dt.strftime("%d/%m/%Y %H:%M") if ambient_expiry_dt else "")
+                            msum_data["remaining_life_hrs_kit"].append(float(adjusted_remaining_hrs))
 
-                #_logger.warning(f" 0000000000000 - {msum_data['-18 Expiry Component']}") # NEW 30/07
+
+                
+                # Main-page values now computed from MATERIAL dataset (not production/raw moves)
+                if material_remaining_hours:
+                    shortest_ambient_hours = f"{min(material_remaining_hours):.2f}"
+                
+                if material_expiration_dates:
+                    # if you have a mix of date/datetime, strftime still works for both if it's datetime;
+                    # if date objects appear, you may need to handle them separately.
+                    earliest_expiration_date = min(material_expiration_dates).strftime('%d/%m/%Y')
+                
+                # If you still want a logged earliest -18 (from MSUM column)
+                if msum_data.get('-18 Expiry Kit'):
+                    valid = [d for d in msum_data['-18 Expiry Kit'] if isinstance(d, str) and d]
+                    if valid:
+                        earliest_minus_18 = min(datetime.strptime(d, '%d/%m/%Y') for d in valid).strftime('%d/%m/%Y')
+                        _logger.warning(f"MIN -18 Expiry Kit (material-based): {earliest_minus_18}")
+                
+                # Cure By = departure + remaining life hours of the MASTER lot (stock.lot.vc_current_remaining_life_hrs)
+                cure_by_date = 'N/A'
+                try:
+                    master_remaining = master_lot.vc_current_remaining_life_hrs  # float hours on stock.lot
+                    if picking.vc_departure_time and master_remaining is not None:
+                        cure_dt = picking.vc_departure_time + timedelta(hours=float(master_remaining))
+                        cure_by_date = cure_dt.strftime('%d/%m/%Y %H:%M')
+                except Exception as e:
+                    _logger.warning("Error calculating cure by date from master lot: %s", e)
+
+                
                 _logger.warning(f" 1111111111111 - {msum_data['-18 Expiry Kit']}") # NEW 30/07
                 _logger.warning(f"0000000 - remaining_life_hrs_kit {msum_data['remaining_life_hrs_kit']}")
-                
-                if component_ambient_hours:
-                    min_hours = min(component_ambient_hours)
-                    shortest_ambient_hours = f"{min_hours:.2f}"
-    
-                if component_expiration_dates:
-                    earliest_expiration_date = min(component_expiration_dates).strftime('%d/%m/%Y')
-                    _logger.warning(f"BBB - component_expiration_dates: {component_expiration_dates}")
 
-                if msum_data.get('-18 Expiry Kit'): # NEW 30/07
-                    earliest_minus_18 = min(datetime.strptime(d, '%d/%m/%Y') for d in msum_data['-18 Expiry Kit'] if isinstance(d, str)).strftime('%d/%m/%Y')
-                    _logger.warning(f"MIN -18 Expiry Kit: {earliest_minus_18}")
-    
-                cure_by_date = 'N/A'
-                if picking.vc_departure_time and component_ambient_hours:
-                    try:
-                        min_hours_value = min(component_ambient_hours)
-                        if min_hours_value is not None:
-                            cure_date = picking.vc_departure_time + timedelta(hours=min_hours_value)
-                            cure_by_date = cure_date.strftime('%d/%m/%Y %H:%M')
-                    except Exception as e:
-                        _logger.warning("Error calculating cure by date: %s", e)
-    
+                
                 # --- Draw header ---
                 header_top_y = height - 40
                 dn_value = picking.name or 'N/A'
@@ -191,7 +255,6 @@ class StockBatchPicking(models.Model):
                 details = [
                     ("D/N:", picking.name or 'N/A'),
                     ("Job:", job),
-                    ("P/Number:", pnumber),
                     ("HAL Master Kit No.:", hal_master_kit_no),
                     ("AHL Reference:", ahl_reference),
                     ("Programme/Variant/Description:", program_variant),
@@ -235,19 +298,19 @@ class StockBatchPicking(models.Model):
                 c.rect(col4_x, y - narrow, col_widths[3], narrow, stroke=1, fill=1)
                 c.setFillColorRGB(0, 0, 0)
                 draw_cell_text("Order No.", "Helvetica-Bold", 10, x, y, col_widths[0], block_height)
-                draw_cell_text("HAL Route Card Ref.", "Helvetica-Bold", 7, col2_x, y, col_widths[1], narrow)
+                draw_cell_text("Velocity Batch Ref.", "Helvetica-Bold", 7, col2_x, y, col_widths[1], narrow)
                 draw_cell_text("Kit Stage", "Helvetica-Bold", 7, col2_x + col_widths[1], y, col_widths[2], narrow)
-                draw_cell_text("HAL Route Card Ref. Barcode", "Helvetica-Bold", 7, col4_x, y, col_widths[3], narrow)
+                draw_cell_text("Velocity Batch (Job) Ref. Barcode", "Helvetica-Bold", 7, col4_x, y, col_widths[3], narrow)
                 
                 # Row 2 data
                 y -= narrow
                 c.rect(col2_x, y - standard, col_widths[1], standard, stroke=1, fill=0)
                 c.rect(col2_x + col_widths[1], y - standard, col_widths[2], standard, stroke=1, fill=0)
                 c.rect(col4_x, y - standard, col_widths[3], standard, stroke=1, fill=0)
-                draw_cell_text(pnumber, "Helvetica", 10, col2_x, y, col_widths[1], standard)
+                draw_cell_text(hal_route_card_ref, "Helvetica", 10, col2_x, y, col_widths[1], standard)
                 draw_cell_text(kit_stage, "Helvetica", 10, col2_x + col_widths[1], y, col_widths[2], standard)
                 # Generate barcode object for pnumber
-                barcode = code128.Code128(pnumber, barHeight=standard - 8, barWidth=0.5)
+                barcode = code128.Code128(hal_route_card_ref, barHeight=standard - 8, barWidth=0.5)
                 barcode_width = barcode.width
                 barcode_x = col4_x + (col_widths[3] - barcode_width) / 2
                 barcode_y = y - standard + 4  # Leave margin from bottom
@@ -264,7 +327,7 @@ class StockBatchPicking(models.Model):
                 # Row 4: Barcode
                 y -= narrow
                 c.rect(col2_x, y - standard, total_width, standard, stroke=1, fill=0)
-                mes_barcode = f"{pnumber}{kit_stage}{earliest_expiration_date}"
+                mes_barcode = f"{job}{kit_stage}{earliest_expiration_date}"
                 # Generate barcode object
                 barcode = code128.Code128(mes_barcode, barHeight=standard - 8, barWidth=0.5)
                 barcode_width = barcode.width
@@ -355,7 +418,7 @@ class StockBatchPicking(models.Model):
                 # Row 15
                 y -= narrow
                 c.rect(col2_x, y - standard, col23_width, standard, stroke=1, fill=0)
-                sup_stamp = production.lot_producing_id.vc_inspector_stamp or 'N/A'
+                sup_stamp = master_lot.vc_inspector_stamp or 'N/A'
                 draw_cell_text(sup_stamp, "Helvetica", 10, col2_x, y, col23_width, standard)
                 c.rect(col4_x, y - standard, col_widths[3], standard, stroke=1, fill=0)
                 
@@ -717,7 +780,7 @@ class StockBatchPicking(models.Model):
                             x = table_left_x + sum(col_widths[:col_idx])
                             w = col_widths[col_idx]
                     
-                            if msum_data['Material Ref.'][row_idx] == "TWH10BS3" and (key == "-18 Expiry Kit" or key == "Ambient Expiry"):
+                            if is_lifeless_material(msum_data['Material Ref.'][row_idx]) and (key == "-18 Expiry Kit" or key == "Ambient Expiry"):
                                 cell_text = "N/A"
                             else:
                                 cell_text = str(msum_data[key][row_idx])
@@ -756,7 +819,7 @@ class StockBatchPicking(models.Model):
                         x = table_left_x + sum(col_widths[:col_idx])
                         w = col_widths[col_idx]
                         #if msum_data['Material Ref.'][row_idx] == "TWH10BS3" and key == "-18 Expiry":
-                        if msum_data['Material Ref.'][row_idx] == "TWH10BS3" and (key == "-18 Expiry Kit" or key == "Ambient Expiry"):  # NEW 30/07
+                        if is_lifeless_material(msum_data['Material Ref.'][row_idx]) and (key == "-18 Expiry Kit" or key == "Ambient Expiry"):
                             cell_text = "N/A"
                         else:
                             cell_text = str(msum_data[key][row_idx])
