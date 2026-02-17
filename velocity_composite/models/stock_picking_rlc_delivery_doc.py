@@ -428,13 +428,16 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
         order_dep_date = _fmt_date(picking.vc_departure_time)
         order_temp_log_id = picking.temp_log_id
 
-        partner = picking.partner_id
+        # Prefer the Sales Order delivery address (partner_shipping_id).
+        # Fallback to picking.partner_id if no sale/order shipping address is available.
+        deliver_partner = picking.sale_id.partner_shipping_id if picking.sale_id and picking.sale_id.partner_shipping_id else picking.partner_id
+        
         deliver_to_addr = [
-            partner.street or "",
-            partner.street2 or "",
-            f"{partner.city or ''}, {partner.state_id.name or ''}".strip(", "),
-            partner.zip or "",
-            partner.country_id.name or "",
+            deliver_partner.street or "",
+            deliver_partner.street2 or "",
+            ", ".join([p for p in [deliver_partner.city, deliver_partner.state_id.name if deliver_partner.state_id else None] if p]) or "",
+            deliver_partner.zip or "",
+            deliver_partner.country_id.name if deliver_partner.country_id else "",
         ]
         deliver_to_addr = [line for line in deliver_to_addr if line]
 
@@ -493,7 +496,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                 })
 
         data = {
-            "deliver_to_name": partner.name or "",
+            "deliver_to_name": deliver_partner.name or "",
             "deliver_to_addr": deliver_to_addr,
             "order_no": order_no,
             "coc_no": order_c_of_c,
