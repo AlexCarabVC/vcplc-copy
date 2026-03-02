@@ -4,6 +4,19 @@
         <field name="model">mrp.production</field>
         <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
         <field name="arch" type="xml">
+
+            <!-- AC - Replacement Ply button: only visible when Done + Replacement Ply ticked -->
+            <xpath expr="//form/header" position="inside">
+                <button
+                    name="action_vc_replacement_ply"
+                    type="object"
+                    string="Replacement Ply Action"
+                    class="btn-primary"
+                    attrs="{'invisible': ['|', ('state', '!=', 'done'), ('vc_is_replacement_ply', '=', False)]}"
+                />
+            </xpath>
+            <!-- AC - Replacement Ply button: only visible when Done + Replacement Ply ticked -->
+            
             <xpath expr="//field[@name='product_qty']" position="after">
                 <field name="vc_nest_id" invisible="1" />
             </xpath>
