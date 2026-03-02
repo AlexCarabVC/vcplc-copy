@@ -40,6 +40,83 @@ class MRPProduction(models.Model):
         help="Select the Replacement Ply Reference",
     )
 
+    # AC Replacemetn Ply Action Button to copy over RP MO Component data into Parent serial
+    def action_vc_replacement_ply(self):
+        self.ensure_one()
+    
+        if self.state != "done":
+            raise ValidationError(_("This action can only be run when the MO is Done."))
+        if not self.vc_is_replacement_ply:
+            raise ValidationError(_("This action can only be run when Replacement Ply is ticked."))
+        if not self.vc_parent_serial:
+            raise ValidationError(_("Please set 'Original Job Batch' (vc_parent_serial) first."))
+        if not self.lot_producing_id:
+            raise ValidationError(_("This MO has no produced lot/serial (lot_producing_id)."))
+    
+        parent_lot = self.vc_parent_serial
+        replacement_lot = self.lot_producing_id
+    
+        LotTracker = self.env["velocity_composite.lot_tracker"].sudo()
+    
+        # 1) Find the component lines currently shown on the replacement lot
+        # These are the lines that already have the correct "remaining life" values/deltas.
+        source_lines = LotTracker.search([("lot_id", "=", replacement_lot.id)])
+    
+        if not source_lines:
+            raise ValidationError(_("No component lines were found on the replacement lot %s.") % replacement_lot.name)
+    
+        created = 0
+        for line in source_lines:
+            # 2) Prevent duplicates if button is clicked multiple times
+            # (same parent lot + same component lot + same originating MO)
+            dup_domain = [
+                ("lot_id", "=", parent_lot.id),
+                ("component_lot_id", "=", line.component_lot_id.id),
+                ("production_id", "=", self.id),
+            ]
+            if LotTracker.search_count(dup_domain):
+                continue
+    
+            # 3) Clone line values, but attach to parent lot
+            vals = {
+                "lot_id": parent_lot.id,
+                "component_lot_id": line.component_lot_id.id,
+                "production_id": self.id,
+    
+                # copy the life fields EXACTLY as stored on the replacement lot line
+                "actual_life": line.actual_life,
+                "remaining_life": line.remaining_life,
+                "expiration_date": line.expiration_date,
+            }
+    
+            # If your tracker model has other columns you want carried over, copy them too.
+            # Common ones (only copied if they exist on the model):
+            optional_fields = [
+                "remaining_life_delta",
+                "qty_done",
+                "done_qty",
+                "quantity",
+                "component_qty",
+            ]
+            for fname in optional_fields:
+                if fname in LotTracker._fields and fname in line._fields:
+                    vals[fname] = line[fname]
+    
+            LotTracker.create(vals)
+            created += 1
+    
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": _("Replacement Ply Components Linked"),
+                "message": _("Added %s component line(s) from %s to parent serial %s.")
+                           % (created, replacement_lot.name, parent_lot.name),
+                "type": "success",
+                "sticky": False,
+            },
+        }
+
     # { /AC JS PLY CHECK } 
     def fit_font_to_cell(self, *args, **kwargs):
         return self.env['report.velocity_composite.report_ply_check_document']._fit_font_to_cell(*args, **kwargs)

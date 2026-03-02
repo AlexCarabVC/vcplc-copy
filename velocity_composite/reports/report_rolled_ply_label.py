@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import re
+import textwrap
 from odoo import api, models
 
 
@@ -11,8 +12,51 @@ class ReportRolledPlyLabel(models.AbstractModel):
     def _get_report_values(self, docids, data=None):
         docs = self.env["mrp.production"].browse(docids)
 
-        # Tune this. 6 is conservative for your 57x32 label with wrapped ply line.
-        PLY_ITEMS_PER_LABEL = 6
+        # Heuristics: tune these once, then you're done.
+        # For a 57x32mm label with ply font 9pt, this is a reasonable starting point.
+        PLY_CHARS_PER_LINE = 42     # approx characters per wrapped line at 9pt
+        PLY_MAX_LINES = 2           # max wrapped lines allowed for the ply list
+
+        def wrap_line_count(s: str, width: int) -> int:
+            s = (s or "").strip()
+            if not s:
+                return 0
+            lines = textwrap.wrap(
+                s,
+                width=width,
+                break_long_words=False,
+                break_on_hyphens=False,
+            )
+            return max(1, len(lines))
+
+        def split_ply_ids_to_fit(ply_ids, chars_per_line, max_lines):
+            """
+            Returns a list of chunks (each chunk is a list of ply ids).
+            Only splits when adding the next ply would exceed max_lines when wrapped.
+            """
+            chunks = []
+            cur = []
+
+            for pid in ply_ids:
+                trial = cur + [pid]
+                trial_s = ", ".join(trial)
+                if wrap_line_count(trial_s, chars_per_line) <= max_lines:
+                    cur = trial
+                    continue
+
+                # current chunk is full; start a new one
+                if cur:
+                    chunks.append(cur)
+                    cur = [pid]
+                else:
+                    # single pid doesn't fit heuristic (very rare) -> still emit it
+                    chunks.append([pid])
+                    cur = []
+
+            if cur:
+                chunks.append(cur)
+
+            return chunks
 
         labels = []
         for doc in docs:
@@ -47,13 +91,18 @@ class ReportRolledPlyLabel(models.AbstractModel):
                 if extracted:
                     groups.setdefault(flag, []).append(extracted)
 
+            # If no R-cores exist, do not print any label for this product
+            if not groups:
+                continue
+
+            # NOTE: this keeps your existing meaning: "Core X of Y" where Y is max R number
+            # (If you actually want "count of cores", change to: core_total = len(r_numbers))
             core_total = max(r_numbers) if r_numbers else 0
 
             def flag_sort_key(f):
                 mm = re.match(r"^R(\d+)$", f or "")
                 return int(mm.group(1)) if mm else 10**9
 
-            # Build labels per core, chunked so header repeats and plies never run off page
             for flag in sorted(groups.keys(), key=flag_sort_key):
                 core_index = flag_sort_key(flag)
 
@@ -65,10 +114,15 @@ class ReportRolledPlyLabel(models.AbstractModel):
                         seen.add(x)
                         ordered.append(x)
 
-                # chunk into multiple labels for the same core
                 if ordered:
-                    for i in range(0, len(ordered), PLY_ITEMS_PER_LABEL):
-                        chunk = ordered[i:i + PLY_ITEMS_PER_LABEL]
+                    # Split only if the wrapped ply string would exceed the label's budget
+                    chunks = split_ply_ids_to_fit(
+                        ordered,
+                        chars_per_line=PLY_CHARS_PER_LINE,
+                        max_lines=PLY_MAX_LINES,
+                    )
+
+                    for chunk in chunks:
                         labels.append({
                             "doc": doc,
                             "cutting_programme": cutting_programme,
@@ -88,10 +142,6 @@ class ReportRolledPlyLabel(models.AbstractModel):
                         "core_index": core_index,
                         "core_total": core_total,
                     })
-
-            # If no R-cores exist, do not print any label for this product
-            if not groups:
-                continue
 
         return {
             "doc_ids": docids,
