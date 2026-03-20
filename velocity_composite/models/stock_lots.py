@@ -195,3 +195,11 @@ class Lots(models.Model):
     # NEW FIELDS ADDED HERE
     vc_pnumber = fields.Char("PNumber")
     vc_inspector_stamp = fields.Char("Inspector Stamp")
+
+    def action_print_roll_passport_uk(self):
+        return {
+            "type": "ir.actions.act_url",
+            "url": "/velocity_composite/roll_passport?lot_ids=%s&paper=a4" % ",".join(str(x) for x in self.ids),
+            "target": "new",
+        }
+    
