@@ -1,7 +1,7 @@
 from datetime import timedelta
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
-from odoo.tools import url_encode
+
 
 
 
