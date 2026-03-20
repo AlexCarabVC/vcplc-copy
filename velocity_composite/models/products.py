@@ -63,7 +63,7 @@ class ProductTemplate(models.Model):
     vc_abs_width_uom = fields.Many2one("uom.uom","Abs Width UoM")
     vc_abs_area = fields.Float('Abs Area', compute='_compute_abs_area',digits=(15, 5))
     vc_abs_area_uom = fields.Many2one("uom.uom","Abs Area UoM")
-    vc_dafault_thaw_time = fields.Float(string="Default Thaw Time (Hours)")
+    vc_default_thaw_time = fields.Float(string="Default Thaw Time (Hours)")
 
     # {AC
     vc_sales_bom = fields.Float(
