@@ -196,10 +196,24 @@ class Lots(models.Model):
     vc_pnumber = fields.Char("PNumber")
     vc_inspector_stamp = fields.Char("Inspector Stamp")
 
-    def action_print_roll_passport_uk(self):
+    # ---------------------------------------------------
+    # REPORT ACTION (ReportLab)
+    # ---------------------------------------------------
+
+    def action_print_roll_passport(self):
+        """
+        Opens the custom ReportLab Roll Passport PDF
+        for one or more selected lots.
+        """
+        lot_ids = ",".join(str(lot_id) for lot_id in self.ids)
+        query = url_encode({
+            "lot_ids": lot_ids,
+            "paper": "a4",
+        })
+    
         return {
             "type": "ir.actions.act_url",
-            "url": "/velocity_composite/roll_passport?lot_ids=%s&paper=a4" % ",".join(str(x) for x in self.ids),
+            "url": f"/velocity_composite/roll_passport?{query}",
             "target": "new",
         }
     
