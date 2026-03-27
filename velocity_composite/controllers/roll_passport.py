@@ -2,6 +2,7 @@ from io import BytesIO
 import datetime
 
 from odoo import http, fields
+from odoo.exceptions import UserError
 from odoo.http import request
 
 from reportlab.graphics.barcode.code128 import Code128
@@ -25,6 +26,28 @@ class RollPassportController(http.Controller):
         lots = request.env["stock.lot"].browse(ids).exists()
         if not lots:
             return request.not_found()
+
+        # Validate that none of the selected lots are currently in a freezer
+        freezer_lots = []
+        for lot in lots:
+            freezer_quants = lot.quant_ids.filtered(
+                lambda q: q.quantity > 0 and q.location_id and q.location_id.vc_is_freezer
+            )
+            if freezer_quants:
+                freezer_lots.append(lot.name)
+
+        if freezer_lots:
+            if len(freezer_lots) == 1:
+                raise UserError(
+                    f'Lot/Serial Number "{freezer_lots[0]}" is currently located in a Freezer. '
+                    "Passport Printing cannot be performed for items that are in a freezer."
+                )
+            else:
+                lot_list = ", ".join(f'"{lot_name}"' for lot_name in freezer_lots)
+                raise UserError(
+                    f"The following Lot/Serial Numbers are currently located in a Freezer: {lot_list}. "
+                    "Passport Printing cannot be performed for items that are in a freezer."
+                )
 
         pdf_buffer = BytesIO()
         paper = (paper or "a4").lower()
@@ -247,7 +270,6 @@ class RollPassportController(http.Controller):
 
         rvx = x2 + 3 * mm
 
-        # MATERIAL ISSUE VERIFICATION on one line and underlined
         verification_text = "MATERIAL ISSUE VERIFICATION"
         verification_y = details_y - 8.5 * mm
         verification_size = fit_text(
