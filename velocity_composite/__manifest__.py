@@ -43,6 +43,7 @@
         'data/base_automation.xml',
         'data/server_actions.xml',
         'data/ir_crons.xml',
+        'data/invoice_print_action.xml',
         
         'security/security_groups.xml',
         'security/ir.model.access.csv',
