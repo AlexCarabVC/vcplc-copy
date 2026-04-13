@@ -752,7 +752,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                     
                                     # Use Remaining Life (Hrs) instead of Actual Life (Hrs)
                                     remaining_life_hrs = float(getattr(subkit, "vc_current_remaining_life_hrs", 0.0))
-                                    remaining_life_days = int(round(remaining_life_hrs / 24))
+                                    remaining_life_days = int(remaining_life_hrs / 24)
                                     
                                     if remaining_life_days < min_kit_life_days:
                                         kit_life_violations.append(
@@ -765,10 +765,10 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                     expiry_date = ""
                                     if base_dt and remaining_life_hrs:
                                         from datetime import timedelta
-                                        expiry_dt = base_dt + timedelta(hours=remaining_life_hrs)
+                                        expiry_dt = base_dt + timedelta(days=int(remaining_life_hrs / 24))
                                         expiry_date = fields.Datetime.context_timestamp(self, expiry_dt).strftime("%d/%m/%Y")
                                     
-                                    ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(round(remaining_life_hrs / 24))}"
+                                    ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(remaining_life_hrs / 24)}"
                     
                                     kits_payload.append({
                                         "batch": "",
@@ -893,7 +893,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                             mat_product = comp.component_lot_id.product_id
                             mat_ref = mat_product.default_code or ""
 
-                            remaining_life_days = int(round(subkit_remaining_life_hrs / 24))
+                            remaining_life_days = int(subkit_remaining_life_hrs / 24)
                             if remaining_life_days < min_kit_life_days:
                                 kit_life_violations.append(
                                     f"Kit '{product.display_name}' (Batch {lot_serial}) has material batch "
@@ -904,10 +904,10 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                             expiry_date = ""
                             if base_dt and subkit_remaining_life_hrs:
                                 from datetime import timedelta
-                                expiry_dt = base_dt + timedelta(hours=subkit_remaining_life_hrs)
+                                expiry_dt = base_dt + timedelta(days=int(subkit_remaining_life_hrs / 24))
                                 expiry_date = fields.Datetime.context_timestamp(self, expiry_dt).strftime("%d/%m/%Y")
                             
-                            ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(round(subkit_remaining_life_hrs / 24))}"
+                            ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(subkit_remaining_life_hrs / 24)}"
                             r = f"{expiry_date}{'&nbsp;'*8}{int(subkit_remaining_life_hrs)}"
 
                 
