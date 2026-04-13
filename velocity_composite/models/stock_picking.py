@@ -10,6 +10,7 @@ class StockBatchPicking(models.Model):
 
     vc_nest_id = fields.Many2one("velocity_composite.mrp_nest", "Nest", copy=False)
     vc_picking_ready = fields.Boolean("Picking Ready", compute="_compute_picking_ready", store=True)
+    vc_check_bill_hold = fields.Boolean(string="Bill and Hold") # AC BILL AND HOLD
     shipment_number_barcode = fields.Char(
         string='Shipment Number (Barcode)',
         compute='_compute_shipment_number_barcode',

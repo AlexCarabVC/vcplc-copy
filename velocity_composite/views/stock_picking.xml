@@ -27,6 +27,10 @@
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.view_picking_form"/>
         <field name="arch" type="xml">
+            <!-- AC - Bill and Hold -->
+            <xpath expr="//group[.//field[@name='scheduled_date']]/field[@name='origin']" position="after">
+                <field name="vc_check_bill_hold"/>
+            </xpath>
             <!-- Stack fields vertically under Scheduled Date -->
             <xpath expr="//group[.//field[@name='scheduled_date']]" position="after">
                 <group col="1">

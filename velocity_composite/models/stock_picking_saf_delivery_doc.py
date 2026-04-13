@@ -744,14 +744,14 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                     
                             # --- Subkit material/component rows
                             if subkit.vc_components:
-                                departure_dt = picking.vc_departure_time
+                                base_dt = picking.vc_departure_time if picking.vc_check_bill_hold else picking.date_done
                                 for comp in subkit.vc_components:
                                     mat_product = comp.component_lot_id.product_id
                                     mat_ref = mat_product.default_code or ""
                                     supplier_batch = comp.component_lot_id.name or ""
                     
                                     # Use Remaining Life (Hrs) instead of Actual Life (Hrs)
-                                    remaining_life_hrs = float(getattr(comp, "remaining_life", 0.0))
+                                    remaining_life_hrs = float(getattr(subkit, "vc_current_remaining_life_hrs", 0.0))
                                     remaining_life_days = int(round(remaining_life_hrs / 24))
                                     
                                     if remaining_life_days < min_kit_life_days:
@@ -763,10 +763,10 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                         )
 
                                     expiry_date = ""
-                                    if departure_dt and remaining_life_hrs:
+                                    if base_dt and remaining_life_hrs:
                                         from datetime import timedelta
-                                        expiry_dt = departure_dt + timedelta(hours=remaining_life_hrs)
-                                        expiry_date = expiry_dt.strftime("%d/%m/%Y")
+                                        expiry_dt = base_dt + timedelta(hours=remaining_life_hrs)
+                                        expiry_date = fields.Datetime.context_timestamp(self, expiry_dt).strftime("%d/%m/%Y")
                                     
                                     ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(round(remaining_life_hrs / 24))}"
                     
@@ -800,7 +800,7 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                     min_kit_life_hours = float(getattr(product, "vc_delivery_hours", 0.0))
                     min_kit_life_days = int(round(min_kit_life_hours / 24))
 
-                    departure_dt = picking.vc_departure_time
+                    base_dt = picking.vc_departure_time if picking.vc_check_bill_hold else picking.date_done
                     components = move_line.lot_id.vc_components
                 
                     from reportlab.platypus import Table, TableStyle
@@ -902,10 +902,10 @@ class StockPickingSAFDeliveryDocs(models.AbstractModel):
                                 )                           
 
                             expiry_date = ""
-                            if departure_dt and subkit_remaining_life_hrs:
+                            if base_dt and subkit_remaining_life_hrs:
                                 from datetime import timedelta
-                                expiry_dt = departure_dt + timedelta(hours=subkit_remaining_life_hrs)
-                                expiry_date = expiry_dt.strftime("%d/%m/%Y")
+                                expiry_dt = base_dt + timedelta(hours=subkit_remaining_life_hrs)
+                                expiry_date = fields.Datetime.context_timestamp(self, expiry_dt).strftime("%d/%m/%Y")
                             
                             ambient_expiry_str = f"{expiry_date}{'&nbsp;'*8}{int(round(subkit_remaining_life_hrs / 24))}"
                             r = f"{expiry_date}{'&nbsp;'*8}{int(subkit_remaining_life_hrs)}"
