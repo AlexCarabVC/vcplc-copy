@@ -18,7 +18,7 @@
 
         <!-- Offsets / pitch (mm) -->
         <t t-set="margin_left" t-value="9.7"/>
-        <t t-set="margin_top"  t-value="21.37"/>
+        <t t-set="margin_top"  t-value="18"/>
         
         <!-- FIXED pitch values -->
         <t t-set="pitch_x" t-value="50.8"/>
@@ -60,7 +60,7 @@
             padding: 1mm;
             box-sizing: border-box;
             overflow: hidden;
-            font-size: 5pt;
+            font-size: 7pt;
             line-height: 1.1;
             white-space: normal;
           }
