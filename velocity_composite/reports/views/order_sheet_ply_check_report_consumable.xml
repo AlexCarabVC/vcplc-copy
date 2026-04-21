@@ -511,9 +511,26 @@
         <field name="report_name">velocity_composite.report_order_sheet_ply_check_consumable</field>
         <field name="report_file">velocity_composite.report_order_sheet_ply_check_consumable</field>
         <field name="print_report_name">'Order Sheet (Consumable) - %s' % object.name</field>
-        <field name="binding_model_id" ref="mrp.model_mrp_production" />
+    
+        <!-- ========================= -->
+        <!-- PRINT MENU TOGGLE START   -->
+        <!-- ========================= -->
+    
+        <!-- ❌ REMOVE FROM PRINT MENU -->
+        <field name="binding_model_id" eval="False"/>
+        <field name="binding_type">action</field>
+    
+        <!-- ✅ ADD BACK TO PRINT MENU -->
+        <!--
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
         <field name="binding_type">report</field>
-        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_cons" />
+        -->
+    
+        <!-- ========================= -->
+        <!-- PRINT MENU TOGGLE END     -->
+        <!-- ========================= -->
+    
+        <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_cons"/>
         <field name="multi">True</field>
     </record>
 </odoo>

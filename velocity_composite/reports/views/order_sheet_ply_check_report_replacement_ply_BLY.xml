@@ -65,9 +65,16 @@
                                         <div style="font-size:20px;margin-left:2px;">
                                             <strong>Production Stamps</strong>
                                         </div>
+                                        <div style="position:relative; width:160px; height:40px; margin-left:8px; font-size:30px; font-family:Times; color:#d2d2d2;">
+                                            <span style="position:absolute; left:8px; top:0;"><strong>1</strong></span>
+                                            <!--<span style="position:absolute; left:68px; top:0;"><strong>2</strong></span>-->
+                                            <span style="position:absolute; left:128px; top:0;"><strong>3</strong></span>
+                                        </div>
+                                        <!--
                                         <div style="font-size:30px;font-family:Times;color:#d2d2d2">
                                             <strong>1 &amp;nbsp;&amp;nbsp; 2 &amp;nbsp;&amp;nbsp; 3</strong>
                                         </div>
+                                        -->
                                     </div>
                                     <div class="col-6">
                                         <div style="font-size:20px;">
