@@ -1,13 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-  <template id="subkit_bag_count_document">
+  <!--<template id="subkit_bag_count_document">
     <div class="page vc-label">
       <div class="vc-shift">
         <span class="vc-count" t-esc="'%s of %s' % (label.get('x'), label.get('y'))"/>
       </div>
     </div>
+  </template>-->
+
+  <template id="subkit_bag_count_document">
+    <div class="page vc-label">
+      <div class="vc-shift">
+        <span class="vc-count" t-esc="'%s of %s' % (label.get('x'), label.get('y'))"/>
+        <span class="vc-extra" t-esc="label.get('lot_producing_id') or ''"/>
+        <span class="vc-extra" t-esc="label.get('default_code') or ''"/>
+      </div>
+    </div>
   </template>
+
 
   <template id="subkit_bag_count" name="Subkit Label - Bag Count">
     <t t-call="web.basic_layout">
@@ -16,6 +27,7 @@
         .vc-label { text-align:center !important; padding:0.6mm 0.8mm 0 0.8mm !important; margin:0 !important; }
         .vc-shift { width:100% !important; margin-left:-1.0mm !important; } /* tune: - = left, + = right */
         .vc-count { display:block !important; font-weight:800 !important; line-height:1 !important; white-space:nowrap !important; font-size:88pt !important; }
+        .vc-extra { display:block !important; line-height:1 !important; white-space:nowrap !important; font-size:14pt !important; }
       </style>
 
       <t t-foreach="labels[:-1]" t-as="label">
