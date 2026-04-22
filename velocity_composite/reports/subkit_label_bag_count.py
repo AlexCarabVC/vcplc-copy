@@ -43,6 +43,8 @@ class ReportSubkitLabelBagCount(models.AbstractModel):
                 labels.append({
                     "x": idx,
                     "y": total,
+                    "lot_producing_id": mo.lot_producing_id.name or "",
+                    "default_code": product.default_code or "",
                 })
 
         return {
