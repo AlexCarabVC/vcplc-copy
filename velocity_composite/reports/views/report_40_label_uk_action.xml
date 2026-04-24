@@ -34,4 +34,15 @@
     print_report_name="'Labels - %s' % (object.name or '')"
   />
 
+  <report
+    id="action_report_40_label_uk_no_ambient"
+    model="stock.lot"
+    string="40 Labels (UK Format) - No Ambient Expiry"
+    report_type="qweb-pdf"
+    name="velocity_composite.report_40_label_uk_no_ambient"
+    file="velocity_composite.report_40_label_uk_no_ambient"
+    paperformat="velocity_composite.paperformat_40_label_uk"
+    print_report_name="'Labels No Ambient - %s' % (object.name or '')"
+  />
+  
 </odoo>

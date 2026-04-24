@@ -101,4 +101,84 @@
     </t>
   </template>
 
+
+  <template id="report_40_label_uk_no_ambient" name="40 Label UK (LL40) - No Ambient Expiry">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="lot" t-foreach-index="lot_index">
+  
+        <t t-set="label_w" t-value="45.7"/>
+        <t t-set="label_h" t-value="25.4"/>
+        <t t-set="margin_left" t-value="9.7"/>
+        <t t-set="margin_top"  t-value="18"/>
+        <t t-set="pitch_x" t-value="50.8"/>
+        <t t-set="pitch_y" t-value="26.4"/>
+  
+        <style>
+          @page { size: A4; margin: 0; }
+  
+          html, body,
+          .o_report_layout, .o_report_layout_standard,
+          .article, .page {
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+  
+          .o_report_layout_standard .page,
+          .o_report_layout .page {
+            width: 210mm !important;
+          }
+  
+          .ll40_page {
+            position: relative;
+            width: 210mm;
+            height: 297mm;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden;
+          }
+  
+          .ll40_label {
+            position: absolute;
+            width: 45.7mm;
+            height: 25.4mm;
+            padding: 1mm;
+            box-sizing: border-box;
+            overflow: hidden;
+            font-size: 7pt;
+            line-height: 1.1;
+            white-space: normal;
+          }
+        </style>
+  
+        <div class="page ll40_page">
+          <t t-foreach="range(0, 10)" t-as="row">
+            <t t-foreach="range(0, 4)" t-as="col">
+              <div class="ll40_label"
+                   t-att-style="'left: %0.2fmm; top: %0.2fmm;' % (margin_left + (col * pitch_x), margin_top + (row * pitch_y))">
+  
+                <strong>Product:</strong><br/>
+                <t t-esc="lot.product_id.default_code or ''"/><br/>
+  
+                <strong>Lot/Serial:</strong><br/>
+                <t t-esc="lot.name or ''"/><br/>
+  
+                <strong>Frozen Exp:</strong><br/>
+                <t t-if="lot.expiration_date" t-esc="lot.expiration_date.strftime('%d/%m/%Y')"/>
+                <t t-else="">N/A</t>
+  
+              </div>
+            </t>
+          </t>
+        </div>
+  
+        <t t-if="lot_index + 1 &lt; len(docs)">
+          <div style="page-break-after: always;"></div>
+        </t>
+  
+      </t>
+    </t>
+  </template>
+
+
+  
 </odoo>
