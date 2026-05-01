@@ -129,12 +129,15 @@ class StockBatchPicking(models.Model):
     
             for move in picking.move_ids:
                 product = move.product_id
-                line_number = product.product_tmpl_id.line_number
+                #line_number = product.product_tmpl_id.line_number
+                line_number = move.sale_line_id.vc_line_item
     
                 if not line_number:
                     raise UserError(_(
-                        "Missing Line Number on product '%s' in delivery order '%s'. "
-                        "ASN generation requires all products to have a Line Number."
+                        #"Missing Line Number on product '%s' in delivery order '%s'. "
+                        #"ASN generation requires all products to have a Line Number."
+                        "Missing Line Item on sale order line for product '%s' in delivery order '%s'. "
+                        "ASN generation requires all stock moves to be linked to a sale order line with Line Item populated."
                     ) % (product.display_name, picking.name))
     
                 # If no tracking, write one line with no batch/expiry
