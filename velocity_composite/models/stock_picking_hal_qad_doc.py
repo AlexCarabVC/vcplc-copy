@@ -589,6 +589,7 @@ class StockBatchPicking(models.Model):
                     ["Solvay MTM44-1 Glass", "IPS05-02-002-05", "5", "6380376R", "MTM44-1/GF0903-40%RW"],
                     ["Hysol EA9695 Film Adh.", "IPS10-01-005-02", "6", "6380399L", "EA9695.05/PSF/K/AERO/36X167"],
                     ["Syensqo (Cytec) Surface Master", "IPS10-06-001-06", "9", "6520332V", "SM905M.035PSF36"],
+                    ["Syensqo (Cytec) Surface Master", "IPS10-06-001-06", "10", "", "SM905M.035PSF48"],
                     ["Solvay SM Copper (Light)", "IPS05-12-007-03", "12", "6380379V", "SM905M-68%-ECS73gsm-889mm"],
                     ["Syensqo (Cytec) SM Copper (Heavy)", "IPS05-12-006-02", "11", "6380401U", "SM905M-43%-ECS195gsm-889mm"],
                     ["Loctite Foam Adh.", "IPS10-02-003-01", "9", "6116305H", "EF562"],
