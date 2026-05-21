@@ -114,7 +114,7 @@
                                 <div class="text-center" style="font-size:25px;">
                                     <strong>Cutting Information</strong>
                                 </div>
-                                <div class="row" style="margin-right:5px">
+                                <!--<div class="row" style="margin-right:5px">
                                     <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
                                         <strong>Date</strong>
                                     </div>
@@ -127,7 +127,23 @@
                                     </div>
                                     <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
                                     </div>
+                                </div>-->
+                                <div class="row" style="margin-right:5px">
+                                    <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
+                                        <strong>QTY to Produce</strong>
+                                    </div>
+                                    <div class="border border-dark col-7"
+                                         style="margin-top:10px;
+                                                margin-right:5px;
+                                                height:55px;
+                                                line-height:55px;
+                                                padding-left:10px;">
+                                        <span t-field="o.product_qty"/>
+                                    </div>
                                 </div>
+
+
+                                
                                 <div class="row" style="margin-right:5px">
                                     <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
                                         <strong>Cut Side Up</strong>
@@ -454,7 +470,9 @@
                                     <t t-set="line" t-value="vc_lines[idx]"/>
                                     <td><t t-esc="ply_ref"/></td>
                                     <td class="text-center"><t t-esc="ply_fr"/></td>
-                                    <td class="text-end"><span t-field="line.vc_ply_qty"/></td>
+                                    <td class="text-end">
+                                        <span t-esc="(line.vc_ply_qty or 0.0) * (o.product_qty or 0.0)"/>
+                                    </td>
                                     <td class="text-end">
                                       <span t-field="line.vc_abs_width"/> <span t-field="line.vc_abs_width_uom"/>
                                     </td>
