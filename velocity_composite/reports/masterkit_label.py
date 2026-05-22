@@ -12,23 +12,16 @@ class MasterkitLabelLogic:
     # Helpers: layout sizing
     # ------------------------------------------------------------
     def _hdr_size_for_code(self, mk_code):
-        l = len(mk_code or "")
-        if l <= 16:
-            return "22pt"
-        if l <= 22:
-            return "18pt"
-        if l <= 30:
-            return "15pt"
-        return "13pt"
-
+        return "14pt"
+    
     def _tbl_size_for_rows(self, row_count):
         if row_count <= 10:
-            return "12.0pt"
+            return "9.0pt"
         if row_count <= 14:
-            return "7.0pt"
+            return "8.0pt"
         if row_count <= 18:
-            return "6.4pt"
-        return "5.9pt"
+            return "7.2pt"
+        return "6.6pt"
 
     # ------------------------------------------------------------
     # Helpers: font fitting
@@ -36,12 +29,15 @@ class MasterkitLabelLogic:
     def _fit_pt(self, text, base_pt, min_pt, hard_limit_chars):
         s = (text or "").strip()
         n = len(s)
+
         if n <= hard_limit_chars:
             return base_pt
 
         overflow = n - hard_limit_chars
         span = float(hard_limit_chars) if hard_limit_chars else 1.0
+
         pt = base_pt - (base_pt - min_pt) * min(1.0, overflow / span)
+
         return max(min_pt, round(pt, 2))
 
     # ------------------------------------------------------------
@@ -67,19 +63,24 @@ class MasterkitLabelLogic:
 
         for pl in ply_lines:
             code = self._rf_code(pl)
+
             if not code:
                 continue
 
             if code.startswith("R"):
                 n = code[1:]
+
                 if n.isdigit():
                     max_roll = max(max_roll, int(n))
+
                 continue
 
             if code.startswith("F"):
                 n = code[1:]
+
                 if n.isdigit():
                     max_flat = max(max_flat, int(n))
+
                 continue
 
         return len(ply_lines), max_flat, max_roll
@@ -90,45 +91,78 @@ class MasterkitLabelLogic:
     @api.model
     def _get_report_values(self, docids, data=None):
         docs = self.env["mrp.production"].browse(docids).exists()
+
         doc_data = {}
 
         for doc in docs:
+
+            # ----------------------------------------------------
+            # HEADER DATA
+            # ----------------------------------------------------
+            mo_ref = doc.name or ""
             mk_code = doc.product_id.default_code or ""
+            mk_serial = doc.lot_producing_id.name or ""
+
             hdr_size = self._hdr_size_for_code(mk_code)
 
+            # ----------------------------------------------------
+            # TABLE
+            # ----------------------------------------------------
             moves = doc.move_raw_ids
             tbl_size = self._tbl_size_for_rows(len(moves))
 
+            try:
+                tbl_base_pt = float(tbl_size.replace("pt", ""))
+            except Exception:
+                tbl_base_pt = 7.0
+
             lines = []
+
             for mv in moves:
+
                 prod = mv.product_id
                 tmpl = prod.product_tmpl_id if prod else False
 
                 subkit = prod.vc_cutting_programme or ""
-                material = tmpl.description.strip() if tmpl and tmpl.description else ""
+
+                component_serial = ", ".join(
+                    mv.lot_ids.mapped("name")
+                ) if mv.lot_ids else ""
+
+                material = (
+                    tmpl.description.strip()
+                    if tmpl and tmpl.description
+                    else ""
+                )
 
                 ply_lines = self._get_component_ply_lines(prod)
-                num_piezas, bolsas_plano, bolsas_rollo = self._compute_roll_flat_metrics(ply_lines)
 
-                try:
-                    tbl_base_pt = float(tbl_size.replace("pt", ""))
-                except Exception:
-                    tbl_base_pt = 7.0
+                num_piezas, bolsas_plano, bolsas_rollo = (
+                    self._compute_roll_flat_metrics(ply_lines)
+                )
 
                 lines.append({
                     "subkit": subkit,
+                    "component_serial": component_serial,
                     "material": material,
+
                     "num_piezas": num_piezas,
                     "bolsas_plano": bolsas_plano,
                     "bolsas_rollo": bolsas_rollo,
-                    "subkit_pt": self._fit_pt(subkit, tbl_base_pt, 4.8, 16),
-                    "material_pt": self._fit_pt(material, tbl_base_pt, 5.6, 20),
+
+                    "subkit_pt": tbl_base_pt,
+                    "serial_pt": tbl_base_pt,
+                    "material_pt": tbl_base_pt,
                 })
 
             doc_data[doc.id] = {
+                "mo_ref": mo_ref,
                 "mk_code": mk_code,
+                "mk_serial": mk_serial,
+
                 "hdr_size": hdr_size,
                 "tbl_size": tbl_size,
+
                 "lines": lines,
             }
 
@@ -141,7 +175,7 @@ class MasterkitLabelLogic:
 
 
 # ============================================================
-# SP REPORT (required: unique _name matching report_name)
+# SP REPORT
 # ============================================================
 class ReportMasterkitLabelSP(models.AbstractModel, MasterkitLabelLogic):
     _name = "report.velocity_composite.masterkit_label_sp"
@@ -149,7 +183,7 @@ class ReportMasterkitLabelSP(models.AbstractModel, MasterkitLabelLogic):
 
 
 # ============================================================
-# EN REPORT (required: unique _name matching report_name)
+# EN REPORT
 # ============================================================
 class ReportMasterkitLabelEN(models.AbstractModel, MasterkitLabelLogic):
     _name = "report.velocity_composite.masterkit_label_en"
