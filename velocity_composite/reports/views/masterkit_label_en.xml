@@ -8,7 +8,6 @@
       <field name="model">mrp.production</field>
       <field name="report_type">qweb-pdf</field>
 
-      <!-- IMPORTANT: EN report_name is NEW -->
       <field name="report_name">velocity_composite.masterkit_label_en</field>
       <field name="report_file">velocity_composite.masterkit_label_en</field>
 
@@ -17,7 +16,7 @@
       <field name="binding_type">report</field>
     </record>
 
-    <!-- EN template (English headers) -->
+    <!-- EN template -->
     <template id="masterkit_label_en" name="Masterkit Dymo Label (EN)">
       <t t-call="web.html_container">
 
@@ -26,9 +25,12 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 
         <style><![CDATA[
-          /* Physical page size */
-          @page { size: 152.4mm 101.6mm; margin: 0 !important; }
-
+        
+          @page {
+            size: 152.4mm 101.6mm;
+            margin: 0 !important;
+          }
+        
           html, body {
             width: 100% !important;
             height: 100% !important;
@@ -38,8 +40,7 @@
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
-
-          /* Nuke Odoo report layout constraints */
+        
           .o_report_layout,
           .o_report_layout_standard,
           .o_report_layout .article,
@@ -54,8 +55,7 @@
             padding: 0 !important;
             overflow: hidden !important;
           }
-
-          /* Our label root */
+        
           .vc_label_page,
           .vc_label_wrap {
             width: 100% !important;
@@ -65,116 +65,160 @@
             box-sizing: border-box !important;
             font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
           }
-
-          /* Header */
+        
+          /* =========================================================
+             HEADER
+          ========================================================= */
+        
           .vc_header {
             font-weight: 700;
-            line-height: 1.0;
-            white-space: nowrap;
-            overflow: hidden;
-            padding: 0.6mm 0.6mm 0 0.6mm;
+            font-size: 13pt !important;
+            line-height: 1.08;
+            padding: 1.5mm 2mm 0.5mm 2mm;
             box-sizing: border-box;
           }
-
-          /* Grid */
+        
+          .vc_header_line {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.2mm;
+          }
+        
+          /* =========================================================
+             GRID
+          ========================================================= */
+        
           .vc_grid {
             width: 100% !important;
-            margin: 0.8mm 0 0 0 !important;
-            line-height: 1.28;
+            margin: 2.5mm 0 0 0 !important;
+            line-height: 1.15;
+            font-size: 8.2pt;
           }
-
-          .vc_row { width: 100% !important; clear: both; }
-
-          /* Default cells (DATA rows): single-line with ellipsis */
+        
+          .vc_row {
+            width: 100% !important;
+            clear: both;
+          }
+        
           .vc_cell {
             float: left;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            padding: 0 0.2mm;
+            padding: 0 0.5mm;
             box-sizing: border-box;
           }
-
-          /* Column widths */
-          .col-subkit { width: 35%; }
-          .col-refmat { width: 35%; }
+        
+          /* =========================================================
+             COLUMN WIDTHS
+          ========================================================= */
+        
+          .col-subkit { width: 27%; }
+          .col-serial { width: 13%; }
+          .col-refmat { width: 30%; }
           .col-total  { width: 10%; }
           .col-flat   { width: 10%; }
           .col-roll   { width: 10%; }
-
-          /* Horizontal alignment (headers + data) */
+        
+          /* =========================================================
+             ALIGNMENT
+          ========================================================= */
+        
           .col-subkit,
-          .col-refmat { text-align: left; }
-
+          .col-refmat {
+            text-align: left;
+          }
+        
+          .col-serial {
+            text-align: center;
+          }
+        
           .col-total,
           .col-flat,
-          .col-roll { text-align: center; }
-
-          /* Header row: wkhtmltopdf-safe vertical centering */
+          .col-roll {
+            text-align: center;
+          }
+        
+          /* =========================================================
+             TABLE HEADER
+          ========================================================= */
+        
           .vc_row_header {
             display: table !important;
             width: 100% !important;
             table-layout: fixed !important;
-            min-height: 16mm !important;
+            min-height: 8mm !important;
+            margin-bottom: 1.2mm;
           }
-
+        
           .vc_row_header .vc_cell {
             float: none !important;
             display: table-cell !important;
             vertical-align: middle !important;
-            height: 16mm !important;
-
+        
+            height: 8mm !important;
+        
             font-weight: 700;
-            font-size: 11pt;
-            line-height: 1.1;
-
-            white-space: normal !important;
-            overflow: visible !important;
-            text-overflow: clip !important;
-            overflow-wrap: anywhere !important;
-            word-break: normal !important;
-
-            padding-top: 0 !important;
-            padding-bottom: 0 !important;
-          }
-
-          /* Center ONLY the header labels for Sub-Kit and Material */
-          .vc_row_header .col-subkit,
-          .vc_row_header .col-refmat {
-            text-align: center !important;
-          }
-
-          /* DATA rows: Sub-Kit + Material must stay single-line */
-          .vc_grid .vc_row:not(.vc_row_header) .col-subkit,
-          .vc_grid .vc_row:not(.vc_row_header) .col-refmat {
+            font-size: 8.4pt !important;
+            line-height: 1.05;
+        
             white-space: nowrap !important;
             overflow: hidden !important;
             text-overflow: ellipsis !important;
+        
+            padding: 0 0.5mm !important;
+        
+            text-align: center !important;
           }
-
-          /* DATA rows: table layout so all columns share a single row box and align vertically */
+        
+          /* =========================================================
+             DATA ROWS
+          ========================================================= */
+        
           .vc_grid .vc_row:not(.vc_row_header) {
             display: table !important;
             width: 100% !important;
             table-layout: fixed !important;
           }
-
-          /* DATA row cells: true vertical centering (wkhtml-safe) */
+        
           .vc_grid .vc_row:not(.vc_row_header) .vc_cell {
             float: none !important;
             display: table-cell !important;
             vertical-align: middle !important;
-
-            padding-top: 0.8mm !important;
-            padding-bottom: 0.8mm !important;
+        
+            font-size: 8.2pt !important;
+            font-weight: 400 !important;
+            line-height: 1.15 !important;
+        
+            padding-top: 0.45mm !important;
+            padding-bottom: 0.45mm !important;
           }
-
-          /* Clear div is not needed in table rows; hide it to avoid wkhtml table artifacts */
+        
+          .vc_grid .vc_row:not(.vc_row_header) .col-serial {
+            text-align: center !important;
+          }
+        
+          .vc_grid .vc_row:not(.vc_row_header) .col-total,
+          .vc_grid .vc_row:not(.vc_row_header) .col-flat,
+          .vc_grid .vc_row:not(.vc_row_header) .col-roll {
+            text-align: center !important;
+          }
+        
+          /* =========================================================
+             CLEANUP
+          ========================================================= */
+        
           .vc_grid .vc_row .vc_clear {
             display: none !important;
           }
-
-          .vc_clear { clear: both; height: 0; line-height: 0; }
+        
+          .vc_clear {
+            clear: both;
+            height: 0;
+            line-height: 0;
+          }
+        
         ]]></style>
 
         <t t-set="doc" t-value="docs and docs[0] or None"/>
@@ -186,8 +230,22 @@
             <t t-set="mk_code" t-value="d.get('mk_code') or ''"/>
             <t t-set="hdr_size" t-value="d.get('hdr_size') or '18pt'"/>
 
+            <!-- HEADER -->
             <div class="vc_header" t-att-style="'font-size:%s;' % hdr_size">
-              <span>Master-Kit : </span><span t-esc="mk_code"/>
+
+              <div class="vc_header_line">
+                <span t-esc="d.get('mo_ref') or ''"/>
+              </div>
+
+              <div class="vc_header_line">
+                <span>Master-Kit : </span>
+                <span t-esc="mk_code"/>
+              </div>
+
+              <div class="vc_header_line">
+                <span t-esc="d.get('mk_serial') or ''"/>
+              </div>
+
             </div>
 
             <t t-set="tbl_size" t-value="d.get('tbl_size') or '7.0pt'"/>
@@ -195,31 +253,66 @@
 
             <div class="vc_grid" t-att-style="'font-size:%s;' % tbl_size">
 
+              <!-- HEADER ROW -->
               <div class="vc_row vc_row_header">
-                <div class="vc_cell col-subkit">Sub-Kit</div>
-                <div class="vc_cell col-refmat">Material</div>
-                <div class="vc_cell col-total">Plies</div>
-                <div class="vc_cell col-flat">Flats</div>
-                <div class="vc_cell col-roll">Rolls</div>
+
+                <div class="vc_cell col-subkit">
+                  Sub-Kit
+                </div>
+
+                <div class="vc_cell col-serial">
+                  Serial
+                </div>
+
+                <div class="vc_cell col-refmat">
+                  Material
+                </div>
+
+                <div class="vc_cell col-total">
+                  Plies
+                </div>
+
+                <div class="vc_cell col-flat">
+                  Flats
+                </div>
+
+                <div class="vc_cell col-roll">
+                  Rolls
+                </div>
+
                 <div class="vc_clear"></div>
               </div>
 
+              <!-- DATA -->
               <t t-foreach="lines" t-as="l">
+
                 <div class="vc_row">
 
                   <div class="vc_cell col-subkit"
                        t-att-style="'font-size:%spt;' % (l.get('subkit_pt') or 7.0)"
                        t-esc="l.get('subkit')"/>
 
+                  <div class="vc_cell col-serial"
+                       t-att-style="'font-size:%spt;' % (l.get('serial_pt') or 7.0)"
+                       t-esc="l.get('component_serial')"/>
+
                   <div class="vc_cell col-refmat"
                        t-att-style="'font-size:%spt;' % (l.get('material_pt') or 7.0)"
                        t-esc="l.get('material')"/>
 
-                  <div class="vc_cell col-total"  t-esc="l.get('num_piezas')"/>
-                  <div class="vc_cell col-flat"   t-esc="l.get('bolsas_plano')"/>
-                  <div class="vc_cell col-roll"   t-esc="l.get('bolsas_rollo')"/>
+                  <div class="vc_cell col-total"
+                       t-esc="l.get('num_piezas')"/>
+
+                  <div class="vc_cell col-flat"
+                       t-esc="l.get('bolsas_plano')"/>
+
+                  <div class="vc_cell col-roll"
+                       t-esc="l.get('bolsas_rollo')"/>
+
                   <div class="vc_clear"></div>
+
                 </div>
+
               </t>
 
             </div>
