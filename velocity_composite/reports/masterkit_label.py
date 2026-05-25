@@ -101,6 +101,11 @@ class MasterkitLabelLogic:
             # ----------------------------------------------------
             mo_ref = doc.name or ""
             mk_code = doc.product_id.default_code or ""
+            mk_customer_part = (
+                doc.product_id.description_sale
+                or doc.product_id.product_tmpl_id.description_sale
+                or ""
+            )
             mk_serial = doc.lot_producing_id.name or ""
 
             hdr_size = self._hdr_size_for_code(mk_code)
@@ -123,7 +128,7 @@ class MasterkitLabelLogic:
                 prod = mv.product_id
                 tmpl = prod.product_tmpl_id if prod else False
 
-                subkit = prod.vc_cutting_programme or ""
+                subkit = prod.default_code or ""
 
                 component_serial = ", ".join(
                     mv.lot_ids.mapped("name")
@@ -158,6 +163,7 @@ class MasterkitLabelLogic:
             doc_data[doc.id] = {
                 "mo_ref": mo_ref,
                 "mk_code": mk_code,
+                "mk_customer_part": mk_customer_part,
                 "mk_serial": mk_serial,
 
                 "hdr_size": hdr_size,
