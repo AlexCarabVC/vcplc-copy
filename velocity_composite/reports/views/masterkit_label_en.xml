@@ -114,9 +114,9 @@
              COLUMN WIDTHS
           ========================================================= */
         
-          .col-subkit { width: 27%; }
+          .col-subkit { width: 20%; }
           .col-serial { width: 13%; }
-          .col-refmat { width: 30%; }
+          .col-refmat { width: 37%; }
           .col-total  { width: 10%; }
           .col-flat   { width: 10%; }
           .col-roll   { width: 10%; }
@@ -236,14 +236,17 @@
               <div class="vc_header_line">
                 <span t-esc="d.get('mo_ref') or ''"/>
               </div>
-
-              <div class="vc_header_line">
-                <span>Master-Kit : </span>
-                <span t-esc="mk_code"/>
-              </div>
-
+              
               <div class="vc_header_line">
                 <span t-esc="d.get('mk_serial') or ''"/>
+              </div>
+              
+              <div class="vc_header_line">
+                <span t-esc="mk_code"/>
+              </div>
+              
+              <div class="vc_header_line">
+                <span t-esc="d.get('mk_customer_part') or ''"/>
               </div>
 
             </div>
