@@ -135,10 +135,10 @@
           ========================================================= */
         
           .col-subkit { width: 25%; }
-          .col-refmat { width: 45%; }
-          .col-total  { width: 10%; }
-          .col-flat   { width: 10%; }
-          .col-roll   { width: 10%; }
+          .col-refmat { width: 39%; }
+          .col-total  { width: 12%; }
+          .col-flat   { width: 12%; }
+          .col-roll   { width: 12%; }
         
           /* =========================================================
              ALIGNMENT
@@ -273,7 +273,7 @@
                 </div>
 
                 <div class="vc_cell col-total">
-                  N&#186; Piezas
+                  N&#186; Total Piezas
                 </div>
 
                 <div class="vc_cell col-flat">
