@@ -247,6 +247,10 @@
             <div class="vc_header" t-att-style="'font-size:%s;' % hdr_size">
 
               <div class="vc_header_line">
+                <span t-esc="d.get('mo_ref') or ''"/>
+              </div>
+
+              <div class="vc_header_line">
                 <span>Master-Kit:</span>
               </div>
 
