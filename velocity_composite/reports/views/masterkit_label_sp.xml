@@ -254,6 +254,10 @@
                 <span t-esc="mk_code"/>
               </div>
 
+              <div class="vc_header_line">
+                <span t-esc="d.get('mk_customer_part') or ''"/>
+              </div>
+
             </div>
 
             <t t-set="tbl_size" t-value="d.get('tbl_size') or '7.0pt'"/>
