@@ -69,11 +69,6 @@
                                             <!--<span style="position:absolute; left:68px; top:0;"><strong>2</strong></span>-->
                                             <span style="position:absolute; left:128px; top:0;"><strong>3</strong></span>
                                         </div>
-                                        <!--
-                                        <div style="font-size:30px;font-family:Times;color:#d2d2d2">
-                                            <strong>1 &amp;nbsp;&amp;nbsp; 2 &amp;nbsp;&amp;nbsp; 3</strong>
-                                        </div>
-                                        -->
                                     </div>
                                     <div class="col-6">
                                         <div style="font-size:20px;">
@@ -114,20 +109,6 @@
                                 <div class="text-center" style="font-size:25px;">
                                     <strong>Cutting Information</strong>
                                 </div>
-                                <!--<div class="row" style="margin-right:5px">
-                                    <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
-                                        <strong>Date</strong>
-                                    </div>
-                                    <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
-                                    </div>
-                                </div>
-                                <div class="row" style="margin-right:5px">
-                                    <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
-                                        <strong>Time</strong>
-                                    </div>
-                                    <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
-                                    </div>
-                                </div>-->
                                 <div class="row" style="margin-right:5px">
                                     <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
                                         <strong>QTY to Produce</strong>
@@ -141,28 +122,12 @@
                                         <span t-field="o.product_qty"/>
                                     </div>
                                 </div>
-
-
-                                
                                 <div class="row" style="margin-right:5px">
                                     <div class="col-5 text-start" style="font-size:20px;margin-top:10px;margin-left:5px">
                                         <strong>Cut Side Up</strong>
                                     </div>
                                     <div class="border border-dark col-7" style="margin-top:10px;margin-right:5px">
                                         <span t-field="o.product_id.product_tmpl_id.vc_cut_side_up" style="font-size:14px;"/>
-                                    </div>
-                                </div>
-                                <div class="row" style="margin-right:5px; margin-top:10px;">
-                                    <div class="col-5 text-start" style="font-size:20px; margin-top:10px; margin-left:5px;">
-                                        <strong>Ply Count</strong>
-                                    </div>
-                                    <div class="border border-dark col-7" style="margin-top:10px; margin-right:5px; padding:10px;">
-                                        <t t-if="o.product_id.product_tmpl_id.vc_ply_count">
-                                            <span t-field="o.product_id.product_tmpl_id.vc_ply_count" />
-                                        </t>
-                                        <t t-else="">
-                                            <span>Not Available</span>
-                                        </t>
                                     </div>
                                 </div>
                             </div>
@@ -210,24 +175,16 @@
                     <table class="table table-bordered" style="width:100%;border:1px solid black;">
                         <tr style="height:95px;">
                             <td style="width:192px;padding:40px;">
-                                <span>
-                                    Material Batch Label
-                                </span>
+                                <span>Material Batch Label</span>
                             </td>
                             <td style="width:192px;padding:40px;">
-                                <span>
-                                    Material Batch Label
-                                </span>
+                                <span>Material Batch Label</span>
                             </td>
                             <td style="width:192px;padding:40px;">
-                                <span>
-                                    Material Batch Label
-                                </span>
+                                <span>Material Batch Label</span>
                             </td>
                             <td style="width:192px;padding:40px;">
-                                <span>
-                                    Material Batch Label
-                                </span>
+                                <span>Material Batch Label</span>
                             </td>
                         </tr>
                     </table>
@@ -235,7 +192,6 @@
                     </div>
                     <div class="row">
                         <div class="col-6">
-                            <!-- AC NEW -->
                             <div class="row" style="padding-left:30px;padding-right:20px;">
                                 <div class="col-9" style="margin-top:5px;">
                                     <div style="margin-bottom:2px;">
@@ -248,33 +204,26 @@
                                         <strong>Date:</strong>
                                         <span t-esc="current_date" style="margin-left:5px;"></span>
                                     </div>
-                                    <!-- AC NEW -->  
-                                    <strong>Part
-                                        no:</strong>&amp;nbsp;&amp;nbsp;<span
+                                    <strong>Part no:</strong>&amp;nbsp;&amp;nbsp;<span
                                         t-field="o.product_id.vc_customer_part_no" /><br />
-                                    <strong>
-                                        Project:</strong>&amp;nbsp;&amp;nbsp;<span
+                                    <strong>Project:</strong>&amp;nbsp;&amp;nbsp;<span
                                         t-field="o.product_id.vc_projectcode" /><br />
-                                    
-                                    <!-- DESC -->
                                     <div style="margin:0; padding:0;">
                                         <strong>Desc.:</strong> <span t-esc="o.product_id.name"/>
                                     </div>
-                                    
-                                    <!-- CUST MASTER KIT REF -->
                                     <div style="margin:0; padding:0;">
                                         <strong>Cust Master Kit Ref</strong><br/>
                                         <span t-field="o.product_id.description_sale"/>
                                     </div>
                                 </div>
-                                <div class="col-3" style="margin-top:10px;"> <!-- AC NEW -->
+                                <div class="col-3" style="margin-top:10px;">
                                     <label>Kitted by</label>
-                                    <div style="height: 70px; width: 70px; border: 1px solid black; margin-top:10px;" /> <!-- AC NEW -->
+                                    <div style="height: 70px; width: 70px; border: 1px solid black; margin-top:10px;" />
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6" style="margin-left:10px; margin-top:10px;"> <!-- AC NEW -->
-                            <div class="row" style="margin-left:5px;"> <!-- AC NEW -->
+                        <div class="col-6" style="margin-left:10px; margin-top:10px;">
+                            <div class="row" style="margin-left:5px;">
                                 <div class="col-5">
                                     <div><strong>S/N:</strong>&amp;nbsp;<span t-field="o.lot_producing_id.name" /></div>
                                 </div>
@@ -287,26 +236,18 @@
                                    style="width:100%;border:1px solid black;">
                                 <tr style="height:95px;">
                                     <td style="width:192px;padding:40px;">
-                                        <span>
-                                            Material Batch Label
-                                        </span>
+                                        <span>Material Batch Label</span>
                                     </td>
                                     <td style="width:192px;padding:40px;">
-                                        <span>
-                                            Material Batch Label
-                                        </span>
+                                        <span>Material Batch Label</span>
                                     </td>
                                 </tr>
                                 <tr style="height:95px;">
                                     <td style="width:192px;padding:40px;">
-                                        <span>
-                                            Material Batch Label
-                                        </span>
+                                        <span>Material Batch Label</span>
                                     </td>
                                     <td style="width:192px;padding:40px;">
-                                        <span>
-                                            Material Batch Label
-                                        </span>
+                                        <span>Material Batch Label</span>
                                     </td>
                                 </tr>
                             </table>
@@ -352,9 +293,7 @@
                             <div class="col-12">
                                 <div class="row">
                                     <div class="col-2">
-                                        <strong style="font-size:18px;">
-                                            Kit Ref.
-                                        </strong>
+                                        <strong style="font-size:18px;">Kit Ref.</strong>
                                     </div>
                                     <div class="col-4"
                                          style="border:1px solid black;margin-bottom:5px;padding:3px;">
@@ -371,9 +310,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-2">
-                                        <strong style="font-size:18px;">
-                                            Part No.
-                                        </strong>
+                                        <strong style="font-size:18px;">Part No.</strong>
                                     </div>
                                     <div class="col-4"
                                          style="border:1px solid black; margin-bottom:5px;padding:3px;">
@@ -415,7 +352,6 @@
                                                 </t>
                                             </tbody>
                                         </table>
-
                                     </div>
                                 </div>
                                 <div class="row" style="margin-right:5px; margin-top:5px;">
@@ -430,10 +366,7 @@
                         </div>
                     </div>
                     <hr />
-                    <!-- (large commented block kept exactly as provided) -->
 
-                    
-                    <!---->
                     <t t-set="ply_ids" t-value="list(o.get_ply_ref()['ply_ids'])"/>
                     <t t-set="ply_ids_count" t-value="len(ply_ids)"/>
                     
@@ -441,59 +374,52 @@
                     <t t-set="vc_count" t-value="len(vc_lines)"/>
                     
                     <t t-set="row_count" t-value="min(ply_ids_count, vc_count)"/>
+                    <t t-set="ROWS_PER_TABLE" t-value="20"/>
                     
-                    <t t-set="ROWS_PER_COL" t-value="25"/>
-                    
-                    <t t-set="ROWS_PER_PAGE" t-value="ROWS_PER_COL * 2"/>
-                    
-                    <t t-foreach="range(0, -(-row_count // ROWS_PER_PAGE))" t-as="page">
-                      <div class="row" style="margin-top:10px;">
-                        <t t-foreach="[0, ROWS_PER_COL]" t-as="col_offset">
-                          <div class="col-6" style="padding:5px;">
-                            <table class="table table-sm table-bordered" style="font-size:12px; border:1px solid black;">
-                              <thead>
-                                <tr>
-                                  <th>Ply Ref</th>
-                                  <th>F/R</th>
-                                  <th class="text-end">Qty</th>
-                                  <th class="text-end">Width</th>
-                                  <th class="text-end">Length</th>
-                                  <th class="text-center">✓</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <t t-foreach="range(0, ROWS_PER_COL)" t-as="i">
-                                  <t t-set="idx" t-value="page*ROWS_PER_PAGE + col_offset + i"/>
-                                  <tr t-if="idx &lt; row_count">
-                                    <t t-set="ply_ref" t-value="ply_ids[idx][1]"/>
-                                    <t t-set="ply_fr"  t-value="ply_ids[idx][0]"/>
-                                    <t t-set="line" t-value="vc_lines[idx]"/>
-                                    <td><t t-esc="ply_ref"/></td>
-                                    <td class="text-center"><t t-esc="ply_fr"/></td>
-                                    <td class="text-end">
-                                        <span t-esc="(line.vc_ply_qty or 0.0) * (o.product_qty or 0.0)"/>
-                                    </td>
-                                    <td class="text-end">
-                                      <span t-field="line.vc_abs_width"/> <span t-field="line.vc_abs_width_uom"/>
-                                    </td>
-                                    <td class="text-end">
-                                      <span t-field="line.vc_abs_length"/> <span t-field="line.vc_abs_length_uom"/>
-                                    </td>
-                                    <td></td>
-                                  </tr>
-                                  <tr t-if="idx &gt;= row_count">
-                                    <td>&#160;</td><td></td><td></td><td></td><td></td><td></td>
-                                  </tr>
-                                </t>
-                              </tbody>
-                            </table>
-                          </div>
-                        </t>
+                    <div class="row" style="margin-top:10px;">
+                      <div class="col-12" style="padding:5px;">
+                        <table class="table table-sm table-bordered" style="font-size:12px; border:1px solid black; width:100%;">
+                          <thead>
+                            <tr>
+                              <th>Ply Ref</th>
+                              <th>F/R</th>
+                              <th class="text-end">Kit Ply QTY</th>
+                              <th class="text-end">MO Ply QTY</th>
+                              <th class="text-end">Width</th>
+                              <th class="text-end">Length</th>
+                              <th class="text-center">✓</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <t t-foreach="range(0, ROWS_PER_TABLE)" t-as="i">
+                              <tr t-if="i &lt; row_count">
+                                <t t-set="ply_ref" t-value="ply_ids[i][1]"/>
+                                <t t-set="ply_fr"  t-value="ply_ids[i][0]"/>
+                                <t t-set="line" t-value="vc_lines[i]"/>
+                                <td><t t-esc="ply_ref"/></td>
+                                <td class="text-center"><t t-esc="ply_fr"/></td>
+                                <td class="text-end">
+                                  <span t-esc="line.vc_ply_qty or 0.0"/>
+                                </td>
+                                <td class="text-end">
+                                  <span t-esc="(line.vc_ply_qty or 0.0) * (o.product_qty or 0.0)"/>
+                                </td>
+                                <td class="text-end">
+                                  <span t-field="line.vc_abs_width"/> <span t-field="line.vc_abs_width_uom"/>
+                                </td>
+                                <td class="text-end">
+                                  <span t-field="line.vc_abs_length"/> <span t-field="line.vc_abs_length_uom"/>
+                                </td>
+                                <td></td>
+                              </tr>
+                              <tr t-if="i &gt;= row_count">
+                                <td>&#160;</td><td></td><td></td><td></td><td></td><td></td><td></td>
+                              </tr>
+                            </t>
+                          </tbody>
+                        </table>
                       </div>
-                      <div style="page-break-before:always;"></div>
-                    </t>
-
-                    <!---->
+                    </div>
 
                 </div>
             </t>
@@ -520,7 +446,7 @@
     </template>
 
     <record id="paperformat_order_sheet_ply_check_cons_BLY" model="report.paperformat">
-        <field name="name">Order Sheet and Ply Check (BLY)</field>
+        <field name="name">Order Sheet and Ply Check (Consumable) (US)</field>
         <field name="default" eval="True" />
         <field name="format">A4</field>
         <field name="page_height">0</field>
@@ -536,12 +462,12 @@
     </record>
 
     <record id="action_report_order_sheet_ply_check_consumable_BLY" model="ir.actions.report">
-        <field name="name">Order Sheet and Ply Check (Consumable) (BLY)</field>
+        <field name="name">Order Sheet and Ply Check (Consumable) (US)</field>
         <field name="model">mrp.production</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">velocity_composite.report_order_sheet_ply_check_consumable_BLY</field>
         <field name="report_file">velocity_composite.report_order_sheet_ply_check_consumable_BLY</field>
-        <field name="print_report_name">'Order Sheet (Consumable) (BLY) - %s' % object.name</field>
+        <field name="print_report_name">'Order Sheet and Ply Check (Consumable) (US) - %s' % object.name</field>
         <field name="binding_model_id" ref="mrp.model_mrp_production" />
         <field name="binding_type">report</field>
         <field name="paperformat_id" ref="velocity_composite.paperformat_order_sheet_ply_check_cons_BLY" />
