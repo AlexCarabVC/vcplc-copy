@@ -119,7 +119,7 @@
                                                 height:55px;
                                                 line-height:55px;
                                                 padding-left:10px;">
-                                        <span t-field="o.product_qty"/>
+                                        <span t-esc="int(o.product_qty or 0)"/>
                                     </div>
                                 </div>
                                 <div class="row" style="margin-right:5px">
