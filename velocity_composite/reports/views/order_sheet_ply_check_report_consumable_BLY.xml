@@ -402,7 +402,7 @@
                                   <span t-esc="line.vc_ply_qty or 0.0"/>
                                 </td>
                                 <td class="text-end">
-                                  <span t-esc="(line.vc_ply_qty or 0.0) * (o.product_qty or 0.0)"/>
+                                  <span t-esc="int((line.vc_ply_qty or 0.0) * (o.product_qty or 0.0))"/>
                                 </td>
                                 <td class="text-end">
                                   <span t-field="line.vc_abs_width"/> <span t-field="line.vc_abs_width_uom"/>
