@@ -218,4 +218,18 @@ class Lots(models.Model):
             "url": f"/velocity_composite/roll_passport?{query}",
             "target": "new",
         }
+
+
+    def action_print_roll_passport_us(self):
+        lot_ids = ",".join(str(lot_id) for lot_id in self.ids)
+        query = url_encode({
+            "lot_ids": lot_ids,
+            "paper": "letter",
+        })
     
+        return {
+            "type": "ir.actions.act_url",
+            "url": f"/velocity_composite/roll_passport_us?{query}",
+            "target": "new",
+        }
+
