@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="paperformat_40_label_us" model="report.paperformat">
+    <field name="name">US Letter 40 Labels - 4 x 10</field>
+    <field name="default" eval="False"/>
+    <field name="format">Letter</field>
+    <field name="orientation">Portrait</field>
+
+    <!-- Hard zero margins: offsets are controlled inside the QWeb template in mm -->
+    <field name="margin_top">0</field>
+    <field name="margin_bottom">0</field>
+    <field name="margin_left">0</field>
+    <field name="margin_right">0</field>
+
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+    <field name="disable_shrinking" eval="True"/>
+    <field name="dpi">96</field>
+  </record>
+
+  <report
+    id="action_report_40_label_us"
+    model="stock.lot"
+    string="40 Labels (US Format)"
+    report_type="qweb-pdf"
+    name="velocity_composite.report_40_label_us"
+    file="velocity_composite.report_40_label_us"
+    paperformat="velocity_composite.paperformat_40_label_us"
+    print_report_name="'Labels US - %s' % (object.name or '')"
+  />
+
+</odoo>
