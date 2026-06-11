@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <template id="report_40_label_us" name="40 Label US (Letter) - No Ambient Expiry">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="lot" t-foreach-index="lot_index">
+
+        <!-- US Letter 40-up constants (mm): 4 columns x 10 rows -->
+        <t t-set="label_w" t-value="50.8"/>
+        <t t-set="label_h" t-value="25.4"/>
+
+        <!-- Letter sheet: 8.5 x 11 in = 215.9 x 279.4 mm.
+             4 labels across x 2 in wide = 8 in, leaving 0.25 in each side.
+             10 labels down x 1 in high = 10 in, leaving 0.5 in top/bottom. -->
+        <t t-set="margin_left" t-value="6.35"/>
+        <t t-set="margin_top"  t-value="12.7"/>
+        <t t-set="pitch_x" t-value="51.8"/>
+        <t t-set="pitch_y" t-value="26.4"/>
+
+        <style>
+          @page {
+            size: Letter;
+            margin: 0;
+          }
+
+          html, body,
+          .o_report_layout, .o_report_layout_standard,
+          .article, .page {
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+
+          .o_report_layout_standard .page,
+          .o_report_layout .page {
+            width: 215.9mm !important;
+          }
+
+          .us40_page {
+            position: relative;
+            width: 215.9mm;
+            height: 279.4mm;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden;
+          }
+
+          .us40_label {
+            position: absolute;
+            width: 50.8mm;
+            height: 25.4mm;
+            padding: 1mm;
+            box-sizing: border-box;
+            overflow: hidden;
+            font-size: 7pt;
+            line-height: 1.1;
+            white-space: normal;
+          }
+        </style>
+
+        <div class="page us40_page">
+          <t t-foreach="range(0, 10)" t-as="row">
+            <t t-foreach="range(0, 4)" t-as="col">
+              <div class="us40_label"
+                   t-att-style="'left: %0.2fmm; top: %0.2fmm;' % (margin_left + (col * pitch_x), margin_top + (row * pitch_y))">
+
+                <strong>Product:</strong><br/>
+                <t t-esc="lot.product_id.default_code or ''"/><br/>
+
+                <strong>Lot/Serial:</strong><br/>
+                <t t-esc="lot.name or ''"/><br/>
+
+                <strong>Frozen Exp:</strong><br/>
+                <t t-if="lot.expiration_date" t-esc="lot.expiration_date.strftime('%d/%m/%Y')"/>
+                <t t-else="">N/A</t>
+
+              </div>
+            </t>
+          </t>
+        </div>
+
+        <t t-if="lot_index + 1 &lt; len(docs)">
+          <div style="page-break-after: always;"></div>
+        </t>
+
+      </t>
+    </t>
+  </template>
+
+</odoo>

@@ -105,6 +105,8 @@
         'reports/views/finished_goods_dymolabel_report.xml',
         'reports/views/report_40_label_uk.xml',
         'reports/views/report_40_label_uk_action.xml',
+        'reports/views/report_40_label_us.xml',
+        'reports/views/report_40_label_us_action.xml',
         'views/menu_items.xml',
         'views/res_partner_views.xml',
         'views/res_bank_views.xml',
