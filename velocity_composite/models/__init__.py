@@ -15,6 +15,7 @@ from . import stock_move_line
 from . import mrp_nest
 from . import mrp_production
 from . import stock_picking
+from . import stock_picking_general_doc
 from . import stock_picking_saf_delivery_doc
 from . import stock_picking_bcl_delivery_doc
 from . import stock_picking_rlc_delivery_doc
