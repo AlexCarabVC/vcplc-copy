@@ -84,6 +84,16 @@
                         class="oe_highlight"
                         attrs="{'invisible': [('picking_type_code', '!=', 'outgoing')]}"/>
             </xpath>
+
+            <!-- Add GENERAL Delivery Docs Report Button in Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_generate_general_doc_pdf"
+                        string="Generate GENERAL Delivery PDF"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': [('picking_type_code', '!=', 'outgoing')]}"/>
+            </xpath>
+            
         </field>
     </record>
 </odoo>
