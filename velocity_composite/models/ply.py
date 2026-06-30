@@ -53,14 +53,13 @@ class Ply(models.Model):
 
     def update_dimensions(self):
         for record in self:
-            if record.name:
-                record.vc_surface_area = record.name.vc_surface_area
-                record.vc_abs_length = record.name.vc_abs_length
-                record.vc_abs_width = record.name.vc_abs_width
-                record.vc_abs_length_uom = record.name.vc_abs_length_uom
-                record.vc_abs_width_uom = record.name.vc_abs_width_uom
-                record.vc_surface_area_uom = record.name.vc_surface_area_uom
-                record.vc_abs_area_uom = record.name.vc_abs_area_uom
+            record.vc_surface_area = record.name.vc_surface_area
+            record.vc_abs_length = record.name.vc_abs_length
+            record.vc_abs_width = record.name.vc_abs_width
+            record.vc_abs_length_uom = record.name.vc_abs_length_uom
+            record.vc_abs_width_uom = record.name.vc_abs_width_uom
+            record.vc_surface_area_uom = record.name.vc_surface_area_uom
+            record.vc_abs_area_uom = record.name.vc_abs_area_uom
 
 
 # { AC
