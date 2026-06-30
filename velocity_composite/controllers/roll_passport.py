@@ -28,22 +28,16 @@ class RollPassportController(http.Controller):
             return request.not_found()
 
         # Validate that none of the selected lots are currently in a freezer
-        freezer_lots = []
-        for lot in lots:
-            freezer_quants = lot.quant_ids.filtered(
-                lambda q: q.quantity > 0 and q.location_id and q.location_id.vc_is_freezer
-            )
-            if freezer_quants:
-                freezer_lots.append(lot.name)
+        freezer_lots = self._get_lots_in_freezer(lots)
 
         if freezer_lots:
             if len(freezer_lots) == 1:
                 raise UserError(
-                    f'Lot/Serial Number "{freezer_lots[0]}" is currently located in a Freezer. '
+                    f'Lot/Serial Number "{freezer_lots[0].name}" is currently located in a Freezer. '
                     "Passport Printing cannot be performed for items that are in a freezer."
                 )
             else:
-                lot_list = ", ".join(f'"{lot_name}"' for lot_name in freezer_lots)
+                lot_list = ", ".join(f'"{lot_name}"' for lot_name in freezer_lots.mapped("name"))
                 raise UserError(
                     f"The following Lot/Serial Numbers are currently located in a Freezer: {lot_list}. "
                     "Passport Printing cannot be performed for items that are in a freezer."
@@ -86,6 +80,22 @@ class RollPassportController(http.Controller):
                 ("Content-Disposition", f'inline; filename="{filename}"'),
             ],
         )
+
+    def _get_lots_in_freezer(self, lots):
+        """Return a recordset of lots that currently have on-hand stock
+        in a freezer-flagged internal location.
+
+        Uses a direct stock.quant search (rather than lot.quant_ids,
+        which can reflect stale/cached or split quant data) so the
+        result always matches the lot's true current on-hand state.
+        """
+        quants = request.env["stock.quant"].search([
+            ("lot_id", "in", lots.ids),
+            ("location_id.vc_is_freezer", "=", True),
+            ("location_id.usage", "=", "internal"),
+            ("quantity", ">", 0),
+        ])
+        return quants.lot_id
 
     def _draw_roll_passport(self, pdf_canvas, lot, page_width, page_height, paper):
         margin_x = 10 * mm if paper == "letter" else 9 * mm
