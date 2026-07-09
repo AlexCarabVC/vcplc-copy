@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Adds search functionality for QA in Name field-->
 <odoo>
 
     <record id="quality_alert_search_inherit_name" model="ir.ui.view">
