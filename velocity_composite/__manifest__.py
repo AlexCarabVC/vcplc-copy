@@ -73,6 +73,7 @@
         'views/res_company.xml',
         'views/operation_master.xml',
         'views/mrp_nest_views.xml',
+        'views/quality_alert_search.xml', # QA Search for Name functionality
         
         'wizards/views/mrp_order_selection_view.xml',
         'wizards/views/nest_closure.xml',

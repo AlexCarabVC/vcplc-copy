@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Adds search functionality for QA in Name field-->
+<odoo>
+
+    <record id="quality_alert_search_inherit_name" model="ir.ui.view">
+        <field name="name">quality.alert.search.inherit.name</field>
+        <field name="model">quality.alert</field>
+        <field name="inherit_id" ref="quality.quality_alert_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="name"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
